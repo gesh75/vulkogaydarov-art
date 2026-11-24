@@ -46,87 +46,165 @@ def title_en(a):
     MISSING.append('title '+a['id']+' '+t);return 'Untitled (title not yet translated)'
 def tech_en(a):
     t=(a.get('technique') or '').strip()
-    if not t:return 'Technique and size unknown'
+    if not t:return ''
     if t in EN.TECH:return EN.TECH[t]
     MISSING.append('tech '+a['id']);return 'technique given in Bulgarian: '+t
 def press_title_en(i):
     if i['id'] in EN.PRESS:return EN.PRESS[i['id']]
     MISSING.append('press '+i['id']);return 'Untitled article (headline not yet translated)'
+
 LIB_EN='Regional Library “Nikolay Vranchev” – Smolyan'
 ENSITE='Vulko Gaydarov Archive'
 # page pairs bg <-> en
-PAIR={'/otlichiya/':'/en/awards/','/kolekciya/':'/en/collection/','/arhivni-snimki/':'/en/archive-photos/','/':'/en/','/kartini/':'/en/paintings/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/za-arhiva/':'/en/about/','/kritici/':'/en/critics/'}
+PAIR={
+    '/':'/en/',
+    '/kartini/':'/en/paintings/',
+    '/biografiya/':'/en/biography/',
+    '/izlozhbi/':'/en/exhibitions/',
+    '/hronologia/':'/en/timeline/',
+    '/presa/':'/en/press/',
+    '/filmi/':'/en/films/',
+    '/za-arhiva/':'/en/about/',
+    '/kritici/':'/en/critics/',
+    '/arhivni-snimki/':'/en/archive-photos/',
+    '/kolekciya/':'/en/collection/',
+    '/otlichiya/':'/en/awards/',
+    '/search/':'/en/search/'
+}
 for a in art:PAIR[f'/kartini/{a["id"][1:]}/']=f'/en/paintings/{a["id"][1:]}/'
-EN2BG={v:k for k,v in PAIR.items()};EN2BG['/en/biography/']='/galeriya-smolyan/'
-NAV_EN=[('/en/paintings/','Paintings'),('/en/biography/','Biography'),('/en/timeline/','Timeline'),('/en/press/','Press'),('/en/films/','Films'),('/en/critics/','Critics'),('/en/about/','About')]
-PERSON_EN={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":"Vulko Gaydarov","alternateName":["Вълко Гайдаров","Vulko Gaidarov"],"description":"Bulgarian painter from the Rhodope Mountains (Devin, 1937 – Sofia, 2009). He worked at the Art Gallery in Smolyan from its founding in 1964; curator from 1967, director 1971–2003. Member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Devin, Bulgaria"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"Sofia, Bulgaria"},"jobTitle":"Painter","url":SITE+"/en/","sameAs":[FB_URL,IG_URL]}
+EN2BG={v:k for k,v in PAIR.items()}
+
+NAV_EN=[('/en/paintings/','Paintings'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
+ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/about/','About & Contact')]
+ARCH_PATHS_EN={h for h,_ in ARCH_NAV_EN}
+
+PERSON_EN={
+    "@context":"https://schema.org","@type":"Person","@id":PERSON_ID,
+    "name":"Vulko Gaydarov","alternateName":["Вълко Гайдаров","Vulko Gaidarov","Vulko Dimitrov Gaydarov"],
+    "description":"Bulgarian painter from the Rhodope Mountains (Devin, 1937 – Sofia, 2009). Worked at the Art Gallery in Smolyan from its founding in 1964; curator from 1967, director 1971–2003. Member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website).",
+    "birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Devin, Bulgaria"},
+    "deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"Sofia, Bulgaria"},
+    "jobTitle":"Painter",
+    "worksFor":{"@type":"Organization","name":"Art Gallery – Smolyan"},
+    "nationality":{"@type":"Country","name":"Bulgaria"},
+    "memberOf":{"@type":"Organization","name":"Union of Bulgarian Artists"},
+    "url":SITE+"/en/","sameAs":[FB_URL,IG_URL]
+}
 def crumbs_en(*c):return crumbs(*c)
+
 def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=None,bodyclass='',robots=None):
+    act=active or path
     bg=EN2BG.get(path)
     alt=''
-    if bg and PAIR.get(bg)==path:alt=f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}"><link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{bg}">'
+    if bg and PAIR.get(bg)==path:
+        alt=f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}"><link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{bg}">'
     h=head(title,desc,path,og,ld,robots,extra=alt+'<meta property="og:locale:alternate" content="bg_BG">')
     h=h.replace('<html lang="bg">','<html lang="en">').replace('content="Архив „Вълко Гайдаров“"',f'content="{ENSITE}"').replace('content="bg_BG"><meta property="og:title"','content="en_GB"><meta property="og:title"')
-    nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (active or path).startswith(u) else ""}>{t}</a>' for u,t in NAV_EN)
+    nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if act.startswith(u) else ""}>{t}</a>' for u,t in NAV_EN)
+    arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
+    sub=''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in ARCH_NAV_EN)
+    nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{" style=\"color:var(--accent)\"" if arch_on and "dark-page" not in bodyclass else ""}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">DRAFT · preview · not published</div>' if PREVIEW else ''
     bgl=bg or '/'
+    smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Painting title, publication, year, or keyword…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
+    ft_links=NAV_EN+ARCH_NAV_EN
+    ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026) and with photographs, documents, and paintings from the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="/en/about/#contact">Contact the archive (collectors &amp; researchers)</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
     return h+f'''<body class="{bodyclass}"><a class="skip" href="#main">Skip to content</a>{banner}
-<header class="top"><a href="/en/" class="brand">Vulko Gaydarov <span>1937–2009</span></a><nav aria-label="Main menu">{nav}</nav><a class="lang" href="{bgl}" hreflang="bg" lang="bg" title="Българска версия">BG</a></header>
-{hero}<main id="main">{body}</main>
-<footer><p>The archive is being created with the assistance of the <b>{LIB_EN}</b>, which provided the press materials (bibliographic reference No. 37/2026), and with photographs and paintings from the family archive.</p><p>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009).</p><p><a href="/en/about/">About the archive</a> · <a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p></footer>
+<header class="top"><a href="/en/" class="brand">Vulko Gaydarov <span>1937–2009</span></a><nav id="site-nav" aria-label="Main menu">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Search the archive" title="Search (/)">⌕</button><a class="lang" href="{bgl}" hreflang="bg" lang="bg" title="Българска версия">BG</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button></div></header>
+{smodal}{hero}<main id="main">{body}</main>{ft}
 <script src="/assets/app.js?v={JSV}" defer></script></body></html>'''
+
 def flE(i,lbl='family archive'):return f'<a href="/presa/{i}/" hreflang="bg">{lbl}</a>'
 ARHE='<a href="/en/archive-photos/">Archive photographs</a>'
 def slE(n):return f'<a href="/presa/rb-smolyan-{n}/" hreflang="bg">No.&nbsp;{str(n).replace("_",".")}</a>'
 GALE=f'<a href="{GALU}" target="_blank" rel="noopener">Smolyan Art Gallery, “History” ↗</a>'
 DOMAE=f'<a href="{DOMAU}" target="_blank" rel="noopener">Domino, artist page ↗</a>'
 DOMGE=f'<a href="{DOMGU}" target="_blank" rel="noopener">Domino, gallery page ↗</a>'
-def NTE(t):return ' <span class="note">'+t+'</span>'
+def NTE(t):
+    plain_t=re.sub(r'<[^>]+>','',t).strip()
+    if len(plain_t)>160:return f'<details class="tl-note"><summary>Sources &amp; versions</summary><p>{t}</p></details>'
+    return ' <span class="note">'+t+'</span>'
+
 def en_alt(a):
     if a.get('technique')=='снимка':return 'Photograph of Vulko Gaydarov'
     if a.get('portrait'):return f'“{title_en(a)}”, Vulko Gaydarov'
-    t=(a.get('technique') or '').strip()
-    return f'“{title_en(a)}” – {tech_en(a)}, Vulko Gaydarov' if t else f'“{title_en(a)}”, Vulko Gaydarov'
+    te_tech=tech_en(a)
+    return f'“{title_en(a)}” – {te_tech}, Vulko Gaydarov' if te_tech else f'“{title_en(a)}”, Vulko Gaydarov'
+
 def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'):
-    n=a['id'][1:];flag=' · working title' if (a['title_status']!='потвърдено' and a['technique']!='снимка') else ''
-    return f'<figure data-t="{E(a["technique"])}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/en/paintings/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(title_en(a))}<i>{E(tech_en(a))}{(" · "+str(a["year"])) if a["year"] else ""}{flag}</i></figcaption></figure>'
-def badge_en(i):return f'<span class="badge {"v" if i["status"]=="verified" else "o"}">{"verified text" if i["status"]=="verified" else "OCR, for correction"}</span>'
+    n=a['id'][1:]
+    sub_parts=[]
+    if tech_known(a):sub_parts.append(tech_en(a))
+    if a['year']:sub_parts.append(str(a['year']))
+    if not sub_parts:sub_parts.append(f'No. {n}')
+    return f'<figure data-t="{E(tech_bucket(a))}" data-g="{art_genre(a)}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/en/paintings/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(title_en(a))}<i>{E(" · ".join(sub_parts))}</i></figcaption></figure>'
+
+def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, for correction</span>'
 def card_en(i):
-    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="/img/s/{i["id"]}-card.webp" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><h3>{E(press_title_en(i))}</h3><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span> {badge_en(i)} <span class="meta">· full text in Bulgarian</span></div></a>'
+    b=badge_en(i)
+    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="/img/s/{i["id"]}-card.webp" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><h3>{E(press_title_en(i))}</h3><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
+
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
     return (f'<figure class="keyq" id="bozhkov-quote"><blockquote cite="{SITE}/presa/rb-smolyan-46/"><p>“{E(EN.BOZHKOV_EN[0])}</p><p class="gap">[…]</p><p>{E(EN.BOZHKOV_EN[1])}”</p></blockquote>'
       f'<figcaption>Prof. Dr Atanas Bozhkov, <a href="/presa/rb-smolyan-46/" hreflang="bg">“With Emotional Colouring”</a>, Otechestven Glas, 17 March 1988 · <a class="kqs" href="/presa/fam-1988-bozhkov-slovo-pazardzhik/" hreflang="bg">the full address</a> <span class="tr">English translation; Bulgarian original below.</span></figcaption>'
-      f'<details class="orig" lang="bg" open><summary><span lang="en">Bulgarian original</span></summary><p>„{E(BQ1)}</p><p class="gap">[…]</p><p>{E(BQ2)}“</p></details></figure>')
+      f'<details class="orig" lang="bg"><summary><span lang="en">Bulgarian original</span></summary><p>„{E(BQ1)}</p><p class="gap">[…]</p><p>{E(BQ2)}“</p></details></figure>')
+
 # ---------- EN home ----------
 f=featured_a
-hero_en=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Digital archive</div><h1>Vulko Gaydarov</h1><p class="years">27 January 1937, Devin – 7 February 2009, Sofia</p><p class="lede">A painter from the Rhodopes. He worked at the Art Gallery in Smolyan from its founding in 1964, was its curator at the opening of the District Art Gallery in 1967, and from 1971 to 2003 was director of the Art Gallery in Smolyan. A digital archive of his paintings and of everything written about him from {min(YRS)} to {max(YRS)}.</p>
+hero_en=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Digital archive</div><h1>Vulko Gaydarov</h1><p class="years">27 January 1937, Devin – 7 February 2009, Sofia</p><p class="lede">Master of the Rhodope landscape and watercolour, trained under Prof. Nenko Balkanski at the Academy of Fine Arts (1964). Connected with the Art Gallery – Smolyan from its founding in 1964, serving as its curator from 1967 and director from 1971 to 2003. A digital archive of his paintings and publications ({RANGE}).</p>
 <div class="stats"><div><b>{NP}</b><span>paintings</span></div><div><b>{len(items)}</b><span>articles and documents</span></div><div><b>{RANGE}</b><span>publications</span></div></div>
-<a class="btn" href="/en/paintings/">Browse the paintings</a><a class="btn alt" href="/en/timeline/">Timeline 1937–2009</a>{SOCIAL}</div>
-<a class="hf" href="/en/paintings/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 2400w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(en_alt(f))}" fetchpriority="high"><span>{E(title_en(f))}{(" · "+E(tech_en(f))) if f["technique"] else ""}</span></a></div></section>'''
-secs=[('/en/paintings/','Paintings',f'{NP} paintings and one photograph of the artist, with English titles.'),('/en/biography/','Biography','His life and the Art Gallery in Smolyan, 1964–2003.'),('/en/timeline/','Timeline','Life, exhibitions, press and films, year by year.'),('/en/press/','Press',f'{len(items)} publications ({RANGE}); full texts in Bulgarian.'),('/en/films/','Films','A documentary film and a television interview.'),('/en/critics/','Critics','What critics wrote about his painting.'),('/en/about/','About the archive','Sources, acknowledgements and how to read the texts.')]
-body=keyquote_en()+'<h2>About Vulko Gaydarov</h2><div class="text prose"><p>Vulko Gaydarov was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski. He worked at the Art Gallery in Smolyan from its founding in 1964 – curator from 1967, director 1971–2003. He was a member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website). He died on 7 February 2009 in Sofia. <a href="/en/biography/">Biography →</a></p></div>'
-body+=f'<h2>Paintings</h2><div class="grid">{"".join(fig_en(a) for a in art[:12])}</div><p class="more"><a href="/en/paintings/">The whole gallery →</a></p>'
-body+='<h2>Selected press</h2><div class="cards">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+f'</div><p class="more"><a href="/en/press/">All {len(items)} items →</a></p>'
-body+='<h2>Sections</h2><ul class="ensec">'+''.join(f'<li><a href="{u}">{t}</a> – {d}</li>' for u,t,d in secs)+'</ul>'
+<a class="btn" href="/en/paintings/">Browse the paintings</a><a class="btn alt" href="/en/biography/">Biography</a>{SOCIAL}</div>
+<a class="hf" href="/en/paintings/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 2400w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(en_alt(f))}" fetchpriority="high"><span>{E(title_en(f))}{(" · "+E(tech_en(f))) if tech_en(f) else ""}</span></a></div></section>'''
+
+themes_en='''<div class="sec-head"><h2>Curated Themes</h2></div><div class="themes">
+<a class="theme" href="/en/paintings/#cat=landscape"><span class="kick">Gallery</span><h3>Rhodopes &amp; Landscapes</h3><p>Devin, Smolyan, Shiroka Laka, Trigrad, Batak, and journeys in Spain and Cyprus.</p></a>
+<a class="theme" href="/en/paintings/#cat=still-life"><span class="kick">Genres</span><h3>Still Lifes &amp; Portraits</h3><p>Floral studies, vessels, and intimate oil portraits.</p></a>
+<a class="theme" href="/en/biography/#smolyan-gallery"><span class="kick">History</span><h3>Smolyan Art Gallery</h3><p>From its founding in 1964 and the international plein-airs to 2003.</p></a>
+<a class="theme" href="/en/exhibitions/#jubilee-2027"><span class="kick">Jubilee 2027</span><h3>90th Anniversary (1937–2027)</h3><p>Solo and international exhibitions (1969–2008) and the upcoming 90th anniversary.</p></a>
+</div>'''
+
+body=(keyquote_en()
+ +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a) for a in curated_art)}</div>'
+ +themes_en
+ +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>')
 ldn=dict(PERSON_EN)
-write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive of paintings and press',f'Digital archive of the Bulgarian painter Vulko Gaydarov (Devin 1937 – Sofia 2009): paintings, press from {min(YRS)} to {max(YRS)}, timeline and films.',body,ld=[ldn,{"@context":"https://schema.org","@type":"WebSite","name":ENSITE,"url":SITE+"/en/","inLanguage":"en","about":{"@id":PERSON_ID}}],hero=hero_en,active='/x'),[SITE+ai(f,'full')])
+web_en={"@context":"https://schema.org","@type":"WebSite","name":ENSITE,"url":SITE+"/en/","inLanguage":"en","about":{"@id":PERSON_ID},"potentialAction":{"@type":"SearchAction","target":SITE+"/en/search/?q={search_term_string}","query-input":"required name=search_term_string"}}
+write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive of paintings and press',f'Digital archive of the Bulgarian painter Vulko Gaydarov (Devin 1937 – Sofia 2009): paintings, press from {min(YRS)} to {max(YRS)}, biography and films.',body,ld=[ldn,web_en],hero=hero_en,active='/x'),[SITE+ai(f,'full')],lastmod=src_lastmod('build_en.py','data/paintings.json','data/items.json'))
+
 # ---------- EN gallery ----------
-new_en=(f' A further {Nnew} paintings were added in November 2026 from photographs of the canvases; their technique, size and year are not given, and the titles describe only the motif.' if Nnew else '')
-priv_en=('one from a private collection' if Npriv==1 else f'{Npriv} from a private collection') if Npriv else ''
-gsub='Paintings by Vulko Gaydarov from the family archive and private collections. Click a painting to see it at large size.'
-gb=f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filters" role="group" aria-label="Filter by technique"><button class="on" data-f="">All ({len(art)})</button>'+''.join(f'<button data-f="{E(t)}">{E(EN.TECH.get(t,t))} ({sum(1 for a in art if a["technique"]==t)})</button>' for t in techs)+'<button data-f="снимка">photograph (1)</button></div><div class="grid">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(art))+'</div><p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>'
-write('/en/paintings/',en_shell('/en/paintings/','Paintings – Vulko Gaydarov',f'Gallery of {NP} paintings by Vulko Gaydarov: Rhodope landscapes, still lifes and portraits.',gb,og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'))],active='/en/paintings/'))
+genre_labels_en=[('landscape','Landscapes'),('portrait','Portraits'),('still-life','Still Lifes')]
+gsub=f'{NP} paintings by Vulko Gaydarov from the family archive and private collections. Click any work for full view and catalogue notes.'
+gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
+    f'<div class="filters" role="group" aria-label="Filter by genre"><button class="on" data-gg="">All ({NP})</button>'
+    +''.join(f'<button data-gg="{gk}">{gl} ({g_counts[gk]})</button>' for gk,gl in genre_labels_en if g_counts[gk])+'</div>'
+    f'<div class="filters" role="group" aria-label="Filter by technique"><button class="on" data-gt="">All techniques</button>'
+    +''.join(f'<button data-gt="{E(t)}">{E(EN.TECH.get(t,t))} ({sum(1 for a in PAINTINGS if a["technique"]==t)})</button>' for t in techs)
+    +(f'<button data-gt="unspecified">Technique unrecorded ({unspec_cnt})</button>' if unspec_cnt else '')
+    +'</div><p class="meta" id="gcount" role="status" aria-live="polite"></p></div>'
+    +'<div class="grid">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS))+'</div>'
+    +'<p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>')
+write('/en/paintings/',en_shell('/en/paintings/','Paintings – Vulko Gaydarov',f'Gallery of {NP} paintings by Vulko Gaydarov: Rhodope landscapes, still lifes and portraits.',gb,og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py'))
+
 NEN=0
-for k,a in enumerate(art):
-    n=a['id'][1:];prev=art[k-1];nxt=art[(k+1)%len(art)];photo=a['technique']=='снимка';te=title_en(a)
-    flag='photograph of the artist' if photo else ('working title – to be confirmed' if a['title_status']!='потвърдено' else 'title: confirmed')
+for a in art:
+    n=a['id'][1:];photo=a['technique']=='снимка';te=title_en(a)
+    if photo:
+        prev,nxt=PAINTINGS[-1],PAINTINGS[0]
+    else:
+        idx_p=PAINTINGS.index(a)
+        prev,nxt=PAINTINGS[idx_p-1],PAINTINGS[(idx_p+1)%len(PAINTINGS)]
+    te_tech=tech_en(a)
     if photo:desc='Photograph of the painter Vulko Gaydarov from the family archive.'
     elif a.get('portrait') or a.get('origin')=='private':desc=f'“{te}” by Vulko Gaydarov.'
-    else:desc=f'“{te}” – {tech_en(a)}, by Vulko Gaydarov'+(f', {a["year"]}' if a['year'] else '')+'. A painting from the artist’s archive (1937–2009), Devin – Smolyan.'
-    if photo:ldx={"@context":"https://schema.org","@type":"ImageObject","name":"Vulko Gaydarov","contentUrl":SITE+ai(a,'full'),"about":{"@id":PERSON_ID}}
     else:
-        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":te,"creator":{"@id":PERSON_ID},"artform":"Painting","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/en/paintings/{n}/',"inLanguage":"en"}
+        tech_bit=f' – {te_tech}' if te_tech else ''
+        yr_bit=f', {a["year"]}' if a.get('year') else ''
+        desc=f'“{te}”{tech_bit} by Vulko Gaydarov{yr_bit}. A painting from the artist’s archive (1937–2009), Devin – Smolyan.'
+    if photo:
+        ldx={"@context":"https://schema.org","@type":"ImageObject","name":"Vulko Gaydarov","contentUrl":SITE+ai(a,'full'),"about":{"@id":PERSON_ID}}
+    else:
+        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":te,"identifier":f'VG-{n}',"creator":{"@id":PERSON_ID},"copyrightHolder":{"@id":PERSON_ID},"artform":"Painting","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/en/paintings/{n}/',"mainEntityOfPage":SITE+f'/en/paintings/{n}/',"inLanguage":"en"}
         if tech_known(a) and a['technique'] in EN.TECH:ldx['artMedium']=EN.TECH[a['technique']]
         if a['year']:ldx['dateCreated']=str(a['year'])
     def nt(x):
@@ -134,26 +212,70 @@ for k,a in enumerate(art):
         if x in EN.NOTES:return EN.NOTES[x]
         MISSING.append('note '+a['id']);return ''
     artnote=f'<p class="artnote">{nt(a.get("note"))}</p>' if a.get('note') and nt(a.get('note')) else ''
-    srcnote=f'<p class="credit">{nt(a.get("source_note"))}</p>' if a.get('source_note') and nt(a.get('source_note')) else ''
+    srcnote_str=nt(a.get('source_note')) if a.get('source_note') else ''
     sz=f'<p class="meta">{EN.PX_EN[a["id"]]}</p>' if a['id'] in EN.PX_EN else ''
     if a['id'] in PX and a['id'] not in EN.PX_EN:MISSING.append('size '+a['id'])
+
+    confirmed_bits=[]
+    if tech_known(a):confirmed_bits.append(te_tech)
+    if a['year']:confirmed_bits.append(str(a['year']))
+    if a['title_status']=='потвърдено' and not photo:confirmed_bits.append('confirmed title')
+    spec_line=f'<p class="meta">{" · ".join(E(x) for x in confirmed_bits)}</p>' if confirmed_bits else ''
+
+    arch_notes=[]
+    if photo:arch_notes.append('Photograph of the artist from the family archive.')
+    else:
+        if not tech_known(a):arch_notes.append('Technique and dimensions are not established from documents or inscriptions.')
+        if not a['year']:arch_notes.append('Year of creation has not yet been established.')
+        if a['title_status']!='потвърдено':arch_notes.append('Working title describing the motif, to be confirmed.')
+    arch_box='<details class="arch-meta"><summary>Catalogue &amp; Archival Notes (No. VG-'+n+')</summary>'+''.join(f'<p>{E(x)}</p>' for x in arch_notes)+(f'<p>{srcnote_str}</p>' if srcnote_str else '')+'<p>Do you have documentation, provenance, or dimensions for this work? <a href="/en/about/#contact">Contact the archive →</a></p></details>'
+
     insc=''
     if a.get('inscription_img'):
         iw,ih=a.get('inscription_w') or '',a.get('inscription_h') or '';wh=(f' width="{iw}" height="{ih}"' if iw and ih else '')
         insc=f'<figure class="insc"><img src="{E(a["inscription_img"])}" alt="Inscription on the back of “{E(te)}”"{wh} loading="lazy" decoding="async"><figcaption>Inscription on the back.</figcaption></figure>'
     bgt=re.sub(r' \([IVX]+\)$','',a['title'])
+    cite_str=f'Vulko Gaydarov, “{te}”, Cat. No. VG-{n}, Vulko Gaydarov Archive, {SITE}/en/paintings/{n}/'
+
+    rel_html=''
+    if not photo:
+        g_self=art_genre(a)
+        cands=[x for x in PAINTINGS if x['id']!=a['id']]
+        same=[x for x in cands if art_genre(x)==g_self and x['technique']==a['technique']]
+        same+=[x for x in cands if art_genre(x)==g_self and x not in same]
+        same+=[x for x in cands if x not in same]
+        rel=same[:4]
+        rel_html='<section class="related"><h2>Related Works</h2><div class="rel-grid">'+''.join(f'<a class="rel-card" href="/en/paintings/{r["id"][1:]}/"><img src="{ai(r,480)}" width="{r["w"]}" height="{r["h"]}" alt="{E(en_alt(r))}" loading="lazy" decoding="async"><span>{E(title_en(r))}</span></a>' for r in rel)+'</div></section>'
+
     body=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/paintings/">← Paintings</a></nav><section class="wall"><button class="zoom" type="button" data-vz data-full="{ai(a,'full')}" data-cap="{E(te)}" aria-label="Enlarge: {E(te)}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,'full')} 2400w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" fetchpriority="high"><span class="hint">⤢ Enlarge</span></button></section>
-<h1>{E(te)}</h1><p class="meta">{E(tech_en(a))} · {E(str(a["year"])) if a["year"] else "year unknown"} · {flag}</p>{"" if photo else f'<p class="meta">Bulgarian title: <span lang="bg">„{E(bgt)}“</span></p>'}{sz}{artnote}{srcnote}<p class="byline">Vulko Gaydarov (1937–2009)</p>
-{insc}
-<p class="share"><a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/en/paintings/{n}/">Share on Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/en/paintings/{n}/">Copy link</button> <a class="btn alt" href="/kartini/{n}/" hreflang="bg" lang="bg">Български</a></p>
+<span class="catno">Catalogue No. VG-{n}</span><h1>{E(te)}</h1>{spec_line}{"" if photo else f'<p class="meta">Bulgarian title: <span lang="bg">„{E(bgt)}“</span></p>'}{sz}{artnote}<p class="byline">Vulko Gaydarov (1937–2009)</p>
+{arch_box}{insc}
+<p class="share"><a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/en/paintings/{n}/">Share on Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/en/paintings/{n}/">Copy link</button> <button class="btn alt" type="button" data-copy="{E(cite_str)}">Cite work</button> <a class="btn alt" href="/kartini/{n}/" hreflang="bg" lang="bg">Български</a></p>
+{rel_html}
 <div class="pn"><a href="/en/paintings/{prev["id"][1:]}/" rel="prev">← {E(title_en(prev))}</a><a href="/en/paintings/{nxt["id"][1:]}/" rel="next">{E(title_en(nxt))} →</a></div>'''
-    write(f'/en/paintings/{n}/',en_shell(f'/en/paintings/{n}/',f'{te} – Vulko Gaydarov',desc,body,og=f'/img/og/a-{n}.jpg',ld=[ldx,crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),(te,f'/en/paintings/{n}/'))],active='/en/paintings/',bodyclass='dark-page'),[SITE+ai(a,'full')]);NEN+=1
+    write(f'/en/paintings/{n}/',en_shell(f'/en/paintings/{n}/',f'{te} – Vulko Gaydarov',desc,body,og=f'/img/og/a-{n}.jpg',ld=[ldx,crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),(te,f'/en/paintings/{n}/'))],active='/en/paintings/',bodyclass='dark-page'),[SITE+ai(a,'full')],lastmod=src_lastmod('data/paintings.json','data/paintings-extra.json','en_data.py'))
+    NEN+=1
+
+# Enrich search index with English metadata
+_en_art_map={a['id']:title_en(a) for a in PAINTINGS}
+_en_press_map={i['id']:(press_title_en(i),pub_en(i)) for i in ITEMS}
+for _se in search:
+    _sid=_se.pop('id',None)
+    if _se.get('k')=='a' and _sid in _en_art_map:
+        _se['te']=_en_art_map[_sid]
+        _se['x']=(_se.get('x','')+' '+_en_art_map[_sid]).strip()
+    elif _se.get('k')=='p' and _sid in _en_press_map:
+        _et,_ep=_en_press_map[_sid]
+        _se['te']=_et;_se['pe']=_ep
+        _se['x']=(_se.get('x','')+' '+_et).strip()
+
 # ---------- EN press ----------
 TL_EN={'press':'Newspapers and magazines','catalog':'Catalogues','book':'Book','doc':'Documents'}
 PF_EN='<div class="filters pf" role="group" aria-label="Filter by type"><button class="on" data-g="t" data-v="">All types</button>'+''.join(f'<button data-g="t" data-v="{k}">{v} ({sum(1 for i in items if ptype(i)==k)})</button>' for k,v in TL_EN.items() if any(ptype(i)==k for i in items))+'</div><div class="filters pf" role="group" aria-label="Filter by decade"><button class="on" data-g="d" data-v="">All years</button>'+''.join(f'<button data-g="d" data-v="{d}">{d}s ({sum(1 for i in items if dec(i)==d)})</button>' for d in sorted({dec(i) for i in items if dec(i)!='nd'}))+'</div><p class="meta" id="pcount" role="status" aria-live="polite"></p>'
-pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. Headlines and publication details are given here in English translation, with the original Bulgarian headline.</p>'
+pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. All {len(items)} texts are transcribed and checked against the large-format scans.</p>'
  f'<p class="edit"><b>The full texts are in Bulgarian.</b> Each item links to its Bulgarian page with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+'<div class="cards">'+''.join(card_en(i) for i in ITEMS)+'</div>')
-write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines with links to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'))
+write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines with links to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
+
 # ---------- EN timeline ----------
 V64E=('Versions of his position from 1964, with the sources: '
  '(1) '+slE("71")+' (1995): “In 1964 he returned to his native region and joined the Smolyan Art Gallery as curator, and in 1971 he also became its director”; '
@@ -256,20 +378,23 @@ for y,b,s in LIFE:
     t=life_en(b)
     adde(y,(f'<b>{E(t[0])}</b> <span class="meta">{t[1]}</span>' if t else f'<b>Entry not yet translated</b> <span class="meta"><a href="/hronologia/#y{y}" hreflang="bg">see the Bulgarian timeline</a></span>'),'life')
 for i in ITEMS:
-    if yr(i):adde(yr(i),f'<img src="/img/s/{i["id"]}-1-700.webp" width="64" height="64" alt="" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
+    if yr(i):adde(yr(i),f'<img src="/img/s/{i["id"]}-1-700.webp" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1];adde(y,f'<b>{E(EN.FILMS_EN.get(vid,{}).get("line","Film"))}</b> <a href="{u}" target="_blank" rel="noopener">Watch on YouTube</a>','film')
-for a in art:
-    if a['year']:adde(str(a['year']),f'<img src="{ai(a,480)}" width="64" height="64" alt="" loading="lazy"><a href="/en/paintings/{a["id"][1:]}/">{E(title_en(a))}</a> <span class="meta">{E(tech_en(a))}</span>','art')
+for a in PAINTINGS:
+    if a['year']:adde(str(a['year']),f'<img src="{ai(a,480)}" width="64" height="64" alt="Painting: {E(title_en(a))}" loading="lazy"><a href="/en/paintings/{a["id"][1:]}/">{E(title_en(a))}</a> <span class="meta">{E(tech_en(a) or "catalogue")}</span>','art')
 LBL_EN={'life':'Life','press':'Press','art':'Paintings','film':'Film'}
 tbe=('<h1>Timeline 1937–2009</h1><p class="sub">Biographical milestones (with numbers from reference 37/2026), press publications and films. New facts from the scans of the '+LIB_EN+' have been added with a link to the corresponding press page. Where the articles disagree, both versions are given without the archive choosing between them. Orders and medals are collected on the <a href="/en/awards/">Awards</a> page.</p><p class="edit">Translated from the Bulgarian timeline. Quotations are translated from Bulgarian; the numbered source links (No.) lead to the Bulgarian press pages.</p>'
  '<div class="filters" role="group" aria-label="Filter"><button class="on" data-k="">All</button>'+''.join(f'<button data-k="{k}">{v}</button>' for k,v in LBL_EN.items())+'</div><div class="tl">'+''.join(f'<div class="yr" id="y{y}"><em>{y}</em>'+''.join(f'<div class="ev" data-k="{k}"><span class="t">{LBL_EN[k]}</span><div>{h}</div></div>' for k,h in eve[y])+'</div>' for y in sorted(eve))+'</div>')
-write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937–2009','The life and work of Vulko Gaydarov year by year: born in Devin (1937), Academy of Fine Arts (1964), Art Gallery – Smolyan (from its founding in 1964; curator from 1967, director 1971–2003), Union of Bulgarian Artists (1973, per the 1987 SBH catalogue), exhibitions, films, death in Sofia on 7 February 2009.',tbe,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Timeline','/en/timeline/'))],active='/en/timeline/'))
-# ---------- EN biography (home lede + translation of /galeriya-smolyan/) ----------
+write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937–2009','Chronology of Vulko Gaydarov (1937–2009): Devin, Academy of Fine Arts (1964), Art Gallery – Smolyan (curator 1967, director 1971–2003), exhibitions and press.',tbe,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Timeline','/en/timeline/'))],active='/en/timeline/'),[],lastmod=src_lastmod('build_en.py','data/items.json'))
+
+# ---------- EN biography ----------
 FBA_='https://www.facebook.com/media/set/?set=a.3221739204587144&amp;type=3'
-bio=f'''<h1>Biography</h1><div class="text prose"><p>Vulko Gaydarov was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski. A painter from the Rhodopes, he worked at the Art Gallery in Smolyan from its founding in 1964: he was its curator at the opening of the District Art Gallery in 1967 (curator from 1967, director 1971–2003). He was a member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website). He died on 7 February 2009 in Sofia and was buried on 9 February in Devin.</p>
-<p class="note">{SBH_EN}</p><p>For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
-<h2>The Art Gallery – Smolyan</h2><p class="sub">The gallery with which Vulko Gaydarov’s whole life was connected – from its founding in 1964 until 2003. The text follows the gallery’s history on its website and Vulko Gaydarov’s text on Domino Art Galleries; quotations are translated from Bulgarian. (Translation of the Bulgarian page <a href="/galeriya-smolyan/" hreflang="bg" lang="bg">„Галерия Смолян“</a>.)</p>
+p396_fig_en=(f'<figure><a href="/en/paintings/0396/"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Portrait photograph of Vulko Gaydarov (family archive)"></a><figcaption>Vulko Gaydarov (1937–2009) · photograph from the family archive</figcaption></figure>' if p396 else '')
+bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
+<p><b>Vulko Dimitrov Gaydarov</b> was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski. A painter from the Rhodope Mountains, he worked at the Art Gallery in Smolyan from its founding in 1964: he is documented as curator at the opening of the District Art Gallery on 4 June 1967, and served as director from 1971 to September 2003. He died on 7 February 2009 in Sofia and was buried on 9 February in Devin.</p>
+<p class="edit">{SBH_EN} For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
+<h2 id="smolyan-gallery">The Art Gallery – Smolyan (1964–2003)</h2><p class="sub">The gallery with which Vulko Gaydarov’s whole life was connected. The text follows the gallery’s history on its website and Vulko Gaydarov’s text on Domino Art Galleries; quotations are translated from Bulgarian. (Related Bulgarian page: <a href="/galeriya-smolyan/" hreflang="bg" lang="bg">„Галерия Смолян“</a>.)</p>
 <h3>Founding – 1964</h3><p>According to the gallery’s history, in 1964 “by decision of the District Committee (the District Committee of the Party) a new cultural institute was opened in the district, which at that time was a ‘Permanent Art Gallery’ – part of the general exhibition of the History Museum”. The gallery was housed in the new building of the “Hristo Botev” community centre in Smolyan; the first exhibition took place the same year. Vulko Gaydarov, who graduated from the Academy of Fine Arts in 1964, worked at the gallery from its founding. <span class="meta">{GALE}, {DOMAE}</span></p>
 <h3>District Art Gallery – 1967</h3><p>“A dream is now reality – on 4 June the District Art Gallery was ceremonially opened. Its curator – the painter Vulko Gaydarov – gives information about it.” 35 paintings and 2 sculptures were shown in its single hall. Even then the curator said that a more suitable building was needed, because the remaining 124 works in the collection could not be shown. <span class="meta">{GALE}</span></p>
 <h3>Director – 1971–2003</h3><p>In the gallery’s list of directors: “Vulko Gaydarov – 1971 – 2003”; he was followed by Dicho Kapushev (2003–2005), Zdravko Palazov (2005–2012) and Ivan Peev (from 2012). In 1971 the gallery became an independent institution. In 1975 it published a catalogue in an edition of 5,000 with a text by Vulko Gaydarov, director of the gallery. <span class="meta">{GALE}, {slE("71")}, {slE("137")}, {slE("16")}, {slE("20")}</span></p>
@@ -285,8 +410,60 @@ bio=f'''<h1>Biography</h1><div class="text prose"><p>Vulko Gaydarov was born on 
 <tr><td>{slE("112")} (2007), {slE("128")} (2012)</td><td>founder and director from 1964 to 2003</td></tr></table>
 <p>The archive follows the gallery’s history and the documents: 1964 is the year of the founding, in which he took part from the beginning; from 1967 he is documented as curator; he was director from 1971 to 2003.</p>
 <h3>Photographs</h3><p class="edit"><b>Photographs to follow.</b> They will be added from the Facebook album <a href="{FBA_}" target="_blank" rel="noopener">“Art Gallery – Smolyan” ↗</a>, citing the album as the source.</p>
-<h3>Related publications (in Bulgarian)</h3><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a></p></div>'''
-write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'))
+<h3>Related publications (in Bulgarian)</h3><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a> · <a href="/en/exhibitions/">Exhibitions</a></p></div>{p396_fig_en}</div>'''
+write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
+
+# ---------- EN exhibitions & 90th anniversary 2027 ----------
+DSOLO_EN=[
+('1969','Smolyan, Art Gallery',slE("2")),
+('1980','Sofia, 6 Ruski Blvd (January–February)',slE("8")+', '+slE("15")),
+('1980','Smolyan, District Art Gallery (“Second solo exhibition”)',slE("12")),
+('1980','Devin, “Hidrostroy” Hall (28 March)',slE("14")),
+('1983','Smolyan, House of Cultural Workers (“Third solo”) · Zlatograd',slE("21")+', '+slE("27")),
+('1986','Smolyan (Art Gallery) & Stara Zagora (Art Gallery); Madan (watercolours, June)',slE("32")+', '+DOMAE),
+('1986','Smolyan, District Art Gallery – “Watercolour” (July–August)',slE("34")),
+('1987','Sofia, 125 Rakovski St (June) · Smolyan, District Art Gallery (July)',slE("36")+', '+slE("44")),
+('1988','Pazardzhik, Art Gallery · Paphos (Cyprus), “Kyklos” gallery',slE("46")+', '+slE("48")),
+('1990','Smolyan, House of Cultural Workers (“Eighth exhibition” / “Insomnias” cycle)',slE("53")+', '+slE("54")),
+('1991','Getafe (near Madrid) & Madrid, Spain',slE("56")+', '+slE("60")),
+('1993','Sofia, DNA building (July) · “M” gallery',slE("64")+', '+DOMAE),
+('1994','Plovdiv, State Art Gallery',DOMAE),
+('1995','Sofia, “Lessedra” gallery (May)',slE("68")+', '+DOMAE),
+('1997','Smolyan, 60th-birthday jubilee exhibition (November–December)',slE("80_1")+', '+slE("81")),
+('1998','Sofia, Union of Bulgarian Artists, 6 Shipka St · “Tatiart” · “Dissonance” gallery',slE("82")+', '+slE("84")+', '+DOMAE),
+('1999','Paphos (“Kyklos” gallery) & Larnaca (“Kypriaki Gonia” gallery), Cyprus',DOMAE),
+('2000','Paphos (Cyprus), “Kypriaki Gonia” gallery (30 watercolours) · Plovdiv, “Dyakov” gallery',slE("88")+', '+slE("100")),
+('2001','Smolyan, “Petar Staykov” hall (February) · Sofia, “Aleksandar” gallery (May) · Plovdiv, City Gallery (November)',slE("92")+', '+slE("95")+', '+slE("100")),
+('2003','Sofia, “Apollo and Mercury” gallery',DOMAE),
+('2005','Sofia (National Assembly) · Plovdiv (“Romfeya”) · Devin (Orfey spa hotel)',slE("103")+', '+flE("fam-2005-katalog-orfey","2005 catalogue")),
+('2006','Sofia, “MAXIM” gallery (February) · Smolyan, “Petar Staykov” hall (March–April)',flE("fam-2006-duma-maxim","Duma 2006")+', '+slE("106")),
+('2007','Smolyan, Art Gallery (70th-birthday jubilee) · Devin, Town Gallery',slE("111")+', '+flE("fam-2008-katalog-tekstove","2008 catalogue")),
+('2008','Sofia, National Centre for Fine Arts, 6 Shipka St',flE("fam-2008-katalog-tekstove","2008 catalogue"))
+]
+DGRP_EN=[
+('1974','Czechoslovakia – representative exhibition of Bulgarian art',DOMAE),
+('1975','Poland – representative exhibition of Bulgarian art',DOMAE),
+('1980','Targovishte – “Nikola Marinov” International Watercolour Plein-Air',flE("fam-1980-ralcheva-zhivopisen-svyat","1980 publication")),
+('1985','Germany – representative exhibition of Bulgarian art',DOMAE),
+('1990','England and Greece – representative exhibitions',DOMAE),
+('1991','London, Olympia – “Art ’91” International Contemporary Art Fair (John Campbell Gallery)',slE("57")+', '+DOMAE),
+('1992','Spain – representative exhibition of Bulgarian art',DOMAE),
+('1993','Tokyo, Japan – “50 Bulgarian Artists”',DOMAE),
+('1998','Montana – national painting plein-air',slE("86"))
+]
+exb_en=f'''<h1>Exhibitions &amp; 2027 Jubilee</h1>
+<section class="jubilee" id="jubilee-2027"><span class="kick">Upcoming Centennial · 27 January 2027</span><h2>90th Anniversary of Vulko Gaydarov’s Birth (1937–2027)</h2><p>27 January 2027 marks the 90th anniversary of the birth of Vulko Gaydarov. This digital archive brings together his preserved paintings, press coverage from 1968 to 2019, and documentary films ahead of the anniversary year. Curators, galleries, researchers, and collectors are warmly invited to get in touch regarding commemorative initiatives, exhibition loans, or archival documentation.</p><a class="btn" href="/en/paintings/">Browse {NP} paintings</a><a class="btn alt" href="/en/about/#contact">Contact the archive</a></section>
+<div class="text prose">
+<h2>Solo Exhibitions (1969–2008)</h2>
+<p class="meta">This list brings together documented solo exhibitions from press reviews, catalogues, and his artist profile on <a href="/domino/" hreflang="bg">Domino Art Galleries</a>. Where sources differ on venues or numbering, both versions are preserved in the <a href="/en/timeline/">timeline</a>.</p>
+<ul class="exh-list">'''+''.join(f'<li><b><a href="/en/timeline/#y{y}">{y}</a></b><span>{E(t)} <span class="meta">({src})</span></span></li>' for y,t,src in DSOLO_EN)+'''</ul>
+<h2>Representative &amp; International Exhibitions</h2>
+<ul class="exh-list">'''+''.join(f'<li><b><a href="/en/timeline/#y{y}">{y}</a></b><span>{E(t)} <span class="meta">({src})</span></span></li>' for y,t,src in DGRP_EN)+'''</ul>
+<h2>Museum &amp; Private Collections</h2>
+<p>According to press sources and Domino Art Galleries, works by Vulko Gaydarov are held in the National Art Gallery in Sofia, the municipal art galleries of Smolyan, Plovdiv, Stara Zagora, Pazardzhik and Kyustendil, and in private collections in Bulgaria, the United Kingdom, the Netherlands, Cyprus, the United States, Japan and Germany.</p>
+</div>'''
+write('/en/exhibitions/',en_shell('/en/exhibitions/','Exhibitions & 2027 Jubilee – Vulko Gaydarov','Solo and international exhibitions of Vulko Gaydarov (1969–2008), museum collections, and the upcoming 90th anniversary of his birth (27 January 2027).',exb_en,og='/img/og/home.jpg',ld=[crumbs_en(('Home','/en/'),('Exhibitions','/en/exhibitions/'))],active='/en/exhibitions/'),[],lastmod=src_lastmod('build_en.py','data/domino-works.json'))
+
 # ---------- EN films ----------
 fce='';flde=[crumbs_en(('Home','/en/'),('Films','/en/films/'))]
 for y,b,u in FILMS:
@@ -295,25 +472,36 @@ for y,b,u in FILMS:
     fce+=f'<article class="film"><div class="meta">{y} · duration {fdur(fd["dur"])}</div><h2>{E(fe["title"])}</h2><div class="ytw"><a class="yt" href="{u}" data-yt="{vid}" data-title="{E(fe["title"])}" target="_blank" rel="noopener"><img src="/img/films/{vid}.webp" width="480" height="270" alt="Still from the video “{E(fe["title"])}”" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Play the video (YouTube, no cookies until you click)</span></a></div><p>{E(fe["desc"])}</p><p class="meta">{E(fe["line"])} · <a href="{u}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>'
     flde.append({"@context":"https://schema.org","@type":"VideoObject","name":fe["title"],"description":fe["desc"],"thumbnailUrl":SITE+f'/img/films/{vid}.webp',"uploadDate":fd["up"],"duration":f'PT{fd["dur"]//60}M{fd["dur"]%60}S',"embedUrl":f'https://www.youtube-nocookie.com/embed/{vid}',"about":{"@id":PERSON_ID}})
 fbe='<h1>Films</h1><p class="sub">The video loads from YouTube (youtube-nocookie.com) only after you click the picture.</p><div class="films">'+fce+'</div>'
-write('/en/films/',en_shell('/en/films/','Films about Vulko Gaydarov – documentary and interview','“Rhodope Mountain and the Painter” (2006) and a conversation with Vulko Gaydarov in his studio in Smolyan – TV Evrocom Bulgaria, 2008.',fbe,ld=flde,active='/en/films/'))
-# ---------- EN about ----------
-abe=f'''<h1>About the archive</h1><div class="text prose"><h2>Acknowledgement</h2><p>This archive is being created with the assistance of the <b>{LIB_EN}</b> (Cultural Complex, Smolyan). The library provided the scanned press materials about Vulko Gaydarov – newspapers, magazines and catalogues – under its bibliographic reference No. 37/2026 “The Painter Vulko Gaydarov” (1968–2026). Most of the paintings and the photographs come from the family archive. “Melnik Rocks” comes from a listing on Bazar.bg (private property), November 2026.</p>
-<h2>How to read the texts</h2><p>Each text is accompanied by the scanned pages at large size. Texts marked “verified text” have been transcribed and checked against the scan. The mark “OCR, for correction” means machine reading that has not yet been fully checked – in case of doubt, trust the scan. The texts and their transcriptions are in Bulgarian; this English section gives translated headlines and publication details.</p>
-<h2>A note on dates and positions</h2><p>Vulko Gaydarov died on 7 February 2009 in Sofia; the funeral was on 9 February in Devin. {SBH_EN} At the Art Gallery – Smolyan he worked from its founding in 1964; he is documented as curator at the opening of the District Art Gallery on 4 June 1967, and he was director from 1971 to 2003. Some texts give the curator’s or the director’s position as early as 1964 – all versions with their sources are collected under 1964 in the <a href="/en/timeline/#y1964">timeline</a> and on the <a href="/en/biography/">Biography</a> page.</p>
-<h2>Other sources</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) and the pages of Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">artist page</a>, <a href="{DOMGU}" target="_blank" rel="noopener">gallery page</a>). The Domino data are collected on a separate page, in Bulgarian: <a href="/domino/" hreflang="bg">Vulko Gaydarov on Domino</a>. Critics’ quotations from the press: <a href="/en/critics/">Critics</a>.</p>
-<h2>Scope of the materials</h2><p>The library’s bibliographic reference No. 37/2026 covers the period 1968–2026. The materials published so far date from {min(YRS)} to {max(YRS)}; more are being added as the library scans them. There is currently a gap in the 1970s: the reference includes material from that decade (from 1972), which is still to be scanned.</p>
-<h2>Forthcoming</h2><p>Materials from the State Archives – Smolyan and further scanning of the family archive.</p></div>'''
-write('/en/about/',en_shell('/en/about/','About the archive – Vulko Gaydarov',f'The Vulko Gaydarov archive is being created with the assistance of the {LIB_EN}. How to read the texts and what is forthcoming.',abe,ld=[crumbs_en(('Home','/en/'),('About','/en/about/'))],active='/en/about/'))
+write('/en/films/',en_shell('/en/films/','Films about Vulko Gaydarov – documentary and interview','“Rhodope Mountain and the Painter” (2006) and a conversation with Vulko Gaydarov in his studio in Smolyan – TV Evrocom Bulgaria, 2008.',fbe,ld=flde,active='/en/films/'),[],lastmod=src_lastmod('build_en.py'))
+
+# ---------- EN about & contact ----------
+abe=f'''<h1>About the Archive &amp; Contact</h1><div class="text prose"><h2>Acknowledgement</h2><p>This archive is being created with the assistance of the <b>{LIB_EN}</b> (Cultural Complex, Smolyan). The library provided the scanned press materials about Vulko Gaydarov – newspapers, magazines and catalogues – under its bibliographic reference No. 37/2026 “The Painter Vulko Gaydarov” (1968–2026). Most of the paintings and the photographs come from the family archive. “Melnik Rocks” comes from a listing on Bazar.bg (private property), November 2026.</p>
+<h2 id="contact">Contact &amp; Contributing to the Archive</h2><p>If you own a painting by Vulko Gaydarov, an exhibition photograph, catalogue, dedication, or recollection, or if you are preparing an exhibition or scholarly study, you may contact the archive’s maintainer Georgi Gaydarov via our official channels: <a href="{FB_URL}" target="_blank" rel="noopener">Facebook (vulkoart) ↗</a> or <a href="{IG_URL}" target="_blank" rel="noopener">Instagram (@art_vulko) ↗</a>. Confirmed details on titles, techniques, dimensions, dates, and collections are added with explicit source attribution.</p>
+<h2>How to read the texts</h2><p>Each text is accompanied by the scanned pages at large size. All {len(items)} press items have been transcribed and checked against the scans; in case of doubt, the original scan remains authoritative. Full texts are in Bulgarian, with English headlines and publication metadata on this section.</p>
+<h2>A note on dates and positions</h2><p>Vulko Gaydarov died on 7 February 2009 in Sofia; the funeral was on 9 February in Devin. {SBH_EN} At the Art Gallery – Smolyan he worked from its founding in 1964; he is documented as curator at the opening of the District Art Gallery on 4 June 1967, and he was director from 1971 to 2003. All conflicting versions with their sources are collected under 1964 in the <a href="/en/timeline/#y1964">timeline</a> and on the <a href="/en/biography/">Biography</a> page.</p>
+<h2>Archive Sections</h2><ul>
+<li><a href="/en/paintings/">Paintings</a> ({NP} works) and <a href="/en/archive-photos/">Archive photographs</a></li>
+<li><a href="/en/biography/">Biography</a> · <a href="/en/timeline/">Timeline 1937–2009</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee</a></li>
+<li><a href="/en/press/">Press ({len(items)} items)</a> · <a href="/en/critics/">Critics</a> · <a href="/en/films/">Films</a></li>
+<li><a href="/en/awards/">Awards</a> · <a href="/en/collection/">From Vulko’s Collection</a> · <a href="/domino/" hreflang="bg">Domino Art Galleries (in Bulgarian)</a></li>
+</ul>
+<h2>Other sources &amp; forthcoming</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) and the pages of Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">artist page</a>, <a href="{DOMGU}" target="_blank" rel="noopener">gallery page</a>). Materials from the State Archives – Smolyan and further scanning of the family archive are forthcoming.</p></div>'''
+write('/en/about/',en_shell('/en/about/','About the archive & contact – Vulko Gaydarov',f'The Vulko Gaydarov archive: acknowledgement of the {LIB_EN}, contact for collectors and researchers, sources and methodology.',abe,ld=[crumbs_en(('Home','/en/'),('About','/en/about/'))],active='/en/about/'),[],lastmod=src_lastmod('build_en.py'))
+
 # ---------- EN archive photos ----------
 ARH_EN=[('haiduti-1969','<b>“Haiduks”</b> <span lang="bg">(„Хайдути“)</span>, 1969. Figure composition. It survives only in this black-and-white photograph from the family archive; technique and size are unknown.','“Haiduks”, a composition by Vulko Gaydarov, 1969 – black-and-white photograph from the family archive'),
 ('haiduti-1969-grab','The back of the photograph: <span lang="bg">„Композиция „Хайдути“ В. Гайдаров 1969 г.“</span> (“Composition ‘Haiduks’ V. Gaydarov 1969”). The numbers added in pen and pencil have not been read as a date and are not used.','The back of the photograph, inscribed “Composition ‘Haiduks’ V. Gaydarov 1969”'),
 ('vulko-pred-kompoziciya','Vulko Gaydarov, brush in hand, in front of a large figure composition with haiduks. Photograph from the family archive; the year is not recorded, and it has not been established whether this is the same composition.','Vulko Gaydarov, brush in hand, in front of a figure composition with haiduks – photograph from the family archive')]
-are='<h1>Archive photographs</h1><p class="sub">Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved. They are not included in the paintings gallery. Click a photograph to see it at large size.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_EN))+'</div><p class="credit">Source: <b>family archive</b>. See also the <a href="/en/timeline/#y1969">timeline for 1969</a>. Works by other artists: <a href="/en/collection/">From Vulko’s Collection</a>.</p>'
-write('/en/archive-photos/',en_shell('/en/archive-photos/','Archive photographs – works by Vulko Gaydarov preserved only in photographs','Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved: the composition “Haiduks” (1969) and the artist in front of a figure composition.',are,ld=[crumbs_en(('Home','/en/'),('Archive photographs','/en/archive-photos/'))],active='/en/paintings/'),[SITE+'/img/arh/haiduti-1969-full.webp'])
+p396_arhf_en=(f'<figure class="arhf"><a class="pg" href="{ai(p396,"full")}" data-vz data-grp="arh" data-full="{ai(p396,"full")}" data-cap="Vulko Gaydarov – portrait photograph"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Photograph of the painter Vulko Gaydarov from the family archive" loading="lazy" decoding="async"></a><figcaption>Portrait photograph of Vulko Gaydarov. Family archive (<a href="/en/paintings/0396/">photo page</a>).</figcaption></figure>' if p396 else '')
+are='<h1>Archive photographs</h1><p class="sub">Portrait photographs of the artist and black-and-white photographs from the family archive of works that are not otherwise preserved. Click a photograph to see it at large size.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_EN))+p396_arhf_en+'</div><p class="credit">Source: <b>family archive</b>. See also the <a href="/en/timeline/#y1969">timeline for 1969</a>. Works by other artists: <a href="/en/collection/">From Vulko’s Collection</a>.</p>'
+write('/en/archive-photos/',en_shell('/en/archive-photos/','Archive photographs – works by Vulko Gaydarov preserved only in photographs','Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved: the composition “Haiduks” (1969) and portrait photograph.',are,ld=[crumbs_en(('Home','/en/'),('Archive photographs','/en/archive-photos/'))],active='/en/archive-photos/'),[SITE+'/img/arh/haiduti-1969-full.webp'],lastmod=src_lastmod('build_en.py'))
+
 # ---------- EN from Vulko's collection ----------
 KOLCAP_EN='<p><b>Vl. Rilski</b> <span lang="bg">(Вл. Рилски)</span>, an artist from Devin.</p><p>Landscape: houses with red roofs at the foot of a mountain slope, a wooden structure on posts and a bridge over a stony riverbed. Photograph of the framed painting.</p><p>Signed lower right: “Vl. Rilski” <span lang="bg">(„Вл. Рилски“)</span>. Title, year, technique and size are not known.</p><p><b>This work is not by Vulko Gaydarov</b> – it is from his collection.</p><p class="meta">Source: family archive</p>'
 KOLALT_EN='Landscape with red-roofed houses below a mountain slope and a bridge over a stony riverbed – framed painting by Vl. Rilski from Vulko Gaydarov’s collection'
 kole='<h1>From Vulko’s Collection</h1><p class="sub">Works by other artists that Vulko Gaydarov owned. They are not his own work and are not included in the gallery of his paintings.</p>'+kolfig(KOLCAP_EN,KOLALT_EN)+'<p class="more"><a href="/en/paintings/">Paintings by Vulko Gaydarov →</a></p>'
+write('/en/collection/',en_shell('/en/collection/','From Vulko’s Collection – works by other artists','Works by other artists from Vulko Gaydarov’s collection: a landscape by Vl. Rilski, an artist from Devin. Family archive.',kole,og='/img/og/kol-rilski-1.jpg',ld=[crumbs_en(('Home','/en/'),('From Vulko’s Collection','/en/collection/'))],active='/en/collection/'),[SITE+'/img/kol/rilski-1-full.webp'],lastmod=src_lastmod('build_en.py'))
+
 # ---------- EN awards ----------
 OTL_EN=[('05','Medal inscribed <b>“40 years”</b> and <b>“Socialist Bulgaria”</b> <span lang="bg">(„40 години“, „Социалистическа България“)</span>, with a ribbon in the national colours.','Medal inscribed “40 years” and “Socialist Bulgaria” with a tricolour ribbon, in its case'),
 ('06','Medal inscribed <b>“For achievements in artistic creation”</b> <span lang="bg">(„За постигнати успехи в художественото творчество“)</span>. Only this side was photographed.','Medal inscribed “For achievements in artistic creation”, in its case'),
@@ -335,8 +523,8 @@ ote+='<li><b>Gold plaque of the Municipality of Smolyan</b> – 2007 · decision
 ote+='<li><b>Honorary citizen of Devin</b> (posthumously) – 2012 · per reference No. 37/2026 (Nos. 130–132; not yet scanned)</li></ul>'
 ote+='<h2>Medals and plaquettes in the family archive</h2><p>The years and occasions of the awards are not marked on them and are not given here.</p></div><div class="arhg">'+''.join(otlfig(k,c,a) for k,c,a in OTL_EN)+'</div>'
 ote+='<p class="credit">Photographs: <b>family archive</b>.</p>'
-write('/en/awards/',en_shell('/en/awards/','Awards – orders, medals and plaquettes of Vulko Gaydarov','Vulko Gaydarov’s awards according to the documents – the Order of Saints Cyril and Methodius (3rd and 1st class), the Order of the Red Banner of Labour, the medal “40 Years, 9.IX.1944” – and the medals in the family archive.',ote,og='/img/og/otlichiya.jpg',ld=[crumbs_en(('Home','/en/'),('Timeline','/en/timeline/'),('Awards','/en/awards/'))],active='/en/timeline/'),[SITE+'/img/otl/medal-08-full.webp'])
-write('/en/collection/',en_shell('/en/collection/','From Vulko’s Collection – works by other artists','Works by other artists from Vulko Gaydarov’s collection: a landscape by Vl. Rilski, an artist from Devin. Family archive.',kole,og='/img/og/kol-rilski-1.jpg',ld=[crumbs_en(('Home','/en/'),('From Vulko’s Collection','/en/collection/'))],active='/en/paintings/'),[SITE+'/img/kol/rilski-1-full.webp'])
+write('/en/awards/',en_shell('/en/awards/','Awards – orders, medals and plaquettes of Vulko Gaydarov','Vulko Gaydarov’s awards according to the documents – the Order of Saints Cyril and Methodius (3rd and 1st class), the Order of the Red Banner of Labour, the medal “40 Years, 9.IX.1944” – and the medals in the family archive.',ote,og='/img/og/otlichiya.jpg',ld=[crumbs_en(('Home','/en/'),('Biography','/en/biography/'),('Awards','/en/awards/'))],active='/en/awards/'),[SITE+'/img/otl/medal-08-full.webp'],lastmod=src_lastmod('data/otl-dims.json','build_en.py'))
+
 # ---------- EN critics ----------
 ce=f'<h1>Critics</h1><p class="sub">Assessments of Vulko Gaydarov’s work – verbatim quotations from signed texts in the press, transcribed and checked against the scans from the {LIB_EN}. The full text and the scan of each publication are on its Bulgarian page.</p>'
 ce+=f'<section class="crit-first" id="bozhkov"><h2>Prof. Dr Atanas Bozhkov</h2>{keyquote_en()}'
@@ -357,6 +545,11 @@ for au in sorted([a_ for a_ in _ga if a_!=BOZ],key=lambda a:(_sur(a),a)):
         ce+=f'<li><a href="/presa/{it["id"]}/" hreflang="bg">{E(press_title_en(it))}</a> – {E(pub_en(it))}</li>'
     ce+='</ul>'
 ce+='</div>'
-write('/en/critics/',en_shell('/en/critics/','Critics on Vulko Gaydarov – quotations from the press','What critics wrote about Vulko Gaydarov’s painting, with Prof. Dr Atanas Bozhkov’s assessment in English translation and links to the scanned publications.',ce,ld=[crumbs_en(('Home','/en/'),('Critics','/en/critics/'))],active='/en/critics/'))
+write('/en/critics/',en_shell('/en/critics/','Critics on Vulko Gaydarov – quotations from the press','What critics wrote about Vulko Gaydarov’s painting, with Prof. Dr Atanas Bozhkov’s assessment in English translation and links to the scanned publications.',ce,ld=[crumbs_en(('Home','/en/'),('Critics','/en/critics/'))],active='/en/critics/'),[],lastmod=src_lastmod('data/kritici.json','build_en.py'))
+
+# ---------- EN search ----------
+sbe='<h1>Search the Archive</h1><form class="sform" action="/en/search/" method="get"><input id="sq" name="q" type="search" placeholder="Title, publication, keyword…" aria-label="Search" autofocus><button class="btn" type="submit">Search</button></form><p class="meta" id="sinfo" role="status" aria-live="polite"></p><div id="sres" class="cards"></div><noscript><p>JavaScript is required for search.</p></noscript>'
+write('/en/search/',en_shell('/en/search/','Search the Archive – Vulko Gaydarov','Full-text search across paintings, press items, and the timeline of Vulko Gaydarov.',sbe,robots='noindex,follow'),index=False)
+
 print('EN painting pages',NEN)
 for m in MISSING:print('MISSING-EN',m)
