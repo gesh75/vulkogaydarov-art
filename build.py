@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for the Vulko Gaydarov archive (museum edition).
 Usage: python3 build.py [--mode preview|launch] [--site-url https://...]
-Images are produced by images.py (cached in dist/img). Reuses data/texts from the repo."""
+Web images live in assets-base/img, with assets-extra/img layered on top. images.py may still cache into dist/img as a local fallback. Reuses data/texts from the repo."""
 import json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess
 from PIL import Image,ImageDraw
 ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist')
@@ -82,7 +82,9 @@ SBH='Съюз на българските художници'
 
 # ---------- static assets ----------
 os.makedirs(D,exist_ok=True)
-if A.out!='dist' and os.path.exists(R+'dist/img') and not os.path.exists(D+'img'):shutil.copytree(R+'dist/img',D+'img')
+if not os.path.exists(D+'img'):
+    if os.path.exists(R+'assets-base/img'):shutil.copytree(R+'assets-base/img',D+'img')
+    elif A.out!='dist' and os.path.exists(R+'dist/img'):shutil.copytree(R+'dist/img',D+'img')
 if os.path.exists(R+'assets-extra/img'):shutil.copytree(R+'assets-extra/img',D+'img',dirs_exist_ok=True)
 for d in('assets','assets/fonts'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)

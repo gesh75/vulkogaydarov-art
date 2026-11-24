@@ -15,6 +15,8 @@ The repository is private. The live site is deployed only from Grok Bot’s mach
 - `src/` — шаблони, стилове, шрифтове / templates, styles, fonts
 - `data/` — данни за картини, преса и критици / paintings, press and critics data
 - `texts/` — преписи на пресата / press transcriptions
+- `assets-base/img/` — постоянни уеб изображения (картини, сканове, OG) / permanent web images (paintings, scans, OG)
+- `assets-extra/img/` — допълнителни/нови изображения, наслагват се отгоре / extra images, layered on top
 - `images.py` — генерира уеб изображения от външни оригинали / builds web images from external originals
 - `wrangler.launch.jsonc` — продукционен Worker `vulko-gaydarov-archive`
 - `wrangler.jsonc` — отделен preview Worker, не е живият сайт / separate preview Worker, not the live site
@@ -29,9 +31,9 @@ python3 build.py --mode launch --out dist-launch --site-url https://vulkogaydaro
 
 A missing English translation is printed as `MISSING-EN`.
 
-Уеб изображенията се очакват в `dist/img` и при нужда се копират към `dist-launch/img`. Оригиналните сканове с висока резолюция не са в това репо. `images.py` ги чете от локални архиви на машината на Grok Bot (`vulko-archive/originals-picks` и `vulko-library/pages`).
+Уеб изображенията са в `assets-base/img/` и `assets-extra/img/` и при билд се копират към изходната папка. Ако `assets-base/img` липсва, генераторът използва локалния кеш `dist/img`, когато го има. Оригиналните сканове с висока резолюция не са в това репо. `images.py` ги чете от локални архиви на машината на Grok Bot (`vulko-archive/originals-picks` и `vulko-library/pages`).
 
-Web images are expected in `dist/img` and are copied to `dist-launch/img` when needed. Original high-resolution scans are not in this repository. `images.py` reads them from local archives on Grok Bot’s machine (`vulko-archive/originals-picks` and `vulko-library/pages`).
+Web images live in `assets-base/img/` and `assets-extra/img/` and are copied into the build output. If `assets-base/img` is absent, the generator falls back to the local `dist/img` cache when it exists. Original high-resolution scans are not in this repository. `images.py` reads them from local archives on Grok Bot’s machine (`vulko-archive/originals-picks` and `vulko-library/pages`).
 
 ## Деплой / Deploy
 
