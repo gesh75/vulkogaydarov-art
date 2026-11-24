@@ -83,6 +83,7 @@ SBH='Съюз на българските художници'
 # ---------- static assets ----------
 os.makedirs(D,exist_ok=True)
 if A.out!='dist' and os.path.exists(R+'dist/img') and not os.path.exists(D+'img'):shutil.copytree(R+'dist/img',D+'img')
+if os.path.exists(R+'assets-extra/img'):shutil.copytree(R+'assets-extra/img',D+'img',dirs_exist_ok=True)
 for d in('assets','assets/fonts'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)
 css=open(R+'src/fonts.css').read()+'\n'+open(R+'src/style.css').read()
@@ -165,8 +166,8 @@ def tech_bucket(a):
     return a['technique'] if tech_known(a) else 'unspecified'
 def art_genre(a):
     t=a['title'].lower()
-    if a.get('portrait') or 'портрет' in t or 'жена в' in t or 'старци' in t or 'родопчанка' in t or 'баба добра' in t or t=='пепа':return 'portrait'
-    if any(w in t for w in('цветя','лилии','ваза','кана','натюрморт','букет')):return 'still-life'
+    if a.get('portrait') or 'портрет' in t or 'жена в' in t or 'старци' in t or 'родопчанка' in t or 'баба добра' in t or 'девойка' in t or t=='пепа':return 'portrait'
+    if any(w in t for w in('цветя','лилии','ваза','кана','стомна','прозорец','натюрморт','букет')):return 'still-life'
     return 'landscape'
 
 FB_URL='https://www.facebook.com/vulkoart';IG_URL='https://www.instagram.com/art_vulko/'

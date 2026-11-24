@@ -139,3 +139,48 @@ KQ_EN.update({('rb-smolyan-94','Майстор на духовното'):'A mast
 ('rb-smolyan-101','Живописта на Вълко'):'Vulko Gaydarov’s painting is the rich palette of the seasons, of the Bulgarian seasons, of our longing for fine weather.',
 ('rb-smolyan-107_1','Сред толкова неща'):'Among so many things that divide us and set us against one another, the artist brings us together with his paintings. They are good and beautiful because they are born from the heart of nature. And it never lies.',
 ('rb-smolyan-91','Бях виждал например'):'I had seen works by Vulko Gaydarov before, but I did not expect such subtle painting.'})
+
+# --- 37 fw1 canvases added 2026-11 ---
+TITLES.update({
+    'Есенни дървета и планински хребет': 'Autumn Trees and Mountain Ridge',
+    'Планинско градче с главна улица': 'Mountain Town with Main Street',
+    'Стари къщи и голи дървета': 'Old Houses and Bare Trees',
+    'Зимна уличка в село': 'Winter Lane in a Village',
+    'Бели къщи на планински склон': 'White Houses on a Mountain Slope',
+    'Заснежен склон с църква и къщи': 'Snowy Slope with Church and Houses',
+    'Индустриална постройка с жълта машина в скалист пролом': 'Industrial Building with Yellow Vehicle in a Rocky Gorge',
+    'Жълти есенни дървета край планински склон': 'Yellow Autumn Trees by a Mountain Slope',
+    'Планинска долина с две къщи': 'Mountain Valley with Two Houses',
+    'Планински пролом с гора': 'Mountain Gorge with Forest',
+    'Нощен прозорец': 'Night Window',
+    'Тъмен планински масив и селце': 'Dark Mountain Massif and Village',
+    'Меандър на река и църква на хоризонта': 'River Meander and Church on the Horizon',
+    'Тясна уличка с бели къщи': 'Narrow Street with White Houses',
+    'Стари каменни къщи': 'Old Stone Houses',
+    'Строителни фургони и скеле под планина': 'Construction Trailers and Scaffolding beneath a Mountain',
+    'Висока планинска долина': 'High Mountain Valley',
+    'Градски площад с камион и планини': 'Town Square with Truck and Mountains',
+    'Къщи в здрач под скали': 'Houses at Dusk beneath Rocks',
+    'Натюрморт със стомна, ваза и цветя': 'Still Life with Pitcher, Vase and Flowers',
+    'Канал с каменен мост и лодки': 'Canal with Stone Bridge and Boats',
+    'Заснежено село и дървета под планината': 'Snowy Village and Trees under the Mountain',
+    'Зелени планински върхове': 'Green Mountain Peaks',
+    'Девойка в родопска носия': 'Young Woman in Rhodope Folk Costume',
+    'Светлозелена гора пред сини върхове': 'Light Green Forest before Blue Peaks',
+    'Златни дървета пред синя планина': 'Golden Trees before a Blue Mountain',
+    'Цветя в черна ваза': 'Flowers in a Black Vase',
+    'Родопски къщи на стръмен склон': 'Rhodope Houses on a Steep Slope',
+    'Сини хълмове и река в долината': 'Blue Hills and River in the Valley',
+    'Кафяви родопски хълмове в мъгла': 'Brown Rhodope Hills in Mist',
+    'Планинско село в сива гама': 'Mountain Village in Grey Tones',
+    'Път към къщи в планината': 'Road to Houses in the Mountains',
+    'Морски плаж с два чадъра': 'Seaside Beach with Two Umbrellas',
+    'Къщи в подножието на есенен склон': 'Houses at the Foot of an Autumn Slope',
+    'Бели къщи и пътека на зелен склон': 'White Houses and Path on a Green Slope',
+    'Планински ридове и къщи в низината': 'Mountain Ridges and Houses in the Valley',
+    'Сини планини и гора в здрач': 'Blue Mountains and Forest at Dusk',
+})
+NOTES.update({
+    'Снимка на платното от семейния архив (Vulko_Suzi_Archive), добавена през ноември 2026 г. Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно).': 'Photograph of the canvas from the family archive (Vulko_Suzi_Archive), added in November 2026. Identified with the reproduction published in Evropa magazine, no. 3, 2008 (81×65 cm, oil on canvas).',
+})
+PX_EN['p0227'] = 'Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.76).'
