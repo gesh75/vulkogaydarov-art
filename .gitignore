@@ -1,0 +1,26 @@
+# Generated / local build output
+node_modules/
+dist/
+dist-launch/
+__pycache__/
+*.pyc
+.Python
+.venv/
+venv/
+
+# Backups, screenshots, logs, editor leftovers
+backup*/
+screenshots/
+*.bak*
+*.log
+.DS_Store
+Thumbs.db
+
+# Cloudflare / secrets — never commit credentials
+.wrangler/
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key

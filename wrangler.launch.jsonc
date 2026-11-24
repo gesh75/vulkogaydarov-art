@@ -1,0 +1,8 @@
+{
+  // LAUNCH config (not deployed). Builds the indexable site from ./dist-launch.
+  // Production Worker name is kept; after the domain is bought/added in Cloudflare, uncomment routes.
+  "name": "vulko-gaydarov-archive",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist-launch", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  // , "routes": [ { "pattern": "vulkogaydarov.art", "custom_domain": true } ]
+}

@@ -1,0 +1,141 @@
+# English translations for the Vulko Gaydarov archive (translation only; no new facts).
+# Keys are the Bulgarian source strings/ids, so Bulgarian edits that have no translation fall back visibly (build prints MISSING-EN).
+TITLES={
+'Есенна мъгла край Девин':'Autumn Mist near Devin','Скали край Триград':'Rocks near Trigrad','Цветя в кана':'Flowers in a Jug','Родопска ливада':'Rhodope Meadow',
+'Лято в Родопите II':'Summer in the Rhodopes II','Здрач край Смолян':'Dusk near Smolyan','Цветя в червена ваза':'Flowers in a Red Vase','Планина край Батак':'Mountain near Batak',
+'Пейзаж от Средногорци':'Landscape from Srednogortsi','Село в Родопите III':'Village in the Rhodopes III','Сини хълмове край Смолян':'Blue Hills near Smolyan','Кипариси':'Cypresses',
+'Зима в Долен':'Winter in Dolen','Скали край Гребенец':'Rocks near Grebenets','Зимни върхове':'Winter Peaks','Морски бряг II':'Seashore II',
+'Мъглива сутрин в Родопите':'Misty Morning in the Rhodopes','Родопска пролет':'Rhodope Spring','Есенен път':'Autumn Road','Брези край Смолян':'Birches near Smolyan',
+'Край Смолян':'Near Smolyan','Къщи в Широка лъка':'Houses in Shiroka Laka','Стари къщи в Смолян':'Old Houses in Smolyan','Лодки':'Boats','Къщи в Смолян':'Houses in Smolyan',
+'Жена в синьо':'Woman in Blue','Есен в Широка лъка':'Autumn in Shiroka Laka','Двама старци':'Two Old Men','Лилии на прозорец':'Lilies at a Window',
+'Есенна долина край Триград':'Autumn Valley near Trigrad','Родопска есен III':'Rhodope Autumn III','Созопол':'Sozopol','Църквата в Смолян':'The Church in Smolyan',
+'Портрет на Симо (Симеон Николов), художник от Смолян':'Portrait of Simo (Simeon Nikolov), Painter from Smolyan','Родопчанка в носия':'Rhodope Woman in Folk Costume',
+'Къщи в Долен':'Houses in Dolen','Стари къщи в Широка лъка':'Old Houses in Shiroka Laka','Есен в Родопите II':'Autumn in the Rhodopes II','Хълм край Девин':'Hill near Devin',
+'Есен край Батак':'Autumn near Batak','Зимна вечер в Широка лъка':'Winter Evening in Shiroka Laka','Родопска есен II':'Rhodope Autumn II','Есен край Девин':'Autumn near Devin',
+'Пътека в Родопите':'Path in the Rhodopes','Есенни хълмове край Смолян':'Autumn Hills near Smolyan','Огнена есен в Родопите':'Fiery Autumn in the Rhodopes','Широка лъка':'Shiroka Laka',
+'Толедо, Испания':'Toledo, Spain','Зима в Широка лъка':'Winter in Shiroka Laka','Зима в Родопите':'Winter in the Rhodopes','Вълко Гайдаров':'Vulko Gaydarov','Автопортрет':'Self-Portrait',
+'Пепа':'Pepa','Баба Добра':'Granny Dobra','Портрет на Кольо Шишманов':'Portrait of Kolyo Shishmanov','Портрет на Пепа':'Portrait of Pepa','Детски портрет':'Portrait of a Child',
+'Пролет в Родопите':'Spring in the Rhodopes','Село в Родопите II':'Village in the Rhodopes II','Зима в Средногорци':'Winter in Srednogortsi','Край Стойките':'Near Stoykite',
+'Есенна гора':'Autumn Forest','Мъглива зима край Девин':'Misty Winter near Devin','Зима в Момчиловци':'Winter in Momchilovtsi','Гребенец':'Grebenets','Мъглив ден край Смолян':'Misty Day near Smolyan',
+'Край Триград':'Near Trigrad','Зима край Смолян':'Winter near Smolyan','Морски бряг':'Seashore','Лято в Родопите':'Summer in the Rhodopes','Стара къща в Широка лъка':'Old House in Shiroka Laka',
+'Родопска есен':'Rhodope Autumn','Зимна вечер в Долен':'Winter Evening in Dolen','Село в Родопите':'Village in the Rhodopes','Есен в Родопите':'Autumn in the Rhodopes','Лято край Батак':'Summer near Batak',
+'Мъжки портрет':'Portrait of a Man','Мелнишки скали':'Melnik Rocks','Брезова гора през есента':'Birch Forest in Autumn','Лятна гора с пътека и къща':'Summer Forest with Path and House',
+'Лятна гора с фигура':'Summer Forest with Figure','Есенни хълмове с къща':'Autumn Hills with House','Есенни хълмове и дървета':'Autumn Hills and Trees','Есенна гора с брези':'Autumn Forest with Birches',
+'Златна есен в брезовата гора':'Golden Autumn in the Birch Forest','Зимен пейзаж с къщи':'Winter Landscape with Houses','Зимни хълмове':'Winter Hills','Заснежена планина':'Snow-Covered Mountain',
+'Улица с хотел и палма':'Street with Hotel and Palm Tree','Борове над морето':'Pines above the Sea','Лятно поле с къщи':'Summer Field with Houses','Зелен пейзаж с река':'Green Landscape with River',
+'Златни поля и планини':'Golden Fields and Mountains','Есенни хълмове и облаци':'Autumn Hills and Clouds','Есенни хълмове':'Autumn Hills','Късна есен с брези':'Late Autumn with Birches',
+}
+TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','снимка':'photograph'}
+NOTES={
+'На гърба, с ръката на художника: „Мелнишки скали / В. Гайдаров — на Тончо!“. Подпис долу вдясно на лицевата страна: „В. Гайдаров“.':
+ 'On the back, in the artist’s hand: <span lang="bg">„Мелнишки скали / В. Гайдаров — на Тончо!“</span> (“Melnik Rocks / V. Gaydarov — to Toncho!”). Signature lower right on the front: <span lang="bg">„В. Гайдаров“</span>.',
+'Снимките са от обява в Bazar.bg (частна собственост), ноември 2026.':'The photographs come from a listing on Bazar.bg (private property), November 2026.',
+'Снимка на платното, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.':'Photograph of the canvas, added to the archive in November 2026. The title is a working title and describes only the motif.',
+}
+PX_EN={'p0500':'Size: <b>67/52 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-36/" hreflang="bg">Catalogue “Vulko Gaydarov. Painting” (Union of Bulgarian Artists, 1987), captions under the reproductions</a>. Identified by the title “Portrait of a Child” (<span lang="bg">„Детски портрет“</span>), oil on canvas, ratio 52:67 = 0.776 (the scan is 0.776).'}
+PRESS={
+'fam-1999-galeriya-35-godini':'The Art Gallery celebrates 35 years since its founding',
+'fam-1980-kurdov-cvyat':'Colour, a Symbol of Light',
+'fam-1980-ralcheva-zhivopisen-svyat':'In an Attractive Painterly World',
+'fam-1986-bagri-narodna-kultura':'Colours from the Rhodopes',
+'fam-1969-telegrama-balkanski':'Congratulatory telegram from People’s Artist Nenko Balkanski',
+'fam-1988-bozhkov-slovo-pazardzhik':'Address at the opening of the solo exhibition in Pazardzhik, 1988',
+'fam-1980-belezhka-ruski-6':'Note on the solo exhibition at 6 Ruski Blvd, 1980',
+'rb-smolyan-1':'An Original Painter','rb-smolyan-3':'On His Own Path – Sincerely and Directly',
+'rb-smolyan-4':'Deep in the Mountains. In Smolyan – the First Solo Exhibition of the Painter Vulko Gaydarov','rb-smolyan-7':'The Exhibition of Vulko Gaydarov',
+'rb-smolyan-9':'Sincere and Moving Art','rb-smolyan-13':'“My Paintings Begin in the Rhodopes...”','rb-smolyan-17':'The Path of Hard-Won Experience',
+'rb-smolyan-19':'The Path to Truth. A Conversation with the Painter Vulko Gaydarov','rb-smolyan-24':'With His Own Rhodope Hand','rb-smolyan-34':'Colours from the Rhodopes',
+'rb-smolyan-36':'Vulko Gaydarov. Painting (exhibition catalogue, Sofia 1987)','rb-smolyan-37':'Painting of Contemplation','rb-smolyan-38':'A Fruitful Creative Path',
+'rb-smolyan-39':'The Painter Vulko Gaydarov: “There Can Be No Peace in the Artist’s Soul”','rb-smolyan-43':'The Critic in the Exhibition Hall: The Sources of the Human Inner Life',
+'rb-smolyan-48':'Time for Creative Work: A Rhodope Painter in Cyprus','rb-smolyan-52':'The Colours of the Years','rb-smolyan-55':'In Art You Cannot Lie',
+'rb-smolyan-56':'Vulko Gaidarov – catalogue of the exhibition in Getafe, Madrid (in Spanish)','rb-smolyan-60':'Rhodope Colours around the World',
+'rb-smolyan-71':'I Will Always Paint, Even in the Next World','rb-smolyan-75':'Painting Is My Religion. Vulko Gaydarov Talks to “Duma”',
+'rb-smolyan-78':'The Painter Vulko Gaydarov at 60: The Best Day Begins at the Easel','rb-smolyan-83':'Rhodope Freshness in the Capital',
+'rb-smolyan-96':'The Only Thing That Awes Me Is the Whiteness of the Canvas','rb-smolyan-98':'Fewer Nitrates in Culture! The Painter Vulko Gaydarov Talks to “Duma”',
+'rb-smolyan-102':'Exhibition of Vulko Gaydarov at the Members of Parliament Club (photo report)','rb-smolyan-112':'Vulko Gaydarov “Tells” the Human Seasons in Landscapes',
+'rb-smolyan-114':'Vulko Gaydarov: A Painter Paints as Long as He Lives...','rb-smolyan-116':'The Poetic World of Vulko Gaydarov (“Atelier” column)',
+'rb-smolyan-120':'In Memory of Vulko Gaydarov (27.01.1937 – 7.02.2009)','rb-smolyan-121':'Vulko Gaydarov Has Died',
+'rb-smolyan-121_1':'In memoriam. The Painter Vulko Gaydarov Has Died at 72','rb-smolyan-124':'The Poetic World of Vulko Gaydarov',
+'rb-smolyan-128':'We Remember Vulko Gaydarov with a Jubilee Exhibition','rb-smolyan-128_1':'The Great Painter Vulko Gaydarov Honoured with an Exhibition',
+'rb-smolyan-135':'Exhibition of Vulko Gaydarov Marking 80 Years since His Birth Opened at the Gallery','rb-smolyan-137':'Vulko Gaydarov – a chapter from the book “The Unforgettable Forgotten”',
+'rb-smolyan-2':'The First Solo Exhibition of the Painter Vulko Gaydarov','rb-smolyan-8':'Rhodope Landscapes in Sofia','rb-smolyan-12':'Second Solo Exhibition',
+'rb-smolyan-14':'Art for the People','rb-smolyan-15':'The Art of Vulko Gaydarov','rb-smolyan-16':'The District Art Gallery – a Source of Spiritual Enrichment',
+'rb-smolyan-20':'A Treasury of Beauty','rb-smolyan-21':'Exhibition Opened','rb-smolyan-22':'With a Sense of Authenticity','rb-smolyan-23':'On the Path of the Great Truths',
+'rb-smolyan-25':'“Winter in Smolyan”','rb-smolyan-27':'Discovering Secrets','rb-smolyan-28':'Painter – to V. Gaydarov (poem)',
+'rb-smolyan-29':'The District Art Gallery Will Visit the Capital','rb-smolyan-30':'Wealth for Everyone','rb-smolyan-31':'Both in the Heart and in Art',
+'rb-smolyan-32':'A Solo Showing','rb-smolyan-33':'Lyricism and a Sense of Measure','rb-smolyan-35':'Sips of Well Water','rb-smolyan-41':'A Sincere Artist of the Rhodopes',
+'rb-smolyan-42':'A Rhodope Breeze in Summer Sofia','rb-smolyan-44':'Harmony in Colours','rb-smolyan-44_1':'A Piano Sound','rb-smolyan-46_1':'Reasoned Rapture',
+'rb-smolyan-47':'The Exhibition of Valeri Panicharov','rb-smolyan-49':'Time for Creative Work','rb-smolyan-50':'A World of Art','rb-smolyan-54':'The Endurance of Talent',
+'rb-smolyan-5':'Before the Exhibition “Rodopa–72”','rb-smolyan-10':'Beauty Transformed','rb-smolyan-40':'Like a Quiet Rhodope Melody','rb-smolyan-45':'Inspiration from the Rhodopes',
+'rb-smolyan-51':'Green Tenderness','rb-smolyan-58':'Before an Exhibition in Madrid','rb-smolyan-59':'Left for Madrid','rb-smolyan-61':'Art Is Born of Love',
+'rb-smolyan-66':'Vulko Gaydarov’s 12th Solo Exhibition','rb-smolyan-68':'Exhibition of Vulko Gaydarov in the Capital','rb-smolyan-69':'Smolyan Painter Opens Exhibition in a Bank',
+'rb-smolyan-70':'Vulko Gaydarov Opens His 15th Solo Exhibition in Sofia','rb-smolyan-76':'A Winter Landscape by the Smolyan Painter',
+'rb-smolyan-79':'The Man Who Speaks the Language of Stone and Wood','rb-smolyan-46':'With Emotional Colouring','rb-smolyan-53':'Captivating Painting',
+'rb-smolyan-57':'An Invitation to London','rb-smolyan-64':'For Admirers of Landscape Painting','rb-smolyan-67':'A Look into the Intimate World of the Painter Vulko Gaydarov',
+'rb-smolyan-80_1':'Jubilee Exhibition of Vulko Gaydarov','rb-smolyan-81':'The Painter Vulko Gaydarov Opens His 15th Solo Exhibition',
+'rb-smolyan-82':'Vulko Gaydarov Never Tired of Painting the Rhodopes','rb-smolyan-82_1':'Opened a Jubilee Exhibition in Sofia','rb-smolyan-84':'“Dissonance” Shows Landscapes',
+'rb-smolyan-86':'The Smolyan Painter and Director of the Town’s Art Gallery Vulko Gaydarov Takes Part in a National Painting Plein-Air in Montana',
+}
+PUB_OVR={
+'fam-1999-galeriya-35-godini':'Otzvuk (Smolyan), 13 December 1999',
+'fam-1980-kurdov-cvyat':'unknown publication, 1980',
+'fam-1980-ralcheva-zhivopisen-svyat':'unknown publication (Targovishte?), 25 December 1980',
+'fam-1986-bagri-narodna-kultura':'Narodna Kultura, no. 33, 15 August 1986',
+'fam-1969-telegrama-balkanski':'Telegram (family archive)',
+'fam-1988-bozhkov-slovo-pazardzhik':'Address (typescript, family archive)',
+'fam-1980-belezhka-ruski-6':'Handwritten note (family archive)',
+'rb-smolyan-36':'Catalogue “Vulko Gaydarov. Painting” (Union of Bulgarian Artists), catalogue, 13 pp., 1987',
+'rb-smolyan-56':'Catalogue “Vulko Gaidarov” (Centro Cultural, Getafe – Madrid), catalogue, 8 pp., 1991 (October)',
+'rb-smolyan-137':'Book “The Unforgettable Forgotten” – reader 1 (Svetozar Kazandzhiev), Smolyan, 2019',
+}
+ROLES={'изкуствоведка (по №15)':'art critic (per No. 15)','кореспондент на „Отечествен фронт“':'correspondent of “Otechestven Front”','з. д. к. проф.':'Honoured Cultural Worker, Prof.',
+'изкуствовед':'art critic','изкуствовед (по №44)':'art critic (per No. 44)','кореспондентка на „Отечествен фронт“':'correspondent of “Otechestven Front”','проф. д-р':'Prof. Dr'}
+# quotations from data/kritici.json translated (Bozhkov only for now)
+KQ_EN={('rb-smolyan-46','Неговите любими'):'His beloved views of the Rhodopes, where he was born and grew up, are lit both by the delicate transitions of clarified tones and by reasoned rapture.',
+('rb-smolyan-46_1','С тях Вълко'):'With them Vulko Gaydarov takes his place among the best painters of his generation.'}
+BOZHKOV_EN=['Evidently Vulko Gaydarov remembers the wise words of his teacher Nenko Balkanski, that the painterly tone must always be first of all a translation of psychological values, and only after that texture, technique, personal manner and so on. That is precisely why he spiritualises or psychologises everything – one might say the whole universe in which he lives.',
+'I would rather not resort to comparisons, but I think they impose themselves from the results we see before us. With them Vulko Gaydarov takes his place among the best painters of his generation.']
+FILMS_EN={'43bSoKUvy8g':{'title':'“Rhodope Mountain and the Painter” – documentary film','line':'“Rhodope Mountain and the Painter” – documentary film',
+ 'desc':'A documentary film about the Rhodope painter Vulko Gaydarov (1937–2009), born in Devin. In it the painter talks about the Rhodopes, his craft and his love for the viewer. (Based on the video description on YouTube.)'},
+'CXpR4arbDiI':{'title':'Vulko Gaydarov – the Painter from the Rhodopes (TV Evrocom Bulgaria)','line':'Conversation with Vulko Gaydarov in his studio in Smolyan – TV Evrocom Bulgaria, 2.08.2008 (dir. Simona Madzharova)',
+ 'desc':'A television conversation with Vulko Gaydarov in his studio in Smolyan: about what makes a painter, about inspiration, about Spain and about his years at the gallery; at the end the painter plays the guitar and sings. Director: Simona Madzharova. (Based on the video description on YouTube.)'}}
+
+# ---- docs batch 2026-11-22 ----
+PRESS.update({'fam-1985-harakteristika':'Service reference for Vulko Gaydarov, director of the District Art Gallery – Smolyan',
+'fam-1986-akvarel-dobrev':'Solo exhibition of Vulko Gaydarov. Watercolour – 1986',
+'fam-2006-duma-maxim':'The work has to “mature”',
+'fam-1997-diplyana-zhivopis':'Vulko Gaydarov. Painting – leaflet with 12 reproductions',
+'fam-2005-katalog-orfey':'Collection in the Orfey spa hotel, Devin. Selected works – catalogue, 2005',
+'fam-2008-katalog-tekstove':'Catalogue “Vulko Gaydarov” – biography, exhibitions and texts by critics'})
+PUB_OVR.update({'fam-1985-harakteristika':'Service reference (typescript, family archive)',
+'fam-1986-akvarel-dobrev':'Typescript, 2 pp. (family archive)',
+'fam-1997-diplyana-zhivopis':'Leaflet “Vulko Gaydarov. Painting” (probably 1997)',
+'fam-2005-katalog-orfey':'Catalogue “Vulko Gaydarov. Collection in the Orfey spa hotel – Devin. Selected works”, 2005',
+'fam-2008-katalog-tekstove':'Catalogue “Vulko Gaydarov” (probably 2008)',
+'fam-2006-duma-maxim':'Duma, no. 31, 7 February 2006'})
+ROLES.update({'акад.':'Academician','проф.':'Prof.','д-р, изкуствовед':'Dr, art critic'})
+TITLES.update({'Зима':'Winter','Есен':'Autumn'})
+NOTES.update({'Заглавието, техниката и размерът са по каталога „Колекция в СПА хотел „Орфей“ – Девин. Избрани творби“ (2005). Досегашно работно заглавие: „Зима в Средногорци“.':
+ 'Title, technique and size are from the catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005). Previous working title: “Winter in Srednogortsi”.',
+'Заглавието, техниката и размерът са по каталога „Колекция в СПА хотел „Орфей“ – Девин. Избрани творби“ (2005), където техниката е „м.б., платно“ (маслени бои). Досегашно работно заглавие: „Есенна гора“; техниката беше записана като акрил, без източник.':
+ 'Title, technique and size are from the catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005), where the technique is given as oil paint on canvas. Previous working title: “Autumn Forest”; the technique had been recorded as acrylic, without a source.'})
+_ORF='<a href="/presa/fam-2005-katalog-orfey/" hreflang="bg">Catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005), caption under the reproduction</a>'
+PX_EN.update({'p0514':'Size: <b>46×55 cm</b> (acrylic on canvas) · per '+_ORF+'. Identified by visual comparison of the reproduction with the painting (composition and colours) and the caption “Winter, 46x55, acrylic, canvas”; ratio 46:55 = 0.84 (the scan is 0.83).',
+'p0552':'Size: <b>46×55 cm</b> (oil paint on canvas) · per '+_ORF+'. Identified by visual comparison of the reproduction with the painting (composition and colours) and the caption “Autumn, 46x55, oil paint, canvas”; ratio 46:55 = 0.84 (the scan is 0.85).'})
+# batch 2026-11-23 (library shipment 7)
+PRESS.update({'rb-smolyan-88':'Vulko Gaydarov Opened an Exhibition in Cyprus','rb-smolyan-89':'Vulko Gaydarov’s Second Exhibition in Cyprus',
+'rb-smolyan-90':'Vulko Gaydarov Shows Paintings in Sofia','rb-smolyan-91':'A Holiday Stroll among Paintings',
+'rb-smolyan-92':'The World Entered Vulko Gaydarov’s Paintings','rb-smolyan-93':'The Well-Known Smolyan Painter Vulko Gaydarov Opened an Exhibition at the House of Culture',
+'rb-smolyan-94':'Vulko Gaydarov’s “Road”','rb-smolyan-95':'Solo Exhibition at the “Aleksandar” Gallery in Sofia','rb-smolyan-97':'Exhibition',
+'rb-smolyan-100':'Vulko Gaydarov at the City Gallery','rb-smolyan-101':'The Seasons of Vulko Gaydarov',
+'rb-smolyan-103':'Vulko Gaydarov Opens an Exhibition in Parliament Today','rb-smolyan-104':'Forty Years Ago the Smolyan Artists Laid the Foundations of an Exceptionally Fruitful Period',
+'rb-smolyan-106':'Vulko Gaydarov Held a Painting Vernissage','rb-smolyan-107_1':'The Painter Vulko Gaydarov Opened an Exhibition without Formalities',
+'rb-smolyan-108':'Art Must Return to Our Lives','rb-smolyan-109':'The Art Gallery in Smolyan – a Temple of Art and Spirituality',
+'rb-smolyan-110':'Smolyan Municipal Council Votes the 24 May Awards','rb-smolyan-111':'Vulko Gaydarov Receives the Gold Plaque of the Municipality of Smolyan',
+'rb-smolyan-113':'The Poet and Honorary Citizen of Smolyan Nikola Gigov Brought a Message from the Western Outlands'})
+PUB_OVR.update({'rb-smolyan-97':'24 Chasa, no. 129, 14 May 2001'})
+ROLES.update({'галерист':'gallerist'})
+KQ_EN.update({('rb-smolyan-94','Майстор на духовното'):'A master of spiritual insight and of the elevation of human emotion in the musical painterly scales he creates, the artist offers delight and a thrill to the senses.',
+('rb-smolyan-101','Живописта на Вълко'):'Vulko Gaydarov’s painting is the rich palette of the seasons, of the Bulgarian seasons, of our longing for fine weather.',
+('rb-smolyan-107_1','Сред толкова неща'):'Among so many things that divide us and set us against one another, the artist brings us together with his paintings. They are good and beautiful because they are born from the heart of nature. And it never lies.',
+('rb-smolyan-91','Бях виждал например'):'I had seen works by Vulko Gaydarov before, but I did not expect such subtle painting.'})

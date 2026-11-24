@@ -1,0 +1,6 @@
+{
+  // DRAFT preview Worker (separate from production "vulko-gaydarov-archive"). Not deployed.
+  "name": "vulko-gaydarov-archive-preview",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}
