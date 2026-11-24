@@ -168,7 +168,7 @@ def tech_bucket(a):
     return a['technique'] if tech_known(a) else 'unspecified'
 def art_genre(a):
     t=a['title'].lower()
-    if a.get('portrait') or 'портрет' in t or 'жена в' in t or 'старци' in t or 'родопчанка' in t or 'баба добра' in t or 'девойка' in t or t=='пепа':return 'portrait'
+    if a.get('portrait') or any(w in t for w in('портрет','жена в','старци','родопчанка','баба добра','девойка','мъж','плетачка','старец','академичен етюд','почивка')) or t=='пепа':return 'portrait'
     if any(w in t for w in('цветя','лилии','ваза','кана','стомна','прозорец','натюрморт','букет')):return 'still-life'
     return 'landscape'
 
