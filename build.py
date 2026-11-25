@@ -786,5 +786,11 @@ hd='''/*
   Cache-Control: public, max-age=3600
 '''
 open(D+'_headers','w').write(hd)
+open(D+'_redirects','w').write(
+'/kartini/0353/ /kartini/0227/ 301\n'
+'/kartini/0353 /kartini/0227/ 301\n'
+'/en/paintings/0353/ /en/paintings/0227/ 301\n'
+'/en/paintings/0353 /en/paintings/0227/ 301\n'
+)
 if len(LQC)!=_LQC_INIT:json.dump(LQC,open(LQF,'w'))
 print('pages',len(pages),'indexable in sitemap; total files',sum(len(f) for _,_,f in os.walk(D)))

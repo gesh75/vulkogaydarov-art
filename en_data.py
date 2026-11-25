@@ -183,7 +183,7 @@ TITLES.update({
 NOTES.update({
     'Снимка на платното от семейния архив (Vulko_Suzi_Archive), добавена през ноември 2026 г. Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно).': 'Photograph of the canvas from the family archive (Vulko_Suzi_Archive), added in November 2026. Identified with the reproduction published in Evropa magazine, no. 3, 2008 (81×65 cm, oil on canvas).',
 })
-PX_EN['p0227'] = 'Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.76).'
+PX_EN['p0227'] = 'Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.75).'
 
 # --- 92 Stage 1 Photos-1-001 paintings added 2026-11 ---
 TITLES.update({
@@ -351,4 +351,7 @@ NOTES.update({
     'Същата творба като каталожен № VG-0227. Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно). Тази снимка е по-пълен кадър на същото платно (категориен номер p0353 в семейния архив); снимката е обновена до по-висока резолюция през ноември 2026 г.': 'The same work as catalogue no. VG-0227. Identified with the publication in Evropa magazine, no. 3, 2008 (81×65 cm, oil paint on canvas). This photograph is a fuller frame of the same canvas (family-archive number p0353); the photograph was upgraded to a higher resolution in November 2026.',
 })
 
-PX_EN['p0353'] = 'The same work as catalogue no. VG-0227. Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.75).'
+NOTES.update({
+    'Заглавието и техниката са по каталога на семейния архив (каталог vg / по-ранния архивен списък): „Портрет на Симо“, акрил, платно. Снимката е изрязана до цялото платно (без фона на стаята) от високорезолюционната фотография в архива.': 'Title and technique follow the family-archive catalogue (vg catalogue / earlier archive list): “Portrait of Simo”, acrylic on canvas. The photograph was cropped to the full canvas (without the room around it) from the high-resolution archive photograph.',
+    'Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно). Показаната снимка е по-пълният кадър на платното (по-рано инвентарен номер p0353 в семейния архив).': 'Identified with the publication in Evropa magazine, no. 3, 2008 (81×65 cm, oil paint on canvas). The photograph shown is the fuller frame of the canvas (previously inventory number p0353 in the family archive).',
+})
