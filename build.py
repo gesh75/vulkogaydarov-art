@@ -36,7 +36,8 @@ yr=lambda i:(re.search(r'\d{4}',i.get('date') or '') or [''])[0] if re.search(r'
 NAME='Вълко Гайдаров'
 # publication range computed from the press items (not hard-coded)
 YRS=[int(yr(i)) for i in items if yr(i)];RANGE=f'{min(YRS)}–{max(YRS)}';RANGE_TO=f'{min(YRS)} до {max(YRS)}'
-# duplicate working titles -> deterministic (I), (II)... in the DISPLAY title only (ids/URLs unchanged)
+# duplicate working titles -> deterministic (I), (II)... in the DISPLAY title only (ids/URLs unchanged).
+# If every work in a group already has a distinct non-empty technique, leave titles plain; technique is shown in captions and on the work page.
 def roman(n):
     o=''
     for v,r in((10,'X'),(9,'IX'),(5,'V'),(4,'IV'),(1,'I')):
@@ -46,6 +47,10 @@ _g={}
 for a_ in art:_g.setdefault(re.sub(r'\s+',' ',a_['title']).strip().lower(),[]).append(a_)
 for g_ in _g.values():
     if len(g_)>1:
+        # same title + distinct techniques: keep titles plain (technique already shown)
+        _techs=[(a.get('technique') or '').strip() for a in g_]
+        if len(set(_techs))==len(g_) and all(_techs):
+            continue
         for k_,a_ in enumerate(sorted(g_,key=lambda x:x['id'])):a_['title']=f"{a_['title']} ({roman(k_+1)})"
 
 LQF=S+'data/lqip-cache.json';LQC=json.load(open(LQF)) if os.path.exists(LQF) else {};_LQC_INIT=len(LQC)
@@ -345,7 +350,8 @@ for a in art:
     else:
         tech_bit=f' – {t_str}' if t_str else ''
         yr_bit=f', {a["year"]}' if a.get('year') else ''
-        desc=f'„{a["title"]}“{tech_bit} от Вълко Гайдаров{yr_bit}. Картина от архива на художника (1937–2009), Девин – Смолян.'
+        note_bit=(' '+a['note']) if a.get('note') else ''
+        desc=f'„{a["title"]}“{tech_bit} от Вълко Гайдаров{yr_bit}.{note_bit} Картина от архива на художника (1937–2009), Девин – Смолян.'
 
     if photo:
         ldx={"@context":"https://schema.org","@type":"ImageObject","name":"Вълко Гайдаров","contentUrl":SITE+ai(a,'full'),"about":{"@id":PERSON_ID},"representativeOfPage":True}
