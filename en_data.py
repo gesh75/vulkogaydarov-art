@@ -25,7 +25,7 @@ TITLES={
 'Улица с хотел и палма':'Street with Hotel and Palm Tree','Борове над морето':'Pines above the Sea','Лятно поле с къщи':'Summer Field with Houses','Зелен пейзаж с река':'Green Landscape with River',
 'Златни поля и планини':'Golden Fields and Mountains','Есенни хълмове и облаци':'Autumn Hills and Clouds','Есенни хълмове':'Autumn Hills','Късна есен с брези':'Late Autumn with Birches',
 }
-TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','снимка':'photograph'}
+TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','акварел':'watercolor','снимка':'photograph'}
 NOTES={
 'На гърба, с ръката на художника: „Мелнишки скали / В. Гайдаров — на Тончо!“. Подпис долу вдясно на лицевата страна: „В. Гайдаров“.':
  'On the back, in the artist’s hand: <span lang="bg">„Мелнишки скали / В. Гайдаров — на Тончо!“</span> (“Melnik Rocks / V. Gaydarov — to Toncho!”). Signature lower right on the front: <span lang="bg">„В. Гайдаров“</span>.',
@@ -367,4 +367,11 @@ NOTES.update({
     'Снимка на творбата, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива. Показаната снимка е по-добрият кадър на същото платно (по-рано инвентарен номер p9543).': 'Photograph of the artwork, added to the archive in November 2026. The title is a working description of the motif. The photograph shown is the better frame of the same canvas (previously inventory number p9543).',
     'Снимка на рисунка/графика, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива. Показаната снимка е пълният лист с подписа (по-рано инвентарен номер p9733); предишният кадър на p9672 беше близък изрез без долната част на листа.': 'Photograph of a drawing/graphic work, added to the archive in November 2026. The title is a working description of the motif. The photograph shown is the full sheet with the signature (previously inventory number p9733); the earlier p9672 frame was a close crop missing the lower part of the sheet.',
     'Заглавието и техниката са по каталога на семейния архив (каталог vg / по-ранния архивен списък): „Портрет на Симо“, акрил, платно. Показаната снимка е по-пълният кадър на същото платно (по-рано инвентарен номер p9111 в архива).': 'Title and technique follow the family-archive catalogue (vg catalogue / earlier archive list): “Portrait of Simo”, acrylic on canvas. The photograph shown is the fuller frame of the same canvas (previously inventory number p9111 in the archive).',
+})
+
+NOTES.update({
+    'Симо е Симеон Николов, художник от Смолян, колега на Вълко Гайдаров.':
+        'Simo is Simeon Nikolov, a painter from Smolyan and a colleague of Vulko Gaydarov.',
+    'Заглавието и техниката са потвърдени от семейството: „Портрет на Симо“, акварел.':
+        'Title and technique were confirmed by the family: “Portrait of Simo”, watercolor.',
 })

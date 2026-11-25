@@ -211,6 +211,8 @@ for a in art:
         if not x:return ''
         if x in EN.NOTES:return EN.NOTES[x]
         MISSING.append('note '+a['id']);return ''
+    if a.get('note') and nt(a.get('note')) and not (a.get('portrait') or a.get('origin')=='private' or photo):
+        desc=desc.rstrip()+' '+nt(a.get('note'))
     artnote=f'<p class="artnote">{nt(a.get("note"))}</p>' if a.get('note') and nt(a.get('note')) else ''
     srcnote_str=nt(a.get('source_note')) if a.get('source_note') else ''
     sz=f'<p class="meta">{EN.PX_EN[a["id"]]}</p>' if a['id'] in EN.PX_EN else ''
