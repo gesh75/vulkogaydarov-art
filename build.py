@@ -49,8 +49,18 @@ for g_ in _g.values():
         for k_,a_ in enumerate(sorted(g_,key=lambda x:x['id'])):a_['title']=f"{a_['title']} ({roman(k_+1)})"
 
 LQF=S+'data/lqip-cache.json';LQC=json.load(open(LQF)) if os.path.exists(LQF) else {};_LQC_INIT=len(LQC)
+_IMGVER={}
+def imgv(rel):
+    # content hash on painting/OG (and other /img) URLs so replaced files bust immutable caches
+    rel0=rel.split('?')[0]
+    if rel0 not in _IMGVER:
+        fp=D+rel0.lstrip('/')
+        _IMGVER[rel0]=hashlib.sha256(open(fp,'rb').read()).hexdigest()[:10] if os.path.exists(fp) else ''
+    v=_IMGVER[rel0]
+    return f'{rel0}?v={v}' if v else rel0
 def lqip(rel):
     # tiny blurred inline preview (CSS background-image) built from an already generated derivative
+    rel=rel.split('?')[0]
     fp=D+rel.lstrip('/')
     if not os.path.exists(fp):return ''
     k=rel+':'+str(os.path.getsize(fp))
@@ -182,7 +192,7 @@ ARCH_PATHS={h for h,_ in ARCH_NAV}
 def head(title,desc,path,og,ld=(),robots=None,alt=None,extra=''):
     url=SITE+path
     r=robots or ('noindex,nofollow' if PREVIEW else 'index,follow,max-image-preview:large')
-    ogu=SITE+og
+    ogu=SITE+(imgv(og) if og.startswith("/img/") else og)
     h=f'''<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{r}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="#1f1b16"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
@@ -221,7 +231,7 @@ def write(path,content,images=(),index=True,lastmod=None):
 PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":NAME,"alternateName":["Vulko Gaydarov","Vulko Gaidarov","Вълко Димитров Гайдаров"],"description":"Български художник от Родопите (Девин, 1937 – София, 2009). Работи в Художествената галерия в Смолян от основаването ѝ през 1964 г.; уредник при откриването на Окръжната художествена галерия през 1967 г., директор от 1971 до 2003 г. Член на Съюза на българските художници от 1973 г. (по каталога на СБХ, 1987, и сайта на СБХ).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Девин, България"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"София, България"},"jobTitle":"Художник","worksFor":{"@type":"Organization","name":"Художествена галерия – Смолян"},"nationality":{"@type":"Country","name":"България"},"memberOf":{"@type":"Organization","name":SBH},"url":SITE+"/","sameAs":[FB_URL,IG_URL]}
 def crumbs(*c):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":k+1,"name":n,"item":SITE+u} for k,(n,u) in enumerate(c)]}
-def ai(a,w=480):return f'/img/a/{a["id"][1:]}-{w}.webp'
+def ai(a,w=480):return imgv(f'/img/a/{a["id"][1:]}-{w}.webp')
 def fig(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'):
     n=a['id'][1:]
     sub_parts=[]
@@ -791,6 +801,62 @@ open(D+'_redirects','w').write(
 '/kartini/0353 /kartini/0227/ 301\n'
 '/en/paintings/0353/ /en/paintings/0227/ 301\n'
 '/en/paintings/0353 /en/paintings/0227/ 301\n'
+'/kartini/9111/ /kartini/0341/ 301\n'
+'/kartini/9111 /kartini/0341/ 301\n'
+'/en/paintings/9111/ /en/paintings/0341/ 301\n'
+'/en/paintings/9111 /en/paintings/0341/ 301\n'
+'/kartini/9727/ /kartini/9672/ 301\n'
+'/kartini/9727 /kartini/9672/ 301\n'
+'/en/paintings/9727/ /en/paintings/9672/ 301\n'
+'/en/paintings/9727 /en/paintings/9672/ 301\n'
+'/kartini/9733/ /kartini/9672/ 301\n'
+'/kartini/9733 /kartini/9672/ 301\n'
+'/en/paintings/9733/ /en/paintings/9672/ 301\n'
+'/en/paintings/9733 /en/paintings/9672/ 301\n'
+'/kartini/9587/ /kartini/9037/ 301\n'
+'/kartini/9587 /kartini/9037/ 301\n'
+'/en/paintings/9587/ /en/paintings/9037/ 301\n'
+'/en/paintings/9587 /en/paintings/9037/ 301\n'
+'/kartini/9526/ /kartini/9139/ 301\n'
+'/kartini/9526 /kartini/9139/ 301\n'
+'/en/paintings/9526/ /en/paintings/9139/ 301\n'
+'/en/paintings/9526 /en/paintings/9139/ 301\n'
+'/kartini/9124/ /kartini/9063/ 301\n'
+'/kartini/9124 /kartini/9063/ 301\n'
+'/en/paintings/9124/ /en/paintings/9063/ 301\n'
+'/en/paintings/9124 /en/paintings/9063/ 301\n'
+'/kartini/9539/ /kartini/9140/ 301\n'
+'/kartini/9539 /kartini/9140/ 301\n'
+'/en/paintings/9539/ /en/paintings/9140/ 301\n'
+'/en/paintings/9539 /en/paintings/9140/ 301\n'
+'/kartini/9603/ /kartini/9055/ 301\n'
+'/kartini/9603 /kartini/9055/ 301\n'
+'/en/paintings/9603/ /en/paintings/9055/ 301\n'
+'/en/paintings/9603 /en/paintings/9055/ 301\n'
+'/kartini/9082/ /kartini/0043/ 301\n'
+'/kartini/9082 /kartini/0043/ 301\n'
+'/en/paintings/9082/ /en/paintings/0043/ 301\n'
+'/en/paintings/9082 /en/paintings/0043/ 301\n'
+'/kartini/9132/ /kartini/9083/ 301\n'
+'/kartini/9132 /kartini/9083/ 301\n'
+'/en/paintings/9132/ /en/paintings/9083/ 301\n'
+'/en/paintings/9132 /en/paintings/9083/ 301\n'
+'/kartini/9600/ /kartini/9034/ 301\n'
+'/kartini/9600 /kartini/9034/ 301\n'
+'/en/paintings/9600/ /en/paintings/9034/ 301\n'
+'/en/paintings/9600 /en/paintings/9034/ 301\n'
+'/kartini/9541/ /kartini/9141/ 301\n'
+'/kartini/9541 /kartini/9141/ 301\n'
+'/en/paintings/9541/ /en/paintings/9141/ 301\n'
+'/en/paintings/9541 /en/paintings/9141/ 301\n'
+'/kartini/9543/ /kartini/9147/ 301\n'
+'/kartini/9543 /kartini/9147/ 301\n'
+'/en/paintings/9543/ /en/paintings/9147/ 301\n'
+'/en/paintings/9543 /en/paintings/9147/ 301\n'
+'/kartini/9661/ /kartini/9013/ 301\n'
+'/kartini/9661 /kartini/9013/ 301\n'
+'/en/paintings/9661/ /en/paintings/9013/ 301\n'
+'/en/paintings/9661 /en/paintings/9013/ 301\n'
 )
 if len(LQC)!=_LQC_INIT:json.dump(LQC,open(LQF,'w'))
 print('pages',len(pages),'indexable in sitemap; total files',sum(len(f) for _,_,f in os.walk(D)))
