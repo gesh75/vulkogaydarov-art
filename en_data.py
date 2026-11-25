@@ -324,3 +324,20 @@ TITLES.update({
 NOTES.update({
     'Снимка на творбата, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.': 'Photograph of the artwork, added to the archive in November 2026. The title is a working description of the motif.',
 })
+
+TITLES.update({
+    'Есенен пейзаж': 'Autumn Landscape',
+    'Къщи в планината': 'Mountain Houses',
+    'Мъжки портрет': 'Male Portrait',
+    'Охрени хълмове': 'Ochre Hills',
+    'Планински върхове': 'Mountain Peaks',
+    'Планински пейзаж': 'Mountain Landscape',
+    'Планински склон': 'Mountain Slope',
+    'Равнинен пейзаж': 'Plain Landscape',
+    'Рисунка: пейзаж': 'Drawing: Landscape',
+    'Рисунка: портрет': 'Drawing: Portrait',
+    'Сив пейзаж': 'Grey Landscape',
+})
+NOTES.update({
+    'Снимка на рисунка/графика, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.': 'Photograph of a drawing/graphic work, added to the archive in November 2026. The title is a working description of the motif.',
+})
