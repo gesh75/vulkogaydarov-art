@@ -341,3 +341,14 @@ TITLES.update({
 NOTES.update({
     'Снимка на рисунка/графика, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.': 'Photograph of a drawing/graphic work, added to the archive in November 2026. The title is a working description of the motif.',
 })
+
+TITLES.update({
+    'Портрет на Симо': 'Portrait of Simo',
+})
+
+NOTES.update({
+    'Заглавието и техниката са по каталога на семейния архив (каталог vg / по-ранния архивен списък): „Портрет на Симо“, акрил, платно. Снимка на платното с по-висока резолюция, добавена в архива през ноември 2026 г.': 'Title and technique follow the family-archive catalogue (vg catalogue / earlier archive list): “Portrait of Simo”, acrylic on canvas. A higher-resolution photograph of the canvas was added to the archive in November 2026.',
+    'Същата творба като каталожен № VG-0227. Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно). Тази снимка е по-пълен кадър на същото платно (категориен номер p0353 в семейния архив); снимката е обновена до по-висока резолюция през ноември 2026 г.': 'The same work as catalogue no. VG-0227. Identified with the publication in Evropa magazine, no. 3, 2008 (81×65 cm, oil paint on canvas). This photograph is a fuller frame of the same canvas (family-archive number p0353); the photograph was upgraded to a higher resolution in November 2026.',
+})
+
+PX_EN['p0353'] = 'The same work as catalogue no. VG-0227. Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.75).'
