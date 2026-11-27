@@ -13,12 +13,14 @@ def translit(s):
         else:o+=ch
     return o
 MON_EN={'януари':'January','февруари':'February','март':'March','април':'April','май':'May','юни':'June','юли':'July','август':'August','септември':'September','октомври':'October','ноември':'November','декември':'December'}
+MON_ABBR={'ян.':'Jan.','февр.':'Feb.','апр.':'Apr.','авг.':'Aug.','септ.':'Sept.','окт.':'Oct.','ноем.':'Nov.','дек.':'Dec.'}
 def months(s):
+    for k,v in MON_ABBR.items():s=re.sub(r'\b'+re.escape(k),v,s)
     for k,v in MON_EN.items():s=re.sub(r'\b'+k+r'\b',v,s)
     return s
 PUBN=[('Родопски устрем','Rodopski Ustrem'),('Народна младеж','Narodna Mladezh'),('Отечествен фронт','Otechestven Front'),('Родопски вести','Rodopski Vesti'),('Родопски преглед','Rodopski Pregled'),
-('Родопи вест','Rodopi Vest'),('Отечествен глас','Otechestven Glas'),('Родопска победа','Rodopska Pobeda'),('Кооперативно село','Kooperativno Selo'),('Марица днес','Maritsa Dnes'),('Марица','Maritsa'),('24 часа','24 Chasa'),
-('Здравец','Zdravets'),('Отзвук','Otzvuk'),('Култура','Kultura'),('Дума','Duma'),('Труд','Trud'),('Чар','Char'),('Родопи','Rodopi'),('Европа','Evropa'),('Проглед','Progled'),
+('Родопи вест','Rodopi Vest'),('Родопи Смолян','Rodopi Smolyan'),('Отечествен глас','Otechestven Glas'),('Родопска победа','Rodopska Pobeda'),('Кооперативно село','Kooperativno Selo'),('Марица днес','Maritsa Dnes'),('Марица','Maritsa'),('24 часа','24 Chasa'),
+('Здравец','Zdravets'),('Отзвук','Otzvuk'),('Култура','Kultura'),('Дума','Duma'),('Труд','Trud'),('Чар','Char'),('Диалог','Dialog'),('Родопи','Rodopi'),('Европа','Evropa'),('Проглед','Progled'),
 ('(Смолян)','(Smolyan)'),('(Пловдив)','(Plovdiv)'),('(Девин)','(Devin)'),('областен вестник','regional newspaper'),('(края на януари)','(late January)'),('(след 27 януари)','(after 27 January)')]
 def pub_en(i):
     if i['id'] in EN.PUB_OVR:return EN.PUB_OVR[i['id']]
@@ -32,6 +34,7 @@ AUTH=[('(събеседник: Вълко Гайдаров)','(interviewee: Vulk
 ('(отговор на въпроса „Над какво работите?“)','(answer to the question “What are you working on?”)'),('(репродукция)','(reproduction)'),('(редакцията)','(the editors)'),
 ('без подпис','unsigned'),('без автор','no author'),('разговора води','interview by'),('разговаряла','interview by'),('разговаря','interview by'),('интервюто взе','interview by'),('интервю на','interview by'),
 ('(наш кор.)','(our correspondent)'),('наш кореспондент','our correspondent'),('(наша кореспондентка)','(our correspondent)'),('з. д. к. проф.','Honoured Cultural Worker Prof.'),('проф. д-р','Prof. Dr'),
+('със слово на ','with an address by '),(' и др.',' et al.'),('(предговор)','(foreword)'),('сн. ','photo: '),('ред. ','ed. '),('(цитирана е ','(quoting '),('(по информация на вестника)','(per newspaper report)'),('(вестник „Девин Диалог“)','(“Devin Dialog” newspaper)'),('„Отзвук“','“Otzvuk”'),('екип на „РВ“','“RV” team'),('(пресцентър на общината)','(municipal press office)'),('(пресцентър на Община Смолян)','(Smolyan Municipality press office)'),('худож. ','art: '),
 ('текстове:','texts:'),('снимка','photo'),('Соб. инф.','staff report'),('„РВ“','“RV”'),('(РУ)','(RU)'),('(РП)','(RP)'),('Казанджиев','Kazandzhiev')]
 def auth_en(s):
     s=s or 'без подпис'

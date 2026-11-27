@@ -385,3 +385,46 @@ NOTES.update({
     'Заглавието и техниката са потвърдени от семейството: „Автопортрет“ на Вълко Гайдаров, масло, платно. Показаната снимка е по-пълният кадър на същото платно (по-рано инвентарен номер p9111 в архива).':
         'Title and technique were confirmed by the family: “Self-Portrait” of Vulko Gaydarov, oil on canvas. The photograph shown is the fuller frame of the same canvas (previously inventory number p9111 in the archive).',
 })
+
+# ---- Smolyan library shipment 8 (27 Nov 2026) ----
+PRESS.update({
+    'rb-smolyan-62': 'Paintings by Vulko Gaydarov at the Gallery and the Business Club',
+    'rb-smolyan-77': 'Vulko Gaydarov: Painting (leaflet, 1997)',
+    'rb-smolyan-87': 'Smolyan Art Gallery (album, 1999) – excerpt: foreword and painting',
+    'rb-smolyan-99': 'Smolyan Painter Vulko Gaydarov Opens a Solo Exhibition',
+    'rb-smolyan-107': 'Vulko Gaydarov Invited Lovers of Painting and Rhodope Nature for a Glass of Wine',
+    'rb-smolyan-115': 'Vulko Gaydarov: Album (2008)',
+    'rb-smolyan-117': 'Vulko Gaydarov Opened the Joint Exhibition of Smolyan Artists with Bitterness',
+    'rb-smolyan-117_1': 'Smolyan Artists Arranged a Joint Exhibition',
+    'rb-smolyan-118': 'Exhibition of Smolyan Painter Vulko Gaydarov Opens',
+    'rb-smolyan-119': 'Vulko Gaydarov Returns to 6 Shipka Street',
+    'rb-smolyan-119_1': 'Vulko Gaydarov with a New Exhibition at 6 Shipka Street in Sofia',
+    'rb-smolyan-123': 'Exhibition in Memory of Vulko Gaydarov Opened at the KDK',
+    'rb-smolyan-123_1': 'Exhibition of the Master of Poetic Landscape Vulko Gaydarov Opened',
+    'rb-smolyan-125': 'Devin Remembers Vulko Gaydarov with an Exhibition',
+    'rb-smolyan-126': 'We Remembered Vulko Gaydarov with an Exhibition',
+    'rb-smolyan-127': 'A Belated Poem: To the Painter Vulko Gaydarov',
+    'rb-smolyan-129_1': 'The Film “Rhodope Mountain and the Painter” Brought Vulko Gaydarov Briefly Back to the Gallery',
+    'rb-smolyan-129_2': 'Friends and Admirers Remembered the Great Painter Vulko Gaydarov',
+    'rb-smolyan-130': 'A Writer, Painter, Wit, and Doctor Became Posthumous Honorary Citizens of Devin',
+    'rb-smolyan-131': 'Prominent Figures Become Honorary Citizens Posthumously as Well',
+    'rb-smolyan-132': 'Five Became Posthumous Honorary Citizens of Devin',
+    'rb-smolyan-132_1': 'Devin Awarded Five an Honorary Title',
+    'rb-smolyan-133': 'In Praise of the Painter Vulko Gaydarov',
+    'rb-smolyan-134': 'Vulko Gaydarov Was a Master of Lyrical Landscape',
+    'rb-smolyan-136': 'An Independent Universe of the Spirit',
+    'rb-smolyan-138': 'Scars of Fire (book cover; painting by Vulko Gaydarov)',
+    'rb-smolyan-139': 'Painter Vulko Gaydarov Presented at the Petar Pironkov Museum-Gallery',
+    'rb-smolyan-140': 'In the Shadow of Yuzenitsa (book cover; painting by Vulko Gaydarov)',
+})
+
+PUB_OVR.update({
+    'rb-smolyan-77': 'Leaflet “Vulko Gaydarov: Painting” (Smolyan), 1997',
+    'rb-smolyan-87': 'Album “Smolyan Art Gallery”, 1999',
+    'rb-smolyan-115': 'Album “Vulko Gaydarov”, 2008',
+    'rb-smolyan-133': 'Vestnik Devin v 7 Dni (Devin), no. 27, 21 Nov. 2014',
+    'rb-smolyan-134': 'Ognishte (jubilee newspaper, Smolyan), unnumbered, 1 May 2016',
+    'rb-smolyan-136': 'Elena Yakimova, “To Touch the Invisible” (Da dokosnesh nevidimoto), 2018',
+    'rb-smolyan-138': 'Georgi Grivnev, “Scars of Fire” (Belezi ot ogan), 2022',
+    'rb-smolyan-140': 'Georgi Grivnev, “In the Shadow of Yuzenitsa” (V syankata na Yuzenitsa)',
+})
