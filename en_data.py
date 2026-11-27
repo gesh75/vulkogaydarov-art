@@ -380,3 +380,8 @@ NOTES.update({
     'Заглавието е по каталога на семейния архив (каталог vg / по-ранния архивен списък): „Портрет на Симо“. Техниката е потвърдена от семейството: масло, платно. Показаната снимка е по-пълният кадър на същото платно (по-рано инвентарен номер p9111 в архива).':
         'The title follows the family-archive catalogue (vg catalogue / earlier archive list): “Portrait of Simo”. The technique was confirmed by the family: oil on canvas. The photograph shown is the fuller frame of the same canvas (previously inventory number p9111 in the archive).',
 })
+
+NOTES.update({
+    'Заглавието и техниката са потвърдени от семейството: „Автопортрет“ на Вълко Гайдаров, масло, платно. Показаната снимка е по-пълният кадър на същото платно (по-рано инвентарен номер p9111 в архива).':
+        'Title and technique were confirmed by the family: “Self-Portrait” of Vulko Gaydarov, oil on canvas. The photograph shown is the fuller frame of the same canvas (previously inventory number p9111 in the archive).',
+})
