@@ -2,6 +2,7 @@
 node_modules/
 dist/
 dist-launch/
+.web-img-cache/
 __pycache__/
 *.pyc
 .Python

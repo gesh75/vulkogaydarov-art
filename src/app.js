@@ -57,7 +57,7 @@ if(gfBar&&ggrid){
     if(!parts.length&&!title.includes(numTag))parts.push((EN?"No. ":"№ ")+it.n);
     const sub=parts.length?`<i>${esc(parts.join(" · "))}</i>`:"";
     const alt=EN?(tech?`“${title}” – ${tech}, Vulko Gaydarov`:`“${title}”, Vulko Gaydarov`):(tech?`„${title}“ – ${tech}, Вълко Гайдаров`:`„${title}“, Вълко Гайдаров`);
-    return `<figure data-t="${esc(it.tb)}" data-g="${esc(it.g)}" style="--ar:${(it.w/it.h).toFixed(3)}"><a class="lq" href="${href}"><img src="${it.s4}" srcset="${it.s4} 480w,${it.s1} 1000w" sizes="(max-width:600px) 90vw,(max-width:1100px) 33vw,300px" width="${it.w}" height="${it.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></a><figcaption>${esc(title)}${sub}</figcaption></figure>`;
+    return `<figure data-t="${esc(it.tb)}" data-g="${esc(it.g)}" style="--ar:${(it.w/it.h).toFixed(3)}"><a class="lq" href="${href}"><img src="${it.s4}" srcset="${it.s4} 480w,${it.s1} 1000w" sizes="(max-width:600px) 90vw,(max-width:1100px) 33vw,300px" width="${it.w}" height="${it.h}" alt="${esc(alt)}" draggable="false" loading="lazy" decoding="async"></a><figcaption>${esc(title)}${sub}</figcaption></figure>`;
   };
   const renderG=()=>{
     ensureData().then(data=>{
@@ -127,19 +127,22 @@ document.addEventListener("click",e=>{
 let V=null;
 function openVZ(list,idx){
   const st={s:1,x:0,y:0,i:idx};const o=document.createElement("div");o.className="vz";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-  o.innerHTML='<div class="bar"><span class="cap"></span><button data-a="out" aria-label="'+L("Намали","Zoom out")+'">−</button><button data-a="in" aria-label="'+L("Увеличи","Zoom in")+'">+</button><button data-a="fit">'+L("Побери","Fit")+'</button><button data-a="one">100%</button><button data-a="x" aria-label="'+L("Затвори","Close")+'">✕</button></div><div class="stage"><img alt=""></div>'+(list.length>1?'<button class="nv l" data-a="prev" aria-label="'+L("Предишна","Previous")+'">‹</button><button class="nv r" data-a="next" aria-label="'+L("Следваща","Next")+'">›</button>':"");
-  document.body.append(o);document.body.style.overflow="hidden";const stg=$(".stage",o),img=$("img",o),cap=$(".cap",o);let nw=1,nh=1,fit=1;
+  o.innerHTML='<div class="bar"><span class="cap"></span><button data-a="out" aria-label="'+L("Намали","Zoom out")+'">−</button><button data-a="in" aria-label="'+L("Увеличи","Zoom in")+'">+</button><button data-a="fit">'+L("Побери","Fit")+'</button><button data-a="one">100%</button><button data-a="x" aria-label="'+L("Затвори","Close")+'">✕</button></div><div class="stage"><img alt="" draggable="false"></div>'+(list.length>1?'<button class="nv l" data-a="prev" aria-label="'+L("Предишна","Previous")+'">‹</button><button class="nv r" data-a="next" aria-label="'+L("Следваща","Next")+'">›</button>':"")+'<div class="vz-foot" hidden></div>';
+  document.body.append(o);document.body.style.overflow="hidden";const stg=$(".stage",o),img=$("img",o),cap=$(".cap",o),oneBtn=$('[data-a="one"]',o),foot=$(".vz-foot",o);let nw=1,nh=1,fit=1;
+  const isArt=()=>(list[st.i]?.dataset?.full||"").includes("/img/a/");
+  const maxScale=()=>isArt()?fit*1.55:8*fit+1;
   const apply=()=>img.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;
   const clamp=()=>{const W=stg.clientWidth,H=stg.clientHeight,w=nw*st.s,hh=nh*st.s;st.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,st.x));st.y=hh<=H?(H-hh)/2:Math.min(0,Math.max(H-hh,st.y))};
-  const zoomAt=(f,cx,cy)=>{const n=Math.min(8*fit+1,Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
+  const zoomAt=(f,cx,cy)=>{const n=Math.min(maxScale(),Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
   const doFit=()=>{fit=Math.min(stg.clientWidth/nw,stg.clientHeight/nh);st.s=fit;clamp();apply()};
-  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i];cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility=""};img.src=it.dataset.full};
+  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility=""};img.src=it.dataset.full};
   const close=()=>{o.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);V=null};
   const key=e=>{if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")zoomAt(1.4,stg.clientWidth/2,stg.clientHeight/2);else if(e.key==="-")zoomAt(1/1.4,stg.clientWidth/2,stg.clientHeight/2);else if(e.key==="ArrowRight"&&list.length>1)load(st.i+1);else if(e.key==="ArrowLeft"&&list.length>1)load(st.i-1);else if(e.key==="0")doFit()};document.addEventListener("keydown",key);
-  o.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const cx=stg.clientWidth/2,cy=stg.clientHeight/2;({x:close,in:()=>zoomAt(1.5,cx,cy),out:()=>zoomAt(1/1.5,cx,cy),fit:doFit,one:()=>zoomAt(1/st.s,cx,cy),prev:()=>load(st.i-1),next:()=>load(st.i+1)})[a]()});
+  o.addEventListener("contextmenu",e=>{if(isArt()&&(e.target.tagName==="IMG"||e.target.closest(".stage")))e.preventDefault()});
+  o.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const cx=stg.clientWidth/2,cy=stg.clientHeight/2;({x:close,in:()=>zoomAt(1.5,cx,cy),out:()=>zoomAt(1/1.5,cx,cy),fit:doFit,one:()=>{if(!isArt())zoomAt(1/st.s,cx,cy)},prev:()=>load(st.i-1),next:()=>load(st.i+1)})[a]()});
   stg.addEventListener("wheel",e=>{e.preventDefault();const r=stg.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
   const P=new Map();let d0=0,last=0;
-  stg.addEventListener("pointerdown",e=>{stg.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);stg.classList.add("drag");if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}const n=Date.now();if(n-last<300&&P.size===1){const r=stg.getBoundingClientRect();st.s>fit*1.05?doFit():zoomAt(2.5,e.clientX-r.left,e.clientY-r.top)}last=n});
+  stg.addEventListener("pointerdown",e=>{stg.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);stg.classList.add("drag");if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}const n=Date.now();if(n-last<300&&P.size===1){const r=stg.getBoundingClientRect();st.s>fit*1.05?doFit():zoomAt(isArt()?1.5:2.5,e.clientX-r.left,e.clientY-r.top)}last=n});
   stg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);if(P.size===1){st.x+=e.clientX-p[0];st.y+=e.clientY-p[1];clamp();apply()}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stg.getBoundingClientRect();if(d0)zoomAt(d/d0,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);d0=d}});
   const up=e=>{P.delete(e.pointerId);d0=0;if(!P.size)stg.classList.remove("drag")};stg.addEventListener("pointerup",up);stg.addEventListener("pointercancel",up);addEventListener("resize",()=>{if(V)doFit()});
   V=o;load(idx);$("[data-a=x]",o).focus();
@@ -220,6 +223,7 @@ if($(".pf")){
   if(pq){let tm;pq.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=pq.value;up()},120)})}
 }
 
-/* YouTube lite embed */
-document.addEventListener("click",e=>{const y=e.target.closest("a[data-yt]");if(!y||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(y.dataset.yt)+"?autoplay=1&rel=0";f.title=y.dataset.title||L("Видео","Video");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";y.replaceWith(f);f.focus()});
+/* painting contextmenu & drag protection */
+document.addEventListener("contextmenu",e=>{const im=e.target.closest("img");if(im&&(im.currentSrc||im.src||"").includes("/img/a/"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{const im=e.target.closest("img");if(im&&(im.currentSrc||im.src||"").includes("/img/a/"))e.preventDefault()});
 })();

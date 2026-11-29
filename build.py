@@ -2,8 +2,8 @@
 """Static site generator for the Vulko Gaydarov archive (museum edition).
 Usage: python3 build.py [--mode preview|launch] [--site-url https://...]
 Web images live in assets-base/img, with assets-extra/img layered on top. images.py may still cache into dist/img as a local fallback. Reuses data/texts from the repo."""
-import json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess,urllib.parse
-from PIL import Image,ImageDraw
+import json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess,urllib.parse,concurrent.futures
+from PIL import Image,ImageDraw,ImageFont
 ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist')
 A=ap.parse_args();PREVIEW=A.mode=='preview';SITE=A.site_url.rstrip('/')
 R=os.path.dirname(os.path.abspath(__file__))+'/';S=R;D=R+A.out.rstrip('/')+'/'
@@ -104,6 +104,58 @@ if not os.path.exists(D+'img'):
     if os.path.exists(R+'assets-base/img'):shutil.copytree(R+'assets-base/img',D+'img')
     elif A.out!='dist' and os.path.exists(R+'dist/img'):shutil.copytree(R+'dist/img',D+'img')
 if os.path.exists(R+'assets-extra/img'):shutil.copytree(R+'assets-extra/img',D+'img',dirs_exist_ok=True)
+def _protect_web_art(img_a_dir,cache_dir):
+    if not os.path.isdir(img_a_dir):return
+    os.makedirs(cache_dir,exist_ok=True)
+    font_path='/System/Library/Fonts/Supplemental/Arial.ttf'
+    has_ttf=os.path.exists(font_path)
+    wm_text='© vulkogaydarov.art'
+    ver_tag='v1-1200-wm'
+    ex=Image.Exif()
+    ex[33432]='Copyright (c) Estate of Vulko Gaydarov / vulkogaydarov.art'
+    ex[315]='Vulko Gaydarov (1937-2009)'
+    ex_bytes=ex.tobytes()
+    targets=[fn for fn in sorted(os.listdir(img_a_dir)) if fn.endswith(('-full.webp','-1000.webp'))]
+    def _one(fn):
+        fp=os.path.join(img_a_dir,fn)
+        st=os.stat(fp)
+        key=f'{ver_tag}_{st.st_mtime_ns}_{st.st_size}'
+        cp=os.path.join(cache_dir,fn)
+        sp=cp+'.sig'
+        if os.path.exists(cp) and os.path.exists(sp):
+            try:
+                if open(sp,'r',encoding='utf-8').read()==key:
+                    shutil.copy2(cp,fp)
+                    return 'cached'
+            except OSError:pass
+        max_dim=1200 if fn.endswith('-full.webp') else 1000
+        with Image.open(fp) as im:
+            im.load()
+            if max(im.size)>max_dim:
+                im.thumbnail((max_dim,max_dim),Image.Resampling.LANCZOS)
+            base=im.convert('RGBA')
+        w,h=base.size
+        ov=Image.new('RGBA',(w,h),(0,0,0,0))
+        dr=ImageDraw.Draw(ov)
+        fs=max(14,int(round(w*0.022)))
+        fnt=ImageFont.truetype(font_path,fs) if has_ttf else ImageFont.load_default()
+        bx=dr.textbbox((0,0),wm_text,font=fnt)
+        tw,th=bx[2]-bx[0],bx[3]-bx[1]
+        tx=max(12,w-tw-max(18,int(w*0.07)))-bx[0]
+        ty=max(12,h-th-max(18,int(h*0.09)))-bx[1]
+        dr.text((tx+1,ty+1),wm_text,font=fnt,fill=(0,0,0,58))
+        dr.text((tx,ty),wm_text,font=fnt,fill=(255,250,240,66))
+        out=Image.alpha_composite(base,ov).convert('RGB')
+        tmp=cp+'.tmp'
+        out.save(tmp,format='WEBP',quality=80,method=4,exif=ex_bytes)
+        os.replace(tmp,cp)
+        with open(sp,'w',encoding='utf-8') as sf:sf.write(key)
+        shutil.copy2(cp,fp)
+        return 'built'
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex_pool:
+        res=list(ex_pool.map(_one,targets))
+    print(f'Web art protection: {len(res)} files ({res.count("built")} processed, {res.count("cached")} cached)')
+_protect_web_art(D+'img/a/',R+'.web-img-cache/')
 for d in('assets','assets/fonts'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)
 css=open(R+'src/fonts.css').read()+'\n'+open(R+'src/style.css').read()
@@ -287,7 +339,7 @@ def fig(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'
     if a['year']:sub_parts.append(str(a['year']))
     if not sub_parts and f'(№ {n})' not in a['title']:sub_parts.append(f'№ {n}')
     sub_html=f'<i>{E(" · ".join(sub_parts))}</i>' if sub_parts else ''
-    return f'<figure data-t="{E(tech_bucket(a))}" data-g="{art_genre(a)}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/kartini/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(a["title"])}{sub_html}</figcaption></figure>'
+    return f'<figure data-t="{E(tech_bucket(a))}" data-g="{art_genre(a)}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/kartini/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(a["title"])}{sub_html}</figcaption></figure>'
 
 def badge(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, за корекция</span>'
 def card(i):
@@ -360,11 +412,11 @@ curated_art=[art_by_id[cid] for cid in CURATED_IDS if cid in art_by_id]
 hero=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Дигитален архив</div><h1>Вълко Гайдаров</h1><p class="years">27 януари 1937, Девин – 7 февруари 2009, София</p><p class="lede">Майстор на родопския пейзаж и акварела, възпитаник на проф. Ненко Балкански в Художествената академия (1964). Свързан с Художествената галерия – Смолян от основаването ѝ през 1964 г., неин уредник от 1967 г. и директор от 1971 до 2003 г. Пълен дигитален архив на картините му и публикациите за него ({RANGE}).</p>
 <div class="stats"><div><b>{NP}</b><span>картини</span></div><div><b>{len(items)}</b><span>статии и документи</span></div><div><b>{RANGE}</b><span>публикации</span></div></div>
 <a class="btn" href="/kartini/">Разгледай картините</a><a class="btn alt" href="/biografiya/">Биография</a>{SOCIAL}</div>
-<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 2400w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" fetchpriority="high"><span>{E(re.sub(r' \([IVXLCDM]+\)$','',f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
+<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" draggable="false" fetchpriority="high"><span>{E(re.sub(r' \([IVXLCDM]+\)$','',f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
 
 def theme_card(href,img_id,kick,title,desc):
     im=art_by_id.get(img_id)
-    pic=f'<div class="theme-img"><img src="{ai(im,480)}" width="{im["w"]}" height="{im["h"]}" alt="" loading="lazy" decoding="async"></div>' if im else ''
+    pic=f'<div class="theme-img"><img src="{ai(im,480)}" width="{im["w"]}" height="{im["h"]}" alt="" draggable="false" loading="lazy" decoding="async"></div>' if im else ''
     return f'<a class="theme" href="{href}">{pic}<div class="theme-body"><span class="kick">{E(kick)}</span><h3>{E(title)}</h3><p>{desc}</p></div></a>'
 
 jub_bar=f'<div class="jub-bar"><div><span class="kick">Юбилей 2027 · 27 януари 2027</span><b>90 години от рождението на Вълко Гайдаров (1937–2027)</b></div><div class="jub-acts"><a class="btn" href="/izlozhbi/#jubilee-2027">Изложби и юбилей →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Запитване за юбилей 2027 – Вълко Гайдаров")}">Пиши на {EMAIL}</a></div></div>'
@@ -487,11 +539,11 @@ for a in art:
     rel_html=''
     if not photo:
         rel=related_works(a,4)
-        rel_html='<section class="related"><h2>Сродни творби</h2><div class="rel-grid">'+''.join(f'<a class="rel-card" href="/kartini/{r["id"][1:]}/"><img src="{ai(r,480)}" width="{r["w"]}" height="{r["h"]}" alt="{E(art_alt(r))}" loading="lazy" decoding="async"><span>{E(r["title"])}</span></a>' for r in rel)+'</div></section>'
+        rel_html='<section class="related"><h2>Сродни творби</h2><div class="rel-grid">'+''.join(f'<a class="rel-card" href="/kartini/{r["id"][1:]}/"><img src="{ai(r,480)}" width="{r["w"]}" height="{r["h"]}" alt="{E(art_alt(r))}" draggable="false" loading="lazy" decoding="async"><span>{E(r["title"])}</span></a>' for r in rel)+'</div></section>'
     inq_sub=urllib.parse.quote(f'Запитване за творба VG-{n} – {a["title"]}')
     inq_btn='' if photo else f'<a class="btn" href="mailto:{EMAIL}?subject={inq_sub}">Запитване за творбата</a> '
 
-    body=f'''<nav class="crumb" aria-label="Пътека"><a href="/kartini/">← Картини</a></nav><section class="wall"><button class="zoom" type="button" data-vz data-full="{ai(a,'full')}" data-cap="{E(a["title"])}" aria-label="Увеличи: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,'full')} 2400w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" fetchpriority="high"><span class="hint">⤢ Увеличи</span></button></section>
+    body=f'''<nav class="crumb" aria-label="Пътека"><a href="/kartini/">← Картини</a></nav><section class="wall"><button class="zoom" type="button" data-vz data-full="{ai(a,'full')}" data-cap="{E(a["title"])}" aria-label="Увеличи: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,'full')} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Увеличи</span></button></section>
 <span class="catno">Каталожен № VG-{n}</span><h1>{E(a["title"])}</h1>{spec_line}{sizeline(a)}{artnote}<p class="byline">Вълко Гайдаров (1937–2009)</p>
 {arch_box}{insc}
 <p class="share">{inq_btn}<a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/kartini/{n}/">Сподели във Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/kartini/{n}/">Копирай връзката</button> <button class="btn alt" type="button" data-copy="{E(cite_str)}">Цитирай творбата</button></p>
