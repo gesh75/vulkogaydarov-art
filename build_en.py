@@ -64,6 +64,11 @@ ENSITE='Vulko Gaydarov Archive'
 PAIR={
     '/':'/en/',
     '/kartini/':'/en/paintings/',
+    '/kartini/rodopi/':'/en/paintings/rhodopes/',
+    '/kartini/esen/':'/en/paintings/autumn/',
+    '/kartini/more/':'/en/paintings/sea/',
+    '/kartini/risunki/':'/en/paintings/drawings/',
+    '/kartini/portreti/':'/en/paintings/portraits/',
     '/biografiya/':'/en/biography/',
     '/galeriya-smolyan/':'/en/smolyan-gallery/',
     '/izlozhbi/':'/en/exhibitions/',
@@ -94,7 +99,7 @@ PERSON_EN={
     "worksFor":{"@type":"Organization","name":"Art Gallery – Smolyan"},
     "nationality":{"@type":"Country","name":"Bulgaria"},
     "memberOf":{"@type":"Organization","name":"Union of Bulgarian Artists"},
-    "url":SITE+"/en/","sameAs":[FB_URL,IG_URL]
+    "url":SITE+"/en/","sameAs":[FB_URL,IG_URL,YT_URL]
 }
 def crumbs_en(*c):return crumbs(*c)
 
@@ -114,7 +119,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     bgl=bg or '/'
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Painting title, publication, year, or keyword…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
     ft_links=NAV_EN+ARCH_NAV_EN
-    ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026) and with photographs, documents, and paintings from the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/en/about/#contact">Contact the archive</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
+    ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026) and with photographs, documents, and paintings from the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/en/about/#contact">Contact the archive</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
     return h+f'''<body class="{bodyclass}"><a class="skip" href="#main">Skip to content</a>{banner}
 <header class="top"><a href="/en/" class="brand">Vulko Gaydarov <span>1937–2009</span></a><nav id="site-nav" aria-label="Main menu">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Search the archive" title="Search (/)">⌕</button><a class="lang" href="{bgl}" hreflang="bg" lang="bg" title="Българска версия">BG</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button></div></header>
 {smodal}{hero}<main id="main">{body}</main>{ft}
@@ -167,8 +172,8 @@ hero_en=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div cl
 
 jub_bar_en=f'<div class="jub-bar"><div><span class="kick">Jubilee 2027 · 27 January 2027</span><b>90th Anniversary of Vulko Gaydarov’s Birth (1937–2027)</b></div><div class="jub-acts"><a class="btn" href="/en/exhibitions/#jubilee-2027">Exhibitions &amp; Jubilee →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("2027 Jubilee Inquiry – Vulko Gaydarov")}">Email {EMAIL}</a></div></div>'
 themes_en=('<div class="sec-head"><h2>Curated Themes</h2></div><div class="themes">'
-    +theme_card('/en/paintings/#theme=rhodope','p0001','Album','Rhodopes & Landscapes','Devin, Smolyan, Shiroka Laka, Trigrad, Batak, and journeys in Spain and Cyprus.')
-    +theme_card('/en/paintings/#cat=drawing','p9700','Genres','Drawings & Portraits','Academic and portrait drawings, still lifes, and intimate oil portraits.')
+    +theme_card('/en/paintings/rhodopes/','p0001','Album','Rhodopes & Landscapes','Devin, Smolyan, Shiroka Laka, Trigrad, Batak, and journeys in Spain and Cyprus.')
+    +theme_card('/en/paintings/drawings/','p9700','Genres','Drawings & Portraits','Academic and portrait drawings, still lifes, and intimate oil portraits.')
     +theme_card('/en/smolyan-gallery/','p0060','History','Smolyan Art Gallery','From its founding in 1964 and the international plein-airs to 2003.')
     +theme_card('/en/exhibitions/#jubilee-2027','p0356','Jubilee 2027','90th Anniversary (1937–2027)','Solo and international exhibitions (1969–2008) and the upcoming 90th anniversary.')
     +'</div>')
@@ -197,8 +202,32 @@ gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     f'<p class="meta" id="gcount" role="status" aria-live="polite">Showing {min(48,NP)} of {NP} works</p></div>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Load 48 more</button><button type="button" class="btn alt" id="gall-btn">Show all ({NP})</button></div>'
+    +'<p class="more">Curated pages: <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a></p>'
     +'<p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>')
 write('/en/paintings/',en_shell('/en/paintings/','Paintings – Vulko Gaydarov',f'Gallery of {NP} paintings and drawings by Vulko Gaydarov: Rhodope landscapes, drawings, still lifes and portraits.',gb,og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py'))
+
+# ---------- Curated static EN SEO theme pages ----------
+SEO_THEMES_EN=[
+    ('/en/paintings/rhodopes/','Rhodope Landscapes','Rhodope Landscapes – Vulko Gaydarov','Devin, Smolyan, Shiroka Laka, Trigrad, Batak, Zlatograd, and Dolen stand at the heart of Vulko Gaydarov’s oils and watercolours. Explore his Rhodope works alongside his <a href="/en/biography/">biography</a> and <a href="/en/smolyan-gallery/">Art Gallery – Smolyan</a> history.','/en/paintings/#theme=rhodope','/img/og/a-0001.jpg',lambda a:'rhodope' in art_themes(a)),
+    ('/en/paintings/autumn/','Autumn Landscapes','Autumn Landscapes – Vulko Gaydarov','Autumn in the Rhodope Mountains is a signature motif in Vulko Gaydarov’s paintings and watercolours, marked by rich ochre, russet, and gold tones. Selected autumn works from the family archive and private collections.','/en/paintings/#theme=autumn','/img/og/a-0552.jpg',lambda a:'autumn' in art_themes(a)),
+    ('/en/paintings/sea/','Seascapes &amp; Coast','Seascapes & Coast – Vulko Gaydarov','Watercolours and oils depicting coastal horizons, boats, harbours, and seascapes from Bulgaria and Cyprus. Selected marine studies from Vulko Gaydarov’s digital archive.','/en/paintings/#theme=sea','/img/og/a-0044.jpg',lambda a:'sea' in art_themes(a)),
+    ('/en/paintings/drawings/','Drawings &amp; Studies','Drawings & Studies – Vulko Gaydarov','Portrait studies, architectural sketches, and landscape drawings from Vulko Gaydarov’s family archive. Independent and preparatory graphic works captured in sparse, expressive line.','/en/paintings/#cat=drawing','/img/og/a-9700.jpg',lambda a:art_genre(a)=='drawing'),
+    ('/en/paintings/portraits/','Portraits &amp; Self-Portraits','Portraits & Self-Portraits – Vulko Gaydarov','Self-portraits (No. 0341, No. 0398), “Portrait of Simo” (No. 0149), Academy studies, and intimate portraits from the family archive. Browse Vulko Gaydarov’s portrait and figural paintings.','/en/paintings/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
+]
+for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
+    _tworks=[a for a in PAINTINGS if _tfn(a)]
+    _tplain=re.sub(r'<[^>]+>','',_tdesc_html)
+    _tog_ok=_tog if os.path.exists(D+_tog.lstrip('/')) else '/img/og/a-0001.jpg'
+    _xnav=' · '.join(f'<a href="{x[0]}">{x[1]}</a>' for x in SEO_THEMES_EN if x[0]!=_tp)
+    _tcta=(f'<p class="gmore"><a class="btn" href="{_thash}">Browse all {len(_tworks)} works in full gallery →</a></p>' if len(_tworks)>48 else f'<p class="gmore"><a class="btn alt" href="/en/paintings/">To full gallery ({NP} works) →</a></p>')
+    _tbody=(f'<p class="crumb"><a href="/en/paintings/">← All paintings</a></p>'
+        f'<h1>{_th1}</h1><p class="sub">{_tdesc_html} ({len(_tworks)} works in the archive)</p>'
+        f'<p class="meta">Curated pages: {_xnav}</p>'
+        f'<div class="grid">{"".join(fig_en(a,lazy=(k>7)) for k,a in enumerate(_tworks[:48]))}</div>{_tcta}')
+    _th1_plain=html.unescape(_th1)
+    _tld=[{"@context":"https://schema.org","@type":"CollectionPage","name":_th1_plain,"description":_tplain,"url":SITE+_tp,"inLanguage":"en","about":{"@id":PERSON_ID},"numberOfItems":len(_tworks)},crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),(_th1_plain,_tp))]
+    _timgs=[SITE+ai(_tworks[0],'full')] if _tworks else ()
+    write(_tp,en_shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active='/en/paintings/'),_timgs,lastmod=src_lastmod('data/paintings.json','build_en.py'))
 
 NEN=0
 for a in art:

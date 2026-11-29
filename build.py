@@ -230,6 +230,7 @@ def related_works(a,k=4):
 
 EMAIL='info@vulkogaydarov.art'
 FB_URL='https://www.facebook.com/vulkoart';IG_URL='https://www.instagram.com/art_vulko/'
+YT_URL='https://www.youtube.com/channel/UCYi4FE1b-arrIQo_4w691Nw'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
 NAV=[('/kartini/','Картини'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
@@ -263,7 +264,7 @@ def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,e
     if pair and 'hreflang' not in extra:extra+=f'<link rel="alternate" hreflang="bg" href="{SITE}{path}"><link rel="alternate" hreflang="en" href="{SITE}{enp}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">'
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Търсене в архива</b><button type="button" class="smodal-x" aria-label="Затвори">✕</button></div><form class="smodal-form" action="/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Име на картина, издание, година или дума…" aria-label="Търсене в архива" autocomplete="off"><button class="btn" type="submit">Търси</button></form><p class="smodal-tags">Опитайте: <a href="/search/?q=%D0%95%D1%81%D0%B5%D0%BD%D0%BD%D0%B0+%D0%BC%D1%8A%D0%B3%D0%BB%D0%B0">Есенна мъгла</a><a href="/search/?q=%D0%94%D0%B5%D0%B2%D0%B8%D0%BD">Девин</a><a href="/search/?q=%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%B4">Златоград</a><a href="/search/?q=%D0%B0%D0%BA%D0%B2%D0%B0%D1%80%D0%B5%D0%BB">акварел</a></p></div></div>'''
     ft_links=NAV+ARCH_NAV
-    ft='''<footer><div class="ft-grid"><div><h3>Архив „Вълко Гайдаров“</h3><p>Създава се със съдействието на <b>Регионална библиотека „Николай Вранчев“ – Смолян</b> (библиографска справка № 37/2026) и със снимки, документи и картини от семейния архив.</p></div><div><h3>Раздели</h3><ul>'''+''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in ft_links)+f'''</ul></div><div><h3>Достъп и контакти</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/za-arhiva/#kontakt">Връзка с архива</a></p><p><a href="{enp}" hreflang="en" lang="en">English version</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p></div></div><div class="ft-copy"><span>Дигитален архив на творчеството на Вълко Гайдаров (27.01.1937 – 7.02.2009)</span><span>{COPY}</span></div></footer>'''
+    ft='''<footer><div class="ft-grid"><div><h3>Архив „Вълко Гайдаров“</h3><p>Създава се със съдействието на <b>Регионална библиотека „Николай Вранчев“ – Смолян</b> (библиографска справка № 37/2026) и със снимки, документи и картини от семейния архив.</p></div><div><h3>Раздели</h3><ul>'''+''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in ft_links)+f'''</ul></div><div><h3>Достъп и контакти</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/za-arhiva/#kontakt">Връзка с архива</a></p><p><a href="{enp}" hreflang="en" lang="en">English version</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p></div></div><div class="ft-copy"><span>Дигитален архив на творчеството на Вълко Гайдаров (27.01.1937 – 7.02.2009)</span><span>{COPY}</span></div></footer>'''
     return head(title,desc,path,og,ld,robots,extra=extra)+f'''<body class="{bodyclass}"><a class="skip" href="#main">Към съдържанието</a>{banner}
 <header class="top"><a href="/" class="brand">Вълко Гайдаров <span>1937–2009</span></a><nav id="site-nav" aria-label="Основно меню">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Търсене в архива" title="Търсене (/)">⌕</button><a class="lang" href="{enp}" hreflang="en" lang="en" title="English version">EN</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">☰</button></div></header>
 {smodal}{hero}<main id="main">{body}</main>{ft}
@@ -275,7 +276,7 @@ def write(path,content,images=(),index=True,lastmod=None):
     os.makedirs(os.path.dirname(fp),exist_ok=True);open(fp,'w').write(content)
     if index:pages.append((path,lastmod or TODAY,images))
 
-PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":NAME,"alternateName":["Vulko Gaydarov","Vulko Gaidarov","Вълко Димитров Гайдаров"],"description":"Български художник от Родопите (Девин, 1937 – София, 2009). Работи в Художествената галерия в Смолян от основаването ѝ през 1964 г.; уредник при откриването на Окръжната художествена галерия през 1967 г., директор от 1971 до 2003 г. Член на Съюза на българските художници от 1973 г. (по каталога на СБХ, 1987, и сайта на СБХ).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Девин, България"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"София, България"},"jobTitle":"Художник","worksFor":{"@type":"Organization","name":"Художествена галерия – Смолян"},"nationality":{"@type":"Country","name":"България"},"memberOf":{"@type":"Organization","name":SBH},"url":SITE+"/","sameAs":[FB_URL,IG_URL]}
+PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":NAME,"alternateName":["Vulko Gaydarov","Vulko Gaidarov","Вълко Димитров Гайдаров"],"description":"Български художник от Родопите (Девин, 1937 – София, 2009). Работи в Художествената галерия в Смолян от основаването ѝ през 1964 г.; уредник при откриването на Окръжната художествена галерия през 1967 г., директор от 1971 до 2003 г. Член на Съюза на българските художници от 1973 г. (по каталога на СБХ, 1987, и сайта на СБХ).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Девин, България"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"София, България"},"jobTitle":"Художник","worksFor":{"@type":"Organization","name":"Художествена галерия – Смолян"},"nationality":{"@type":"Country","name":"България"},"memberOf":{"@type":"Organization","name":SBH},"url":SITE+"/","sameAs":[FB_URL,IG_URL,YT_URL]}
 def crumbs(*c):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":k+1,"name":n,"item":SITE+u} for k,(n,u) in enumerate(c)]}
 def ai(a,w=480):return imgv(f'/img/a/{a["id"][1:]}-{w}.webp')
@@ -341,7 +342,7 @@ json.dump(gd_rows,open(D+'assets/gallery-data.json','w'),ensure_ascii=False,sepa
 GDV=ver('assets/gallery-data.json')
 
 # BG -> EN counterparts (EN pages are generated by build_en.py)
-EN_EXACT={'/':'/en/','/kartini/':'/en/paintings/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/za-arhiva/':'/en/about/','/kritici/':'/en/critics/','/search/':'/en/search/'}
+EN_EXACT={'/':'/en/','/kartini/':'/en/paintings/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/za-arhiva/':'/en/about/','/kritici/':'/en/critics/','/search/':'/en/search/'}
 def en_of(path):
     if path in EN_EXACT:return EN_EXACT[path],True
     m=re.match(r'^/kartini/(\d+)/$',path)
@@ -368,8 +369,8 @@ def theme_card(href,img_id,kick,title,desc):
 
 jub_bar=f'<div class="jub-bar"><div><span class="kick">Юбилей 2027 · 27 януари 2027</span><b>90 години от рождението на Вълко Гайдаров (1937–2027)</b></div><div class="jub-acts"><a class="btn" href="/izlozhbi/#jubilee-2027">Изложби и юбилей →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Запитване за юбилей 2027 – Вълко Гайдаров")}">Пиши на {EMAIL}</a></div></div>'
 themes_bg=('<div class="sec-head"><h2>Тематични посоки</h2></div><div class="themes">'
-    +theme_card('/kartini/#theme=rhodope','p0001','Албум','Родопите и пейзажът','Девин, Смолян, Широка лъка, Триград, Батак и пътуванията в Испания и Кипър.')
-    +theme_card('/kartini/#cat=drawing','p9700','Жанрове','Рисунки и портрети','Академични и портретни рисунки, натюрморти и камерни портрети с маслени бои.')
+    +theme_card('/kartini/rodopi/','p0001','Албум','Родопите и пейзажът','Девин, Смолян, Широка лъка, Триград, Батак и пътуванията в Испания и Кипър.')
+    +theme_card('/kartini/risunki/','p9700','Жанрове','Рисунки и портрети','Академични и портретни рисунки, натюрморти и камерни портрети с маслени бои.')
     +theme_card('/galeriya-smolyan/','p0060','История','Галерия Смолян','От основаването през 1964 г. и международните пленери до 2003 г.')
     +theme_card('/izlozhbi/#jubilee-2027','p0356','Юбилей 2027','90 години (1937–2027)','Самостоятелни и представителни изложби (1969–2008) и юбилейната годишнина.')
     +'</div>')
@@ -402,8 +403,31 @@ gb=(f'<h1>Картини</h1><p class="sub">{gallery_sub}</p><div class="filter-
     f'<p class="meta" id="gcount" role="status" aria-live="polite">Показани {min(48,NP)} от {NP} творби</p></div>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Покажи още 48</button><button type="button" class="btn alt" id="gall-btn">Покажи всички ({NP})</button></div>'
+    +'<p class="more">Тематични страници: <a href="/kartini/rodopi/">Родопите</a> · <a href="/kartini/esen/">Есен</a> · <a href="/kartini/more/">Море</a> · <a href="/kartini/risunki/">Рисунки</a> · <a href="/kartini/portreti/">Портрети</a></p>'
     +'<p class="more">Още в архива: <a href="/arhivni-snimki/">Архивни снимки</a> – творби, запазени само на снимка · <a href="/kolekciya/">От колекцията на Вълко</a> – творби на други художници</p>')
 write('/kartini/',shell('/kartini/','Картини – Вълко Гайдаров',f'Галерия с {NP} картини и рисунки на Вълко Гайдаров: родопски пейзажи, рисунки, натюрморти и портрети.',gb,og='/img/og/a-0001.jpg',ld=[crumbs(('Начало','/'),('Картини','/kartini/'))],active='/kartini/'),[],lastmod=src_lastmod('data/paintings.json','build.py'))
+
+# ---------- Curated static SEO theme pages ----------
+SEO_THEMES=[
+    ('/kartini/rodopi/','Родопски пейзажи','Родопски пейзажи – Вълко Гайдаров','Девин, Смолян, Широка лъка, Триград, Батак, Златоград и Долен са сърцето в живописта и акварела на Вълко Гайдаров. Преглед на родопските творби с препратки към <a href="/biografiya/">биографията</a> и <a href="/galeriya-smolyan/">Художествената галерия в Смолян</a>.','/kartini/#theme=rhodope','/img/og/a-0001.jpg',lambda a:'rhodope' in art_themes(a)),
+    ('/kartini/esen/','Есенни пейзажи','Есенни пейзажи – Вълко Гайдаров','Есента в Родопите и планинските долини заема централно място в живописта и акварелите на Вълко Гайдаров с богати охри, червени и златни тонове. Избрани есенни творби от семейния архив и частни колекции.','/kartini/#theme=autumn','/img/og/a-0552.jpg',lambda a:'autumn' in art_themes(a)),
+    ('/kartini/more/','Морски пейзажи','Морски пейзажи – Вълко Гайдаров','Акварели и живописни платна с морски хоризонти, лодки, пристанища и крайбрежни пейзажи от България и Кипър. Подбрана селекция от морските мотиви в дигиталния архив на Вълко Гайдаров.','/kartini/#theme=sea','/img/og/a-0044.jpg',lambda a:'sea' in art_themes(a)),
+    ('/kartini/risunki/','Рисунки и графики','Рисунки и графики – Вълко Гайдаров','Портретни етюди, архитектурни скици и пейзажни рисунки от семейния архив на Вълко Гайдаров. Подготвителни и самостоятелни графични творби с пестелива и точна линия.','/kartini/#cat=drawing','/img/og/a-9700.jpg',lambda a:art_genre(a)=='drawing'),
+    ('/kartini/portreti/','Портрети и автопортрети','Портрети и автопортрети – Вълко Гайдаров','Автопортрети (№ 0341, № 0398), „Портрет на Симо“ (№ 0149), студентски етюди от Художествената академия и камерни портрети от семейния архив. Преглед на фигуралните и портретните творби на Вълко Гайдаров.','/kartini/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
+]
+for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES:
+    _tworks=[a for a in PAINTINGS if _tfn(a)]
+    _tplain=re.sub(r'<[^>]+>','',_tdesc_html)
+    _tog_ok=_tog if os.path.exists(D+_tog.lstrip('/')) else '/img/og/a-0001.jpg'
+    _xnav=' · '.join(f'<a href="{p_}">{E(h_)}</a>' for p_,_,_,h_ in [(x[0],x[1],x[2],x[1]) for x in SEO_THEMES] if p_!=_tp)
+    _tcta=(f'<p class="gmore"><a class="btn" href="{_thash}">Разгледай всички {len(_tworks)} творби в пълната галерия →</a></p>' if len(_tworks)>48 else f'<p class="gmore"><a class="btn alt" href="/kartini/">Към пълната галерия ({NP} творби) →</a></p>')
+    _tbody=(f'<p class="crumb"><a href="/kartini/">← Всички картини</a></p>'
+        f'<h1>{E(_th1)}</h1><p class="sub">{_tdesc_html} ({len(_tworks)} творби в архива)</p>'
+        f'<p class="meta">Тематични страници: {_xnav}</p>'
+        f'<div class="grid">{"".join(fig(a,lazy=(k>7)) for k,a in enumerate(_tworks[:48]))}</div>{_tcta}')
+    _tld=[{"@context":"https://schema.org","@type":"CollectionPage","name":_th1,"description":_tplain,"url":SITE+_tp,"inLanguage":"bg","about":{"@id":PERSON_ID},"numberOfItems":len(_tworks)},crumbs(('Начало','/'),('Картини','/kartini/'),(_th1,_tp))]
+    _timgs=[SITE+ai(_tworks[0],'full')] if _tworks else ()
+    write(_tp,shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active='/kartini/'),_timgs,lastmod=src_lastmod('data/paintings.json','build.py'))
 
 # Individual painting pages (also render p0396 at /kartini/0396/ so existing URLs never 404)
 for a in art:
