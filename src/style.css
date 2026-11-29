@@ -117,6 +117,7 @@ button.btn{font-family:Inter,sans-serif}
 .gmore{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 10px}
 .gmore[hidden]{display:none}
 .psearch{margin:4px 0 6px}
+.psearch input{width:100%;max-width:380px}
 .grid{display:flex;flex-wrap:wrap;gap:18px}
 .grid figure{margin:0;padding:0;border:0;background:none;min-width:0;flex-grow:calc(var(--ar,1)*100);flex-shrink:1;flex-basis:calc(var(--ar,1)*230px)}
 .grid::after{content:"";flex:1000000 1 0}
