@@ -14,6 +14,12 @@
   - Zone `vulkogaydarov.art` (`47f76f5fbf4de7ac390b32804c22e803`, account `ca1d6e4fa56b0d058771075b3d173916`): Registrar `auto_renew: true`, `locked: true` (expires `2027-11-10`), `ssl: strict`, `min_tls_version: 1.2`, `early_hints: on`, DNSSEC enabled, Email Routing active (`info@vulkogaydarov.art` → `georgy75@gmail.com`).
 - **Static Asset Cache-Busting**:
   - `_headers` marks `/assets/*` and `/img/*` as `immutable` (1 year). Every new or modified static asset (including `/assets/gallery-data.json?v={GDV}`) MUST include a content-hash query string (`imgv()` / `ver()` / `GDV`).
+- **Public Web Art Protection (Variant A)**:
+  - `_protect_web_art()` in `build.py` (cached in gitignored `.web-img-cache/`) transforms only `dist-launch/img/a/*-full.webp` (`<=1200px`) and `*-1000.webp` (`<=1000px`) at `WebP q=80`, adds inset bottom-right `© vulkogaydarov.art` watermark + pure-ASCII EXIF (`33432` Copyright / `315` Artist), sets `srcset` to `1200w`, and scopes zoom cap (`fit*1.55`), hidden `100%` button, `.vz-foot` notice, and drag/contextmenu blocks strictly to `/img/a/`. Masters in `assets-base/`/`assets-extra/` and press scans in `/img/s/` (`3200w`, `100%` zoom) MUST remain untouched.
+- **SEO Theme Pages & Sitemap**:
+  - 5 bilingual curated theme pages (`/kartini/rodopi/`, `/esen/`, `/more/`, `/risunki/`, `/portreti/` + EN equivalents) and YouTube `sameAs` are active (`2159` URLs in `sitemap.xml`).
+- **Obsidian Multi-Agent Hub**:
+  - Log every action, deploy SHA, Worker Version ID, and idea at the top of `/Users/georgigaydarov/Documents/Obsidian Vault/02_Vulko_Art/Action_Log_and_Ideas.md` (and keep `Overview.md` + `Repos/vulkogaydarov-art.md` synced). Keep personal iCloud `Obsidian/Вълко` strictly read-only.
 - **EN/BG Build Parity & Git Hygiene**:
   - `build_en.py` is `exec()`'d by `build.py`; mirror any title/slug format changes in `build_en.py` and `_gd_te()` so `MISSING-EN` remains `0`.
   - After every build, verify: `MISSING-EN: 0`, zero `XXXX` titles, `node --check src/app.js`, and progressive gallery HTML stays compact (~50 KB, first 48 works SSR + `gallery-data.json`).
@@ -89,3 +95,15 @@
 - **Root Cause**: Zsh treats `?` as a filename glob wildcard when unquoted.
 - **Anti-Pattern**: Passing unquoted URLs with `?` query parameters in zsh commands.
 - **Better Way / Correct Solution**: Always wrap URLs containing `?` in single quotes: `gh api 'repos/.../trees/HEAD?recursive=1'`.
+
+### [2026-11-29] [Build/Images] Non-ASCII © in Pillow EXIF tag 33432 encodes as "?"
+- **Mistake / Failure Mode**: Passing `'© Estate of Vulko Gaydarov / vulkogaydarov.art'` into Pillow `Image.Exif()[33432]` silently encoded `©` as `'?'`.
+- **Root Cause**: Standard EXIF tag `33432` (`Copyright`) is an ASCII field, so Pillow replaces non-ASCII characters when serializing EXIF bytes for WebP.
+- **Anti-Pattern**: Putting Unicode symbols (`©`, Cyrillic, en-dashes) into EXIF ASCII tags `33432` or `315`.
+- **Better Way / Correct Solution**: Always write pure ASCII `'Copyright (c) Estate of Vulko Gaydarov / vulkogaydarov.art'` for EXIF `33432` and `'Vulko Gaydarov (1937-2009)'` for `315`, and keep `©` only on TrueType-rendered canvas watermarks.
+
+### [2026-11-29] [Build/Protection] Protecting public artwork without harming archival masters or press scan readability
+- **Mistake / Failure Mode**: Serving full `2400–2817px` painting WebPs publicly exposes print/calendar-grade files, whereas mutating repo images or disabling `100%` zoom globally would harm future museum print masters or break newspaper scan legibility.
+- **Root Cause**: Painting files (`/img/a/`) and archival newspaper scans (`/img/s/`) share the lightbox viewer (`openVZ` in `src/app.js`), and repo masters (`assets-base/` / `assets-extra/`) must stay untouched for paid prints and the 2027 album.
+- **Anti-Pattern**: Overwriting source WebPs in `assets-base/`/`assets-extra/`, or removing `100%` zoom and full resolution for `/img/s/`.
+- **Better Way / Correct Solution**: Run `_protect_web_art()` inside `build.py` solely on `dist-launch/img/a/*-full.webp` (`<=1200px`) and `*-1000.webp` (`<=1000px`) using per-file `.sig` sidecar caching in gitignored `.web-img-cache/` before `imgv()` hashing, and gate `100%` hiding, `fit*1.55` zoom cap, `.vz-foot` notice, and `contextmenu`/`dragstart` blocks strictly on `(url || "").includes("/img/a/")`.
