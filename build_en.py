@@ -101,7 +101,7 @@ PERSON_EN={
     "worksFor":{"@type":"Organization","name":"Art Gallery – Smolyan"},
     "nationality":{"@type":"Country","name":"Bulgaria"},
     "memberOf":{"@type":"Organization","name":"Union of Bulgarian Artists"},
-    "url":SITE+"/en/","sameAs":[FB_URL,IG_URL,YT_URL]
+    "url":SITE+"/en/","sameAs":[FB_URL,IG_URL,YT_URL,WD_URL]
 }
 def crumbs_en(*c):return crumbs(*c)
 
@@ -223,7 +223,7 @@ SEO_THEMES_EN=[
     ('/en/paintings/autumn/','Autumn Landscapes','Autumn Landscapes – Vulko Gaydarov','Autumn in the Rhodope Mountains is a signature motif in Vulko Gaydarov’s paintings and watercolours, marked by rich ochre, russet, and gold tones. Selected autumn works from the family archive and private collections.','/en/paintings/#theme=autumn','/img/og/a-0552.jpg',lambda a:'autumn' in art_themes(a)),
     ('/en/paintings/sea/','Seascapes &amp; Coast','Seascapes & Coast – Vulko Gaydarov','Watercolours and oils depicting coastal horizons, boats, harbours, and seascapes from Bulgaria and Cyprus. Selected marine studies from Vulko Gaydarov’s digital archive.','/en/paintings/#theme=sea','/img/og/a-0044.jpg',lambda a:'sea' in art_themes(a)),
     ('/en/paintings/drawings/','Drawings &amp; Studies','Drawings & Studies – Vulko Gaydarov','Portrait studies, architectural sketches, and landscape drawings from Vulko Gaydarov’s family archive. Independent and preparatory graphic works captured in sparse, expressive line.','/en/paintings/#cat=drawing','/img/og/a-9700.jpg',lambda a:art_genre(a)=='drawing'),
-    ('/en/paintings/portraits/','Portraits &amp; Self-Portraits','Portraits & Self-Portraits – Vulko Gaydarov','Self-portraits (No. 0341, No. 0398), “Portrait of Simo” (No. 0149), Academy studies, and intimate portraits from the family archive. Browse Vulko Gaydarov’s portrait and figural paintings.','/en/paintings/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
+    ('/en/paintings/portraits/','Portraits &amp; Self-Portraits','Portraits & Self-Portraits – Vulko Gaydarov','Self-portrait (No. 0398), “Portrait of Simo” (No. 0149, No. 0341), Academy studies, and intimate portraits from the family archive. Browse Vulko Gaydarov’s portrait and figural paintings.','/en/paintings/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
 ]
 for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
     _tworks=[a for a in PAINTINGS if _tfn(a)]

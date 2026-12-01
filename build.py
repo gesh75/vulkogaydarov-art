@@ -291,6 +291,7 @@ def related_works(a,k=4):
 EMAIL='info@vulkogaydarov.art'
 FB_URL='https://www.facebook.com/vulkoart';IG_URL='https://www.instagram.com/art_vulko/'
 YT_URL='https://www.youtube.com/channel/UCYi4FE1b-arrIQo_4w691Nw'
+WD_URL='https://www.wikidata.org/wiki/Q141796012'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
 NAV=[('/kartini/','Картини'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
@@ -338,7 +339,7 @@ def write(path,content,images=(),index=True,lastmod=None):
     os.makedirs(os.path.dirname(fp),exist_ok=True);open(fp,'w').write(content)
     if index:pages.append((path,lastmod or TODAY,images))
 
-PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":NAME,"alternateName":["Vulko Gaydarov","Vulko Gaidarov","Вълко Димитров Гайдаров"],"description":"Български художник от Родопите (Девин, 1937 – София, 2009). Работи в Художествената галерия в Смолян от основаването ѝ през 1964 г.; уредник при откриването на Окръжната художествена галерия през 1967 г., директор от 1971 до 2003 г. Член на Съюза на българските художници от 1973 г. (по каталога на СБХ, 1987, и сайта на СБХ).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Девин, България"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"София, България"},"jobTitle":"Художник","worksFor":{"@type":"Organization","name":"Художествена галерия – Смолян"},"nationality":{"@type":"Country","name":"България"},"memberOf":{"@type":"Organization","name":SBH},"url":SITE+"/","sameAs":[FB_URL,IG_URL,YT_URL]}
+PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":NAME,"alternateName":["Vulko Gaydarov","Vulko Gaidarov","Вълко Димитров Гайдаров"],"description":"Български художник от Родопите (Девин, 1937 – София, 2009). Работи в Художествената галерия в Смолян от основаването ѝ през 1964 г.; уредник при откриването на Окръжната художествена галерия през 1967 г., директор от 1971 до 2003 г. Член на Съюза на българските художници от 1973 г. (по каталога на СБХ, 1987, и сайта на СБХ).","birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Девин, България"},"deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"София, България"},"jobTitle":"Художник","worksFor":{"@type":"Organization","name":"Художествена галерия – Смолян"},"nationality":{"@type":"Country","name":"България"},"memberOf":{"@type":"Organization","name":SBH},"url":SITE+"/","sameAs":[FB_URL,IG_URL,YT_URL,WD_URL]}
 def crumbs(*c):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":k+1,"name":n,"item":SITE+u} for k,(n,u) in enumerate(c)]}
 def ai(a,w=480):return imgv(f'/img/a/{a["id"][1:]}-{w}.webp')
@@ -475,7 +476,7 @@ SEO_THEMES=[
     ('/kartini/esen/','Есенни пейзажи','Есенни пейзажи – Вълко Гайдаров','Есента в Родопите и планинските долини заема централно място в живописта и акварелите на Вълко Гайдаров с богати охри, червени и златни тонове. Избрани есенни творби от семейния архив и частни колекции.','/kartini/#theme=autumn','/img/og/a-0552.jpg',lambda a:'autumn' in art_themes(a)),
     ('/kartini/more/','Морски пейзажи','Морски пейзажи – Вълко Гайдаров','Акварели и живописни платна с морски хоризонти, лодки, пристанища и крайбрежни пейзажи от България и Кипър. Подбрана селекция от морските мотиви в дигиталния архив на Вълко Гайдаров.','/kartini/#theme=sea','/img/og/a-0044.jpg',lambda a:'sea' in art_themes(a)),
     ('/kartini/risunki/','Рисунки и графики','Рисунки и графики – Вълко Гайдаров','Портретни етюди, архитектурни скици и пейзажни рисунки от семейния архив на Вълко Гайдаров. Подготвителни и самостоятелни графични творби с пестелива и точна линия.','/kartini/#cat=drawing','/img/og/a-9700.jpg',lambda a:art_genre(a)=='drawing'),
-    ('/kartini/portreti/','Портрети и автопортрети','Портрети и автопортрети – Вълко Гайдаров','Автопортрети (№ 0341, № 0398), „Портрет на Симо“ (№ 0149), студентски етюди от Художествената академия и камерни портрети от семейния архив. Преглед на фигуралните и портретните творби на Вълко Гайдаров.','/kartini/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
+    ('/kartini/portreti/','Портрети и автопортрети','Портрети и автопортрети – Вълко Гайдаров','Автопортрет (№ 0398), „Портрет на Симо“ (№ 0149, № 0341), студентски етюди от Художествената академия и камерни портрети от семейния архив. Преглед на фигуралните и портретните творби на Вълко Гайдаров.','/kartini/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
 ]
 for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES:
     _tworks=[a for a in PAINTINGS if _tfn(a)]
