@@ -393,6 +393,7 @@ PRESS.update({
     'rb-smolyan-87': 'Smolyan Art Gallery (album, 1999) – excerpt: foreword and painting',
     'rb-smolyan-99': 'Smolyan Painter Vulko Gaydarov Opens a Solo Exhibition',
     'rb-smolyan-107': 'Vulko Gaydarov Invited Lovers of Painting and Rhodope Nature for a Glass of Wine',
+    'rb-smolyan-107_2': 'Vulko Gaydarov with an Exhibition',
     'rb-smolyan-115': 'Vulko Gaydarov: Album (2008)',
     'rb-smolyan-117': 'Vulko Gaydarov Opened the Joint Exhibition of Smolyan Artists with Bitterness',
     'rb-smolyan-117_1': 'Smolyan Artists Arranged a Joint Exhibition',
