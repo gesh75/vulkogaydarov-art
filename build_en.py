@@ -88,8 +88,8 @@ PAIR={
 for a in art:PAIR[f'/kartini/{a["id"][1:]}/']=f'/en/paintings/{a["id"][1:]}/'
 EN2BG={v:k for k,v in PAIR.items()}
 
-NAV_EN=[('/en/paintings/','Paintings'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Art Gallery'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact')]
+NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
+ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact')]
 ARCH_PATHS_EN={h for h,_ in ARCH_NAV_EN}
 
 PERSON_EN={
@@ -114,7 +114,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
         alt=f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}"><link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{bg}">'
     h=head(title,desc,path,og,ld,robots,extra=alt+'<meta property="og:locale:alternate" content="bg_BG">')
     h=h.replace('<html lang="bg">','<html lang="en">').replace('content="Архив „Вълко Гайдаров“"',f'content="{ENSITE}"').replace('content="bg_BG"><meta property="og:title"','content="en_GB"><meta property="og:title"')
-    nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if act.startswith(u) else ""}>{t}</a>' for u,t in NAV_EN)
+    nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (act.startswith(u) and not any(act.startswith(u2) and len(u2)>len(u) for u2,_ in NAV_EN)) else ""}>{t}</a>' for u,t in NAV_EN)
     arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
     sub=''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in ARCH_NAV_EN)
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{" style=\"color:var(--accent)\"" if arch_on and "dark-page" not in bodyclass else ""}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
@@ -200,7 +200,7 @@ write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive o
 
 # ---------- EN gallery ----------
 genre_labels_en=[('landscape','Landscapes'),('drawing','Drawings'),('portrait','Portraits'),('still-life','Still Lifes')]
-theme_labels_en=[('rhodope','The Rhodopes'),('autumn','Autumn'),('winter','Winter'),('sea','Sea & Coast'),('houses','Houses & Villages')]
+theme_labels_en=[('hg-smolyan','Smolyan Gallery'),('rhodope','The Rhodopes'),('autumn','Autumn'),('winter','Winter'),('sea','Sea & Coast'),('houses','Houses & Villages')]
 gsub=f'{NP} paintings and drawings by Vulko Gaydarov from the family archive and private collections. Click any work for full view and catalogue notes.'
 tech_opts_en=''.join(f'<option value="{E(t)}">{E(EN.TECH.get(t,t))} ({sum(1 for a in PAINTINGS if a["technique"]==t)})</option>' for t in techs)+(f'<option value="unspecified">Technique unrecorded ({unspec_cnt})</option>' if unspec_cnt else '')
 gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
@@ -240,7 +240,7 @@ for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
     _th1_plain=html.unescape(_th1)
     _tld=[{"@context":"https://schema.org","@type":"CollectionPage","name":_th1_plain,"description":_tplain,"url":SITE+_tp,"inLanguage":"en","about":{"@id":PERSON_ID},"numberOfItems":len(_tworks)},crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),(_th1_plain,_tp))]
     _timgs=[SITE+ai(_tworks[0],'full')] if _tworks else ()
-    write(_tp,en_shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active='/en/paintings/'),_timgs,lastmod=src_lastmod('data/paintings.json','build_en.py'))
+    write(_tp,en_shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active=(_tp if _tp=='/en/paintings/smolyan-gallery/' else '/en/paintings/')),_timgs,lastmod=src_lastmod('data/paintings.json','build_en.py'))
 
 NEN=0
 for a in art:

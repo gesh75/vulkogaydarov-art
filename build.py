@@ -257,8 +257,9 @@ def art_themes(a):
     if any(w in t for w in('зим','сняг','снеж')):out.append('winter')
     if any(w in t for w in('морски','море','бряг','кипър','пристанищ','лодк','яхт','залив','остров')):out.append('sea')
     if any(w in t for w in('къщ','село','улица','уличк','махала','мост','църкв','камбанар','мелник','мелниш')):out.append('houses')
+    if a.get('collection')=='hg-smolyan':out.append('hg-smolyan')
     return out
-THEME_LABELS=[('rhodope','Родопите'),('autumn','Есен'),('winter','Зима'),('sea','Море'),('houses','Къщи и села')]
+THEME_LABELS=[('hg-smolyan','Галерия Смолян'),('rhodope','Родопите'),('autumn','Есен'),('winter','Зима'),('sea','Море'),('houses','Къщи и села')]
 def art_motif(a):
     t=a['title'].lower()
     if t.startswith('рисунка: портрет'):return 'draw-portrait'
@@ -294,8 +295,8 @@ YT_URL='https://www.youtube.com/channel/UCYi4FE1b-arrIQo_4w691Nw'
 WD_URL='https://www.wikidata.org/wiki/Q141796012'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
-NAV=[('/kartini/','Картини'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
-ARCH_NAV=[('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','Галерия Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/domino/','Domino Art Galleries'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива и контакт')]
+NAV=[('/kartini/','Картини'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
+ARCH_NAV=[('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/domino/','Domino Art Galleries'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива и контакт')]
 PILOT_PRINT_IDS=['p0001','p0005','p0009','p0010','p0014','p0017','p0050','p0051','p0295','p0044','p0138','p0301','p0013','p0227']
 PILOT_PRINT_SET=set(PILOT_PRINT_IDS)
 ARCH_PATHS={h for h,_ in ARCH_NAV}
@@ -318,7 +319,7 @@ def head(title,desc,path,og,ld=(),robots=None,alt=None,extra=''):
 
 def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,extra='',active=None,bodyclass=''):
     act=active or path
-    nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if act.startswith(h) else ""}>{t}</a>' for h,t in NAV)
+    nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if (act.startswith(h) and not any(act.startswith(h2) and len(h2)>len(h) for h2,_ in NAV)) else ""}>{t}</a>' for h,t in NAV)
     arch_on=any(act.startswith(h) for h in ARCH_PATHS)
     sub=''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in ARCH_NAV)
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{" style=\"color:var(--accent)\"" if arch_on and "dark-page" not in bodyclass else ""}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
@@ -491,7 +492,7 @@ for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES:
         f'<div class="grid">{"".join(fig(a,lazy=(k>7)) for k,a in enumerate(_tworks[:48]))}</div>{_tcta}')
     _tld=[{"@context":"https://schema.org","@type":"CollectionPage","name":_th1,"description":_tplain,"url":SITE+_tp,"inLanguage":"bg","about":{"@id":PERSON_ID},"numberOfItems":len(_tworks)},crumbs(('Начало','/'),('Картини','/kartini/'),(_th1,_tp))]
     _timgs=[SITE+ai(_tworks[0],'full')] if _tworks else ()
-    write(_tp,shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active='/kartini/'),_timgs,lastmod=src_lastmod('data/paintings.json','build.py'))
+    write(_tp,shell(_tp,_tt,_tplain,_tbody,og=_tog_ok,ld=_tld,active=(_tp if _tp=='/kartini/galeriya-smolyan/' else '/kartini/')),_timgs,lastmod=src_lastmod('data/paintings.json','build.py'))
 
 # Individual painting pages (also render p0396 at /kartini/0396/ so existing URLs never 404)
 for a in art:
