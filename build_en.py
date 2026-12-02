@@ -69,6 +69,7 @@ PAIR={
     '/kartini/more/':'/en/paintings/sea/',
     '/kartini/risunki/':'/en/paintings/drawings/',
     '/kartini/portreti/':'/en/paintings/portraits/',
+    '/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/',
     '/biografiya/':'/en/biography/',
     '/galeriya-smolyan/':'/en/smolyan-gallery/',
     '/izlozhbi/':'/en/exhibitions/',
@@ -213,7 +214,7 @@ gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     f'<p class="meta" id="gcount" role="status" aria-live="polite">Showing {min(48,NP)} of {NP} works</p></div>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Load 48 more</button><button type="button" class="btn alt" id="gall-btn">Show all ({NP})</button></div>'
-    +'<p class="more">Curated pages: <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a></p>'
+    +'<p class="more">Curated pages: <a href="/en/paintings/smolyan-gallery/">Art Gallery – Smolyan Collection</a> · <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a></p>'
     +'<p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>')
 write('/en/paintings/',en_shell('/en/paintings/','Paintings – Vulko Gaydarov',f'Gallery of {NP} paintings and drawings by Vulko Gaydarov: Rhodope landscapes, drawings, still lifes and portraits.',gb,og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py'))
 
@@ -224,6 +225,7 @@ SEO_THEMES_EN=[
     ('/en/paintings/sea/','Seascapes &amp; Coast','Seascapes & Coast – Vulko Gaydarov','Watercolours and oils depicting coastal horizons, boats, harbours, and seascapes from Bulgaria and Cyprus. Selected marine studies from Vulko Gaydarov’s digital archive.','/en/paintings/#theme=sea','/img/og/a-0044.jpg',lambda a:'sea' in art_themes(a)),
     ('/en/paintings/drawings/','Drawings &amp; Studies','Drawings & Studies – Vulko Gaydarov','Portrait studies, architectural sketches, and landscape drawings from Vulko Gaydarov’s family archive. Independent and preparatory graphic works captured in sparse, expressive line.','/en/paintings/#cat=drawing','/img/og/a-9700.jpg',lambda a:art_genre(a)=='drawing'),
     ('/en/paintings/portraits/','Portraits &amp; Self-Portraits','Portraits & Self-Portraits – Vulko Gaydarov','Self-portrait (No. 0398), “Portrait of Simo” (No. 0149, No. 0341), Academy studies, and intimate portraits from the family archive. Browse Vulko Gaydarov’s portrait and figural paintings.','/en/paintings/#cat=portrait','/img/og/a-0341.jpg',lambda a:art_genre(a)=='portrait'),
+    ('/en/paintings/smolyan-gallery/','Art Gallery – Smolyan Collection','Works by Vulko Gaydarov in the Art Gallery – Smolyan Collection','Paintings and watercolours by Vulko Gaydarov (1965–1991) held in the permanent collection of the Art Gallery – Smolyan, with official inventory numbers, years, techniques, and dimensions provided by the gallery. See also <a href="/en/smolyan-gallery/">Art Gallery – Smolyan history</a>.','/en/paintings/','/img/og/a-0156.jpg',lambda a:a.get('collection')=='hg-smolyan'),
 ]
 for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
     _tworks=[a for a in PAINTINGS if _tfn(a)]
@@ -268,15 +270,25 @@ for a in art:
     if a.get('note') and nt(a.get('note')) and not (a.get('portrait') or a.get('origin')=='private' or photo):
         desc=desc.rstrip()+' '+nt(a.get('note'))
     artnote=f'<p class="artnote">{nt(a.get("note"))}</p>' if a.get('note') and nt(a.get('note')) else ''
-    srcnote_str=nt(a.get('source_note')) if a.get('source_note') else ''
+    if a.get('collection')=='hg-smolyan':
+        sz_en=(a.get('size_cm') or '').replace(',','.').replace('см','cm')
+        inv_en=a.get('inv_no') or ''
+        srcnote_str=f'Permanent collection of the Art Gallery – Smolyan, inv. no. {E(inv_en)}'+(f', {E(sz_en)}' if sz_en else '')+'.'
+        if a['id']=='p0227':srcnote_str=f'Permanent collection of the Art Gallery – Smolyan, inv. no. {E(inv_en)} (listed in the gallery inventory as “Window”), {E(sz_en)}.'
+    else:
+        srcnote_str=nt(a.get('source_note')) if a.get('source_note') else ''
     sz=f'<p class="meta">{EN.PX_EN[a["id"]]}</p>' if a['id'] in EN.PX_EN else ''
     if a['id'] in PX and a['id'] not in EN.PX_EN:MISSING.append('size '+a['id'])
 
     confirmed_bits=[]
     if tech_known(a):confirmed_bits.append(te_tech)
+    if a.get('size_cm'):confirmed_bits.append(a['size_cm'].replace(',','.').replace('см','cm'))
     if a['year']:confirmed_bits.append(str(a['year']))
     if a['title_status']=='потвърдено' and not photo:confirmed_bits.append('confirmed title')
     spec_line=f'<p class="meta">{" · ".join(E(x) for x in confirmed_bits)}</p>' if confirmed_bits else ''
+    if a.get('collection')=='hg-smolyan':
+        inv_s=f' · Inv. No. {E(a["inv_no"])}' if a.get('inv_no') else ''
+        spec_line+=f'<p class="meta">Collection: <a href="/en/paintings/smolyan-gallery/">Art Gallery – Smolyan</a>{inv_s}</p>'
 
     arch_notes=[]
     if photo:arch_notes.append('Photograph of the artist from the family archive.')
@@ -470,9 +482,10 @@ sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which 
 <tr><td>{DOMAE}</td><td>“He graduated in 1964. In the same year he became director of the newly founded Art Gallery – Smolyan.”</td></tr>
 <tr><td>{DOMGE}</td><td>signature: “director of the Art Gallery – Smolyan, from 1964 to 2003” (a text from around 1999; the signature was updated after 2003)</td></tr>
 <tr><td>{slE("71")} (1995), {slE("137")}</td><td>curator from 1964; director from 1971</td></tr>
-<tr><td>{slE("112")} (2007), {slE("128")} (2012)</td><td>founder and director from 1964 to 2003</td></tr></table>
-<p>The archive follows the gallery’s history and the documents: 1964 is the year of the founding, in which he took part from the beginning; from 1967 he is documented as curator; he was director from 1971 to 2003.</p>
-<h2>Visual Archive</h2><p>Historical photographs from the gallery and plein-airs are available in the Facebook album <a href="{FBA_}" target="_blank" rel="noopener">“Art Gallery – Smolyan” ↗</a>. A dedicated digital album of works by Vulko Gaydarov held in the gallery’s collection is in preparation.</p>
+<tr><td>{slE("112")} (2007), {slE("128")} (2012)</td><td>founder and director from 1964 to 2003</td></tr>
+<tr><td>Personnel file excerpt (Municipality of Smolyan HR dept., provided by Art Gallery – Smolyan)</td><td><b>1 July 1964</b> – curator, Fine Art Dept., Rhodope National Museum; <b>1972</b> – curator, District Art Gallery at the Rhodope Museum; <b>Aug. 1978</b> – Head of Art Gallery, Directorate of Cultural &amp; Historical Heritage – Smolyan; <b>1983</b> – Chief Curator, Art Gallery – Smolyan; <b>11 March 1985</b> – Director, Art Gallery – Smolyan; <b>1990 – 22 Sept. 2003</b> – Director, Art Gallery – Smolyan (Municipal Council order). Creative Secretary of the Smolyan Artists’ Group from 1990.</td></tr></table>
+<p>The archive presents both the gallery’s history and the official personnel-file excerpt side by side: 1964 marks the founding and his appointment as curator (1 July 1964), and he led the gallery through 22 September 2003.</p>
+<h2>Works in the Gallery Collection &amp; Visual Archive</h2><p>The Art Gallery – Smolyan holds an extensive permanent collection of oils and watercolours by Vulko Gaydarov (1965–1991). <a class="btn" href="/en/paintings/smolyan-gallery/">Browse 41 works in the Smolyan Gallery collection →</a></p><p>Historical photographs, exhibition invitations, and posters are in <a href="/en/archive-photos/">Archive photographs</a> and the Facebook album <a href="{FBA_}" target="_blank" rel="noopener">“Art Gallery – Smolyan” ↗</a>.</p>
 <h2>Related publications (in Bulgarian)</h2><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a> · <a href="/domino/" hreflang="bg">Domino</a></p></div>'''
 write('/en/smolyan-gallery/',en_shell('/en/smolyan-gallery/','Art Gallery – Smolyan and Vulko Gaydarov (1964–2003)','History of the Art Gallery in Smolyan and Vulko Gaydarov’s role: founding 1964, curator 1967, director 1971–2003, international plein-airs 1981–1998 – with sources.',sm_en,ld=[crumbs_en(('Home','/en/'),('Art Gallery – Smolyan','/en/smolyan-gallery/'))],active='/en/smolyan-gallery/'),[],lastmod=src_lastmod('build_en.py'))
 
@@ -554,9 +567,16 @@ write('/en/about/',en_shell('/en/about/','About the archive & contact – Vulko 
 # ---------- EN archive photos ----------
 ARH_EN=[('haiduti-1969','<b>“Haiduks”</b> <span lang="bg">(„Хайдути“)</span>, 1969. Figure composition. It survives only in this black-and-white photograph from the family archive; technique and size are unknown.','“Haiduks”, a composition by Vulko Gaydarov, 1969 – black-and-white photograph from the family archive'),
 ('haiduti-1969-grab','The back of the photograph: <span lang="bg">„Композиция „Хайдути“ В. Гайдаров 1969 г.“</span> (“Composition ‘Haiduks’ V. Gaydarov 1969”). The numbers added in pen and pencil have not been read as a date and are not used.','The back of the photograph, inscribed “Composition ‘Haiduks’ V. Gaydarov 1969”'),
-('vulko-pred-kompoziciya','Vulko Gaydarov, brush in hand, in front of a large figure composition with haiduks. Photograph from the family archive; the year is not recorded, and it has not been established whether this is the same composition.','Vulko Gaydarov, brush in hand, in front of a figure composition with haiduks – photograph from the family archive')]
+('vulko-pred-kompoziciya','Vulko Gaydarov, brush in hand, in front of a large figure composition with haiduks. Photograph from the family archive; the year is not recorded, and it has not been established whether this is the same composition.','Vulko Gaydarov, brush in hand, in front of a figure composition with haiduks – photograph from the family archive'),
+('hg-old-gallery','<b>Exhibition at the old gallery – Smolyan.</b> Vulko Gaydarov reading opening remarks. Source: Art Gallery – Smolyan.','Vulko Gaydarov speaking at an exhibition opening in the old Art Gallery – Smolyan'),
+('hg-opening-group','Vulko Gaydarov (second from left) at an exhibition opening at the Art Gallery – Smolyan. Source: Art Gallery – Smolyan.','Vulko Gaydarov at an exhibition opening in the Art Gallery – Smolyan'),
+('hg-opening-students','Vulko Gaydarov speaking with students in the exhibition hall. Source: Art Gallery – Smolyan.','Vulko Gaydarov speaking with students at the Art Gallery – Smolyan'),
+('hg-invite-1987','<b>Solo exhibition invitation</b> – Painting by Vulko Gaydarov, opening 31 July 1987, 18:00, District Art Gallery – Smolyan. Source: Art Gallery – Smolyan.','Invitation to solo painting exhibition by Vulko Gaydarov, 31 July 1987, Smolyan'),
+('hg-poster-2006-a','<b>Exhibition poster (variant I)</b> – Painting exhibition, Vulko Gaydarov, 28 March – 14 April 2006, “Petar Staykov” Hall, Smolyan. Source: Art Gallery – Smolyan.','Poster for Vulko Gaydarov solo painting exhibition, 28 March – 14 April 2006, Smolyan'),
+('hg-poster-2006-b','<b>Exhibition poster (variant II)</b> – Painting exhibition, Vulko Gaydarov, 28 March – 14 April 2006, “Petar Staykov” Hall, Smolyan. Source: Art Gallery – Smolyan.','Second poster for Vulko Gaydarov solo painting exhibition, 28 March – 14 April 2006, Smolyan'),
+('hg-poster-2017','<b>Jubilee poster “80th Anniversary of the Artist’s Birth”</b> – opening 9 November 2017, Hall 6, Art Gallery – Smolyan. Source: Art Gallery – Smolyan.','Poster for the 80th Anniversary exhibition of Vulko Gaydarov, 9 November 2017, Art Gallery – Smolyan')]
 p396_arhf_en=(f'<figure class="arhf"><a class="pg" href="{ai(p396,"full")}" data-vz data-grp="arh" data-full="{ai(p396,"full")}" data-cap="Vulko Gaydarov – portrait photograph"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Photograph of the painter Vulko Gaydarov from the family archive" loading="lazy" decoding="async"></a><figcaption>Portrait photograph of Vulko Gaydarov. Family archive (<a href="/en/paintings/0396/">photo page</a>).</figcaption></figure>' if p396 else '')
-are='<h1>Archive photographs</h1><p class="sub">Portrait photographs of the artist and black-and-white photographs from the family archive of works that are not otherwise preserved. Click a photograph to see it at large size.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_EN))+p396_arhf_en+'</div><p class="credit">Source: <b>family archive</b>. See also the <a href="/en/timeline/#y1969">timeline for 1969</a>. Works by other artists: <a href="/en/collection/">From Vulko’s Collection</a>.</p>'
+are='<h1>Archive photographs, invitations &amp; posters</h1><p class="sub">Portrait photographs, exhibition invitations, and posters from the family archive and the Art Gallery – Smolyan. Click any image to view it at large size.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_EN))+p396_arhf_en+'</div><p class="credit">Sources: <b>family archive</b> and <b>Art Gallery – Smolyan</b>. See also <a href="/en/paintings/smolyan-gallery/">works in the Smolyan Gallery collection →</a></p>'
 write('/en/archive-photos/',en_shell('/en/archive-photos/','Archive photographs – works by Vulko Gaydarov preserved only in photographs','Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved: the composition “Haiduks” (1969) and portrait photograph.',are,ld=[crumbs_en(('Home','/en/'),('Archive photographs','/en/archive-photos/'))],active='/en/archive-photos/'),[SITE+'/img/arh/haiduti-1969-full.webp'],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN from Vulko's collection ----------

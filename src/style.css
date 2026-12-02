@@ -77,9 +77,9 @@ button.btn{font-family:Inter,sans-serif}
 .social{margin:16px 0 0;font:500 14.5px Inter,sans-serif}.social a{color:inherit}.wall-hero .social a{color:#f3ead9}
 
 /* ===== Key quote ===== */
-.keyq{max-width:860px;margin:44px auto 48px;padding:34px 28px 26px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
-.keyq::before{content:"“";position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 14px;font:600 64px/1 "Cormorant Garamond",Georgia,serif;color:var(--accent)}
-.keyq blockquote{margin:0;padding:0;border:0;background:none;white-space:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,2.5vw,27px);line-height:1.5;color:var(--ink)}
+.keyq{max-width:860px;margin:44px auto 48px;padding:38px 28px 26px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.keyq::before{content:"“";position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 14px;font:600 58px/.65 "Cormorant Garamond",Georgia,serif;height:36px;color:var(--accent);pointer-events:none;z-index:0}
+.keyq blockquote{position:relative;z-index:1;margin:0;padding:0;border:0;background:none;white-space:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,2.5vw,27px);line-height:1.5;color:var(--ink)}
 .keyq blockquote p{margin:0 0 .7em}.keyq blockquote p.gap{color:var(--muted);font-size:.8em;margin:.2em 0 .6em}
 .keyq figcaption{font:500 14px/1.5 Inter,sans-serif;letter-spacing:.02em;color:var(--muted);margin-top:16px}
 .keyq figcaption a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
@@ -331,7 +331,7 @@ footer b{font-weight:600}
   .themes,.cards.featured,.support-grid,.print-spec,.print-grid{grid-template-columns:1fr}
   .grid{gap:12px}.grid figure{flex-basis:calc(var(--ar,1)*150px)}
   .gtools input,.gtools select,.psearch input{max-width:none;width:100%}
-  .keyq{margin:34px 0 40px;padding:28px 6px 20px}.keyq blockquote{font-size:20px}
+  .keyq{margin:34px 0 40px;padding:36px 6px 20px}.keyq blockquote{font-size:20px}
   .brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

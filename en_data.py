@@ -25,7 +25,7 @@ TITLES={
 'Улица с хотел и палма':'Street with Hotel and Palm Tree','Борове над морето':'Pines above the Sea','Лятно поле с къщи':'Summer Field with Houses','Зелен пейзаж с река':'Green Landscape with River',
 'Златни поля и планини':'Golden Fields and Mountains','Есенни хълмове и облаци':'Autumn Hills and Clouds','Есенни хълмове':'Autumn Hills','Късна есен с брези':'Late Autumn with Birches',
 }
-TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','акварел':'watercolor','снимка':'photograph'}
+TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','масло, картон':'oil on cardboard','масло, фазер':'oil on hardboard','акварел':'watercolor','акварел, картон':'watercolor on cardboard','снимка':'photograph'}
 NOTES={
 'На гърба, с ръката на художника: „Мелнишки скали / В. Гайдаров — на Тончо!“. Подпис долу вдясно на лицевата страна: „В. Гайдаров“.':
  'On the back, in the artist’s hand: <span lang="bg">„Мелнишки скали / В. Гайдаров — на Тончо!“</span> (“Melnik Rocks / V. Gaydarov — to Toncho!”). Signature lower right on the front: <span lang="bg">„В. Гайдаров“</span>.',
@@ -344,6 +344,32 @@ NOTES.update({
 
 TITLES.update({
     'Портрет на Симо': 'Portrait of Simo',
+    'Амстердам': 'Amsterdam',
+    'Белият Златоград': 'White Zlatograd',
+    'Градината – Смолян': 'The Garden – Smolyan',
+    'Езерово – стари къщи': 'Ezerovo – Old Houses',
+    'Есен I': 'Autumn I',
+    'Есен в Девин': 'Autumn in Devin',
+    'Зима в Смолян': 'Winter in Smolyan',
+    'Из Райково': 'From Raykovo',
+    'Море': 'Sea',
+    'Новият център': 'The New Centre',
+    'Ноември': 'November',
+    'Пейзаж от Девин': 'Landscape from Devin',
+    'Пейзаж от Смолян': 'Landscape from Smolyan',
+    'Портрет на Лина': 'Portrait of Lina',
+    'Портрет на знаменосеца Кольо Шишманов': 'Portrait of Standard-Bearer Kolyo Shishmanov',
+    'Родопи': 'Rhodopes',
+    'Родопска махала': 'Rhodope Hamlet',
+    'Родопско момиче': 'Rhodope Girl',
+    'Смолян – стопански двор': 'Smolyan – Farmyard',
+    'Смолянска есен': 'Smolyan Autumn',
+    'Смолянски пейзаж': 'Smolyan Landscape',
+    'Стари къщи I': 'Old Houses I',
+    'Суздал': 'Suzdal',
+    'Южна светлина': 'Southern Light',
+    'Язовир': 'Reservoir',
+    'Язовир „Антон Ивановци“': 'Anton Ivanovtsi Reservoir',
 })
 
 NOTES.update({
