@@ -344,6 +344,8 @@ NOTES.update({
 
 TITLES.update({
     'Портрет на Симо': 'Portrait of Simo',
+    'Портрет на Ганчо': 'Portrait of Gancho',
+    'Портрет на Гошко': 'Portrait of Goshko',
     'Амстердам': 'Amsterdam',
     'Белият Златоград': 'White Zlatograd',
     'Градината – Смолян': 'The Garden – Smolyan',
