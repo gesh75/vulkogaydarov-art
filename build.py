@@ -246,7 +246,7 @@ def tech_bucket(a):
     return a['technique'] if tech_known(a) else 'unspecified'
 def art_genre(a):
     t=a['title'].lower()
-    if t.startswith('рисунка'):return 'drawing'
+    if t.startswith(('рисунка','скица')):return 'drawing'
     if a.get('portrait') or any(w in t for w in('портрет','жена в','старци','родопчанка','баба добра','девойка','мъж','плетачка','старец','академичен етюд','почивка','момиче','момче','фигурална')) or t=='пепа':return 'portrait'
     if any(w in t for w in('цветя','лилии','ваза','кана','стомна','прозорец','натюрморт','букет')):return 'still-life'
     return 'landscape'
@@ -262,8 +262,8 @@ def art_themes(a):
 THEME_LABELS=[('hg-smolyan','Галерия Смолян'),('rhodope','Родопите'),('autumn','Есен'),('winter','Зима'),('sea','Море'),('houses','Къщи и села')]
 def art_motif(a):
     t=a['title'].lower()
-    if t.startswith('рисунка: портрет'):return 'draw-portrait'
-    if t.startswith('рисунка'):return 'draw-landscape'
+    if t.startswith(('рисунка: портрет','скица – портрет')):return 'draw-portrait'
+    if t.startswith(('рисунка','скица')):return 'draw-landscape'
     if any(w in t for w in('морски','море','бряг','кипър')):return 'sea'
     if any(w in t for w in('зим','сняг')):return 'winter'
     if 'есен' in t:return 'autumn'

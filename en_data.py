@@ -336,6 +336,8 @@ TITLES.update({
     'Равнинен пейзаж': 'Plain Landscape',
     'Рисунка: пейзаж': 'Drawing: Landscape',
     'Рисунка: портрет': 'Drawing: Portrait',
+    'Скица – пейзаж': 'Sketch – Landscape',
+    'Скица – портрет': 'Sketch – Portrait',
     'Сив пейзаж': 'Grey Landscape',
 })
 NOTES.update({
