@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 CW, CH = 700, 392
 BG = (233, 225, 208)
-ROOT = '/workspace/vulko-site-v3/'
+ROOT = str(__import__('pathlib').Path(__file__).resolve().parent)+'/'
 
 def content_top(im):
     g = np.asarray(im.convert('L'), dtype=np.float32)

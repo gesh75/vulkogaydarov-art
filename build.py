@@ -2,9 +2,9 @@
 """Static site generator for the Vulko Gaydarov archive (museum edition).
 Usage: python3 build.py [--mode preview|launch] [--site-url https://...]
 Web images live in assets-base/img, with assets-extra/img layered on top. images.py may still cache into dist/img as a local fallback. Reuses data/texts from the repo."""
-import json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess,urllib.parse,concurrent.futures
+import ast,json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess,urllib.parse,concurrent.futures
 from PIL import Image,ImageDraw,ImageFont
-ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist')
+ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist');ap.add_argument('--no-originals',action='store_true',help='Skip copying *-original.jpg press scans into build output')
 A=ap.parse_args();PREVIEW=A.mode=='preview';SITE=A.site_url.rstrip('/')
 R=os.path.dirname(os.path.abspath(__file__))+'/';S=R;D=R+A.out.rstrip('/')+'/'
 TODAY=datetime.date.today().isoformat()
@@ -31,13 +31,14 @@ def src_lastmod(*rels):
 
 items=json.load(open(S+'data/items.json'))['items'];art=json.load(open(S+'data/paintings.json'))['items']
 for i in items:
-    v=i['images'];i['images']=eval(v) if isinstance(v,str) else v
+    v=i['images'];i['images']=ast.literal_eval(v) if isinstance(v,str) else v
 yr=lambda i:(re.search(r'\d{4}',i.get('date') or '') or [''])[0] if re.search(r'\d{4}',i.get('date') or '') else ''
 NAME='Вълко Гайдаров'
 # publication range computed from the press items (not hard-coded)
 YRS=[int(yr(i)) for i in items if yr(i)];RANGE=f'{min(YRS)}–{max(YRS)}';RANGE_TO=f'{min(YRS)} до {max(YRS)}'
 # duplicate working titles -> deterministic (I), (II)... in the DISPLAY title only (ids/URLs unchanged).
 # If every work in a group already has a distinct non-empty technique, leave titles plain; technique is shown in captions and on the work page.
+def strip_roman(s): return re.sub(r' \([IVXLCDM]+\)$','',s)
 def roman(n):
     o=''
     for v,r in((100,'C'),(90,'XC'),(50,'L'),(40,'XL'),(10,'X'),(9,'IX'),(5,'V'),(4,'IV'),(1,'I')):
@@ -100,17 +101,56 @@ SBH='Съюз на българските художници'
 
 # ---------- static assets ----------
 os.makedirs(D,exist_ok=True)
-if not os.path.exists(D+'img'):
-    if os.path.exists(R+'assets-base/img'):shutil.copytree(R+'assets-base/img',D+'img')
-    elif A.out!='dist' and os.path.exists(R+'dist/img'):shutil.copytree(R+'dist/img',D+'img')
-if os.path.exists(R+'assets-extra/img'):shutil.copytree(R+'assets-extra/img',D+'img',dirs_exist_ok=True)
+_VALID_PIDS={a['id'][1:] for a in art}
+def _copy_img_tree(src_root,dst_root):
+    if not os.path.isdir(src_root):return 0,0
+    copied=skipped=0
+    for dp,_,fns in os.walk(src_root):
+        rel_dir=os.path.relpath(dp,src_root)
+        out_dir=dst_root if rel_dir=='.' else os.path.join(dst_root,rel_dir)
+        os.makedirs(out_dir,exist_ok=True)
+        for fn in fns:
+            if rel_dir=='a':
+                m=re.match(r'^([^/-]+)-',fn)
+                if m and m.group(1) not in _VALID_PIDS:
+                    skipped+=1;continue
+            elif rel_dir=='og':
+                m=re.match(r'^a-(\d+)\.jpg$',fn)
+                if m and m.group(1) not in _VALID_PIDS:
+                    skipped+=1;continue
+            elif rel_dir=='s' and A.no_originals and fn.endswith('-original.jpg'):
+                skipped+=1;continue
+            src_f=os.path.join(dp,fn);dst_f=os.path.join(out_dir,fn)
+            if not os.path.exists(dst_f) or os.path.getsize(src_f)!=os.path.getsize(dst_f) or os.path.getmtime(src_f)>os.path.getmtime(dst_f):
+                shutil.copy2(src_f,dst_f)
+            copied+=1
+    return copied,skipped
+_c1,_s1=(0,0)
+if os.path.exists(R+'assets-base/img'):_c1,_s1=_copy_img_tree(R+'assets-base/img',D+'img')
+elif A.out!='dist' and os.path.exists(R+'dist/img'):_c1,_s1=_copy_img_tree(R+'dist/img',D+'img')
+_c2,_s2=_copy_img_tree(R+'assets-extra/img',D+'img') if os.path.exists(R+'assets-extra/img') else (0,0)
+if _s1+_s2:print(f'Image sync: {_c1+_c2} copied, {_s1+_s2} orphan/excluded skipped')
+def _find_wm_font():
+    candidates=[
+        R+'src/fonts/watermark.ttf',
+        '/System/Library/Fonts/Supplemental/Arial.ttf',
+        '/Library/Fonts/Arial.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
+        '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf',
+        'C:\\Windows\\Fonts\\arial.ttf',
+    ]
+    for p in candidates:
+        if os.path.exists(p):return p
+    return ''
+
 def _protect_web_art(img_a_dir,cache_dir):
     if not os.path.isdir(img_a_dir):return
     os.makedirs(cache_dir,exist_ok=True)
-    font_path='/System/Library/Fonts/Supplemental/Arial.ttf'
-    has_ttf=os.path.exists(font_path)
+    font_path=_find_wm_font()
+    font_tag=os.path.basename(font_path) if font_path else 'default'
     wm_text='© vulkogaydarov.art'
-    ver_tag='v1-1200-wm'
+    ver_tag='v2-1200-wm'
     ex=Image.Exif()
     ex[33432]='Copyright (c) Estate of Vulko Gaydarov / vulkogaydarov.art'
     ex[315]='Vulko Gaydarov (1937-2009)'
@@ -118,8 +158,9 @@ def _protect_web_art(img_a_dir,cache_dir):
     targets=[fn for fn in sorted(os.listdir(img_a_dir)) if fn.endswith(('-full.webp','-1000.webp'))]
     def _one(fn):
         fp=os.path.join(img_a_dir,fn)
-        st=os.stat(fp)
-        key=f'{ver_tag}_{st.st_mtime_ns}_{st.st_size}'
+        with open(fp,'rb') as fh:
+            fhash=hashlib.sha256(fh.read()).hexdigest()[:16]
+        key=f'{ver_tag}_{font_tag}_{fhash}'
         cp=os.path.join(cache_dir,fn)
         sp=cp+'.sig'
         if os.path.exists(cp) and os.path.exists(sp):
@@ -138,7 +179,11 @@ def _protect_web_art(img_a_dir,cache_dir):
         ov=Image.new('RGBA',(w,h),(0,0,0,0))
         dr=ImageDraw.Draw(ov)
         fs=max(14,int(round(w*0.022)))
-        fnt=ImageFont.truetype(font_path,fs) if has_ttf else ImageFont.load_default()
+        if font_path:
+            fnt=ImageFont.truetype(font_path,fs)
+        else:
+            try:fnt=ImageFont.load_default(size=fs)
+            except TypeError:fnt=ImageFont.load_default()
         bx=dr.textbbox((0,0),wm_text,font=fnt)
         tw,th=bx[2]-bx[0],bx[3]-bx[1]
         tx=max(12,w-tw-max(18,int(w*0.07)))-bx[0]
@@ -158,8 +203,17 @@ def _protect_web_art(img_a_dir,cache_dir):
 _protect_web_art(D+'img/a/',R+'.web-img-cache/')
 for d in('assets','assets/fonts'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)
-css=open(R+'src/fonts.css').read()+'\n'+open(R+'src/style.css').read()
-open(D+'assets/style.css','w').write(css);shutil.copy(R+'src/app.js',D+'assets/app.js')
+def _min_css(s):
+    s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
+    s=re.sub(r'\s+',' ',s)
+    s=re.sub(r'\s*([{}:;,>+~])\s*',r'\1',s)
+    return s.replace(';}','}').strip()
+def _min_js(s):
+    s=re.sub(r'/\*[^*]*\*+(?:[^/*][^*]*\*+)*/','',s)
+    return '\n'.join(ln.strip() for ln in s.splitlines() if ln.strip())
+css=_min_css(open(R+'src/fonts.css',encoding='utf-8').read()+'\n'+open(R+'src/style.css',encoding='utf-8').read())
+open(D+'assets/style.css','w',encoding='utf-8').write(css)
+open(D+'assets/app.js','w',encoding='utf-8').write(_min_js(open(R+'src/app.js',encoding='utf-8').read()))
 def ver(f):return hashlib.md5(open(D+f,'rb').read()).hexdigest()[:8]
 CSSV,JSV=ver('assets/style.css'),ver('assets/app.js')
 
@@ -301,35 +355,48 @@ PILOT_PRINT_IDS=['p0001','p0005','p0009','p0010','p0014','p0017','p0050','p0051'
 PILOT_PRINT_SET=set(PILOT_PRINT_IDS)
 ARCH_PATHS={h for h,_ in ARCH_NAV}
 
-def head(title,desc,path,og,ld=(),robots=None,alt=None,extra=''):
+_PRELOAD_BG=(
+    '<link rel="preload" href="/assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKgS4.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gf8tenXg.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2" as="font" type="font/woff2" crossorigin>'
+)
+_PRELOAD_EN=(
+    '<link rel="preload" href="/assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gb8tc.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>'
+)
+
+def head(title,desc,path,og,ld=(),robots=None,alt=None,extra='',lang='bg',og_type='website'):
     url=SITE+path
     r=robots or ('noindex,nofollow' if PREVIEW else 'index,follow,max-image-preview:large')
     ogu=SITE+(imgv(og) if og.startswith("/img/") else og)
-    h=f'''<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    pre=_PRELOAD_EN if lang=='en' else _PRELOAD_BG
+    og_alt='<meta property="og:locale:alternate" content="bg_BG">' if lang=='en' else '<meta property="og:locale:alternate" content="en_GB">'
+    h=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{r}"><link rel="canonical" href="{url}">
 <meta name="theme-color" content="#1f1b16"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Архив „Вълко Гайдаров“"><meta property="og:locale" content="bg_BG"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{ogu}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{"Vulko Gaydarov Archive" if lang=="en" else "Архив „Вълко Гайдаров“"}"><meta property="og:locale" content="{"en_GB" if lang=="en" else "bg_BG"}">{og_alt}<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{ogu}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{ogu}">{extra}
 {('<meta name="google-site-verification" content="'+E(A.gsc_token)+'">') if (A.gsc_token and not PREVIEW) else ''}
-<link rel="preload" href="/assets/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKgS4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gf8tenXg.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+{pre}
 <link rel="stylesheet" href="/assets/style.css?v={CSSV}">'''
     for l in ld:h+='<script type="application/ld+json">'+json.dumps(l,ensure_ascii=False,separators=(',',':'))+'</script>'
     return h+'</head>'
 
-def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,extra='',active=None,bodyclass=''):
+def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,extra='',active=None,bodyclass='',og_type='website'):
     act=active or path
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if (act.startswith(h) and not any(act.startswith(h2) and len(h2)>len(h) for h2,_ in NAV)) else ""}>{t}</a>' for h,t in NAV)
     arch_on=any(act.startswith(h) for h in ARCH_PATHS)
     sub=''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in ARCH_NAV)
-    nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{" style=\"color:var(--accent)\"" if arch_on and "dark-page" not in bodyclass else ""}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
+    _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
+    nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">ЧЕРНОВА · предварителен преглед · не е публикуван</div>' if PREVIEW else ''
     enp,pair=en_of(path)
     if pair and 'hreflang' not in extra:extra+=f'<link rel="alternate" hreflang="bg" href="{SITE}{path}"><link rel="alternate" hreflang="en" href="{SITE}{enp}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">'
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Търсене в архива</b><button type="button" class="smodal-x" aria-label="Затвори">✕</button></div><form class="smodal-form" action="/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Име на картина, издание, година или дума…" aria-label="Търсене в архива" autocomplete="off"><button class="btn" type="submit">Търси</button></form><p class="smodal-tags">Опитайте: <a href="/search/?q=%D0%95%D1%81%D0%B5%D0%BD%D0%BD%D0%B0+%D0%BC%D1%8A%D0%B3%D0%BB%D0%B0">Есенна мъгла</a><a href="/search/?q=%D0%94%D0%B5%D0%B2%D0%B8%D0%BD">Девин</a><a href="/search/?q=%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%B4">Златоград</a><a href="/search/?q=%D0%B0%D0%BA%D0%B2%D0%B0%D1%80%D0%B5%D0%BB">акварел</a></p></div></div>'''
     ft_links=NAV+ARCH_NAV
     ft='''<footer><div class="ft-grid"><div><h3>Архив „Вълко Гайдаров“</h3><p>Създава се със съдействието на <b>Регионална библиотека „Николай Вранчев“ – Смолян</b> (библиографска справка № 37/2026) и със снимки, документи и картини от семейния архив.</p></div><div><h3>Раздели</h3><ul>'''+''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in ft_links)+f'''</ul></div><div><h3>Достъп и контакти</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/za-arhiva/#kontakt">Връзка с архива</a></p><p><a href="{enp}" hreflang="en" lang="en">English version</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p></div></div><div class="ft-copy"><span>Дигитален архив на творчеството на Вълко Гайдаров (27.01.1937 – 7.02.2009)</span><span>{COPY}</span></div></footer>'''
-    return head(title,desc,path,og,ld,robots,extra=extra)+f'''<body class="{bodyclass}"><a class="skip" href="#main">Към съдържанието</a>{banner}
+    return head(title,desc,path,og,ld,robots,extra=extra,og_type=og_type)+f'''<body class="{bodyclass}"><a class="skip" href="#main">Към съдържанието</a>{banner}
 <header class="top"><a href="/" class="brand">Вълко Гайдаров <span>1937–2009</span></a><nav id="site-nav" aria-label="Основно меню">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Търсене в архива" title="Търсене (/)">⌕</button><a class="lang" href="{enp}" hreflang="en" lang="en" title="English version">EN</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">☰</button></div></header>
 {smodal}{hero}<main id="main">{body}</main>{ft}
 <script src="/assets/app.js?v={JSV}" defer></script></body></html>'''
@@ -356,7 +423,7 @@ def fig(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'
 def badge(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, за корекция</span>'
 def card(i):
     b=badge(i)
-    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/"><img style="{cardlq(i)}" src="/img/s/{i["id"]}-card.webp" width="700" height="392" alt="Скан на „{E(i["title"])}“, {E(i["publication"])}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "без дата"} · {E(i["publication"])}</span><h3>{E(i["title"])}</h3><span class="meta">{E(i["author"] or "без подпис")}</span>{(" "+b) if b else ""}</div></a>'
+    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Скан на „{E(i["title"])}“, {E(i["publication"])}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "без дата"} · {E(i["publication"])}</span><h3>{E(i["title"])}</h3><span class="meta">{E(i["author"] or "без подпис")}</span>{(" "+b) if b else ""}</div></a>'
 
 _MON={'януари':1,'февруари':2,'март':3,'април':4,'май':5,'юни':6,'юли':7,'август':8,'септември':9,'октомври':10,'ноември':11,'декември':12}
 def datekey(i):
@@ -406,7 +473,7 @@ json.dump(gd_rows,open(D+'assets/gallery-data.json','w'),ensure_ascii=False,sepa
 GDV=ver('assets/gallery-data.json')
 
 # BG -> EN counterparts (EN pages are generated by build_en.py)
-EN_EXACT={'/':'/en/','/kartini/':'/en/paintings/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kritici/':'/en/critics/','/search/':'/en/search/'}
+EN_EXACT={'/':'/en/','/kartini/':'/en/paintings/','/kartini/katalog/':'/en/paintings/catalogue/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kritici/':'/en/critics/','/search/':'/en/search/'}
 def en_of(path):
     if path in EN_EXACT:return EN_EXACT[path],True
     m=re.match(r'^/kartini/(\d+)/$',path)
@@ -424,7 +491,7 @@ curated_art=[art_by_id[cid] for cid in CURATED_IDS if cid in art_by_id]
 hero=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Дигитален архив</div><h1>Вълко Гайдаров</h1><p class="years">27 януари 1937, Девин – 7 февруари 2009, София</p><p class="lede">Майстор на родопския пейзаж и акварела, възпитаник на проф. Ненко Балкански в Художествената академия (1964). Свързан с Художествената галерия – Смолян от основаването ѝ през 1964 г. — неин уредник от 1964 г. и дългогодишен директор до 2003 г. Пълен дигитален архив на картините му и публикациите за него ({RANGE}).</p>
 <div class="stats"><div><b>{NP}</b><span>картини</span></div><div><b>{len(items)}</b><span>статии и документи</span></div><div><b>{RANGE}</b><span>публикации</span></div></div>
 <a class="btn" href="/kartini/">Разгледай картините</a><a class="btn alt" href="/biografiya/">Биография</a>{SOCIAL}</div>
-<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" draggable="false" fetchpriority="high"><span>{E(re.sub(r' \([IVXLCDM]+\)$','',f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
+<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" draggable="false" fetchpriority="high"><span>{E(strip_roman(f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
 
 def theme_card(href,img_id,kick,title,desc):
     im=art_by_id.get(img_id)
@@ -467,8 +534,11 @@ gb=(f'<h1>Картини</h1><p class="sub">{gallery_sub}</p><div class="filter-
     f'<p class="meta" id="gcount" role="status" aria-live="polite">Показани {min(48,NP)} от {NP} творби</p></div>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Покажи още 48</button><button type="button" class="btn alt" id="gall-btn">Покажи всички ({NP})</button></div>'
+    +f'<p class="meta" style="text-align:center;margin-top:8px"><a href="/kartini/katalog/">Пълен HTML индекс на всички {NP} картини (без JavaScript) →</a></p>'
     +'<p class="more">Тематични страници: <a href="/kartini/galeriya-smolyan/">Фонд на ХГ – Смолян</a> · <a href="/kartini/rodopi/">Родопите</a> · <a href="/kartini/esen/">Есен</a> · <a href="/kartini/more/">Море</a> · <a href="/kartini/risunki/">Рисунки</a> · <a href="/kartini/portreti/">Портрети</a></p>'
     +'<p class="more">Още в архива: <a href="/arhivni-snimki/">Архивни снимки</a> – творби, запазени само на снимка · <a href="/kolekciya/">От колекцията на Вълко</a> – творби на други художници</p>')
+_kat_items=''.join(f'<li><a href="/kartini/{a["id"][1:]}/"><b>{E(a["title"])}</b></a> <span class="meta">№ {a["id"][1:]}{(" · "+E(a["technique"])) if tech_known(a) else ""}{(" · "+str(a["year"])) if a.get("year") else ""}</span></li>' for a in PAINTINGS)
+write('/kartini/katalog/',shell('/kartini/katalog/',f'Пълен каталог на картините ({NP}) – Вълко Гайдаров',f'Пълен HTML списък с директни връзки към всички {NP} картини и рисунки на Вълко Гайдаров.',f'<nav class="crumb" aria-label="Пътека"><a href="/kartini/">← Картини</a></nav><h1>Пълен каталог ({NP} творби)</h1><p class="sub">Директни връзки към всички {NP} произведения в архива.</p><ol class="prose">{_kat_items}</ol>',og='/img/og/a-0001.jpg',ld=[crumbs(('Начало','/'),('Картини','/kartini/'),('Пълен каталог','/kartini/katalog/'))],active='/kartini/'),[],lastmod=src_lastmod('data/paintings.json','build.py'))
 write('/kartini/',shell('/kartini/','Картини – Вълко Гайдаров',f'Галерия с {NP} картини и рисунки на Вълко Гайдаров: родопски пейзажи, рисунки, натюрморти и портрети.',gb,og='/img/og/a-0001.jpg',ld=[crumbs(('Начало','/'),('Картини','/kartini/'))],active='/kartini/'),[],lastmod=src_lastmod('data/paintings.json','build.py'))
 
 # ---------- Curated static SEO theme pages ----------
@@ -519,10 +589,10 @@ for a in art:
     if photo:
         ldx={"@context":"https://schema.org","@type":"ImageObject","name":"Вълко Гайдаров","contentUrl":SITE+ai(a,'full'),"about":{"@id":PERSON_ID},"representativeOfPage":True}
     elif a.get('portrait'):
-        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":a['title'],"identifier":f'VG-{n}',"about":{"@id":PERSON_ID},"creator":{"@id":PERSON_ID},"copyrightHolder":{"@id":PERSON_ID},"artform":"Живопис","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/kartini/{n}/',"mainEntityOfPage":SITE+f'/kartini/{n}/',"inLanguage":"bg"}
+        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":a['title'],"identifier":f'VG-{n}',"about":{"@type":"Person","@id":PERSON_ID,"name":NAME},"creator":{"@type":"Person","@id":PERSON_ID,"name":NAME},"copyrightHolder":{"@type":"Person","@id":PERSON_ID,"name":NAME},"artform":"Живопис","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/kartini/{n}/',"mainEntityOfPage":SITE+f'/kartini/{n}/',"inLanguage":"bg"}
         if tech_known(a):ldx['artMedium']=a['technique']
     else:
-        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":a['title'],"identifier":f'VG-{n}',"creator":{"@id":PERSON_ID},"copyrightHolder":{"@id":PERSON_ID},"artform":"Живопис","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/kartini/{n}/',"mainEntityOfPage":SITE+f'/kartini/{n}/',"inLanguage":"bg"}
+        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":a['title'],"identifier":f'VG-{n}',"creator":{"@type":"Person","@id":PERSON_ID,"name":NAME},"copyrightHolder":{"@type":"Person","@id":PERSON_ID,"name":NAME},"artform":"Живопис","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/kartini/{n}/',"mainEntityOfPage":SITE+f'/kartini/{n}/',"inLanguage":"bg"}
         if tech_known(a):ldx['artMedium']=a['technique']
         if a['year']:ldx['dateCreated']=str(a['year'])
 
@@ -551,7 +621,7 @@ for a in art:
     if a.get('inscription_img'):
         iw,ih=a.get('inscription_w') or '',a.get('inscription_h') or ''
         wh=(f' width="{iw}" height="{ih}"' if iw and ih else '')
-        insc=f'<figure class="insc"><img src="{E(a["inscription_img"])}" alt="Надпис на гърба на „{E(a["title"])}“"{wh} loading="lazy" decoding="async"><figcaption>Надпис на гърба.</figcaption></figure>'
+        insc=f'<figure class="insc"><img src="{E(imgv(a["inscription_img"]))}" alt="Надпис на гърба на „{E(a["title"])}“"{wh} loading="lazy" decoding="async"><figcaption>Надпис на гърба.</figcaption></figure>'
 
     rel_html=''
     if not photo:
@@ -586,7 +656,7 @@ search=[]
 for k,i in enumerate(ITEMS):
     meta,html_body,plain=parse_text(i)
     n=len(i['images']);Y=yr(i)
-    sc=''.join(f'<a class="pg lq" {pglq(i["id"],j)} href="/img/s/{i["id"]}-{j}-full.webp" data-vz data-grp="{i["id"]}" data-full="/img/s/{i["id"]}-{j}-full.webp" data-cap="{E(scap(i,j) or i["publication"]+" · стр. "+str(j)+" от "+str(n))}"><img {pgwh(i["id"],j)} src="/img/s/{i["id"]}-{j}-1400.webp" srcset="/img/s/{i["id"]}-{j}-700.webp 700w,/img/s/{i["id"]}-{j}-1400.webp 1400w,/img/s/{i["id"]}-{j}-full.webp 3200w" sizes="(max-width:1100px) 96vw,1100px" alt="{E((scap(i,j)+" – „"+i["title"]+"“") if scap(i,j) else "Скан на „"+i["title"]+"“, "+i["publication"]+", страница "+str(j)+" от "+str(n))}" {"fetchpriority=high" if j==1 else "loading=lazy"} decoding="async"><span class="hint">⤢ {j}/{n}</span></a>' for j in range(1,n+1))
+    sc=''.join(f'<a class="pg lq" {pglq(i["id"],j)} href="{imgv("/img/s/"+i["id"]+"-"+str(j)+"-full.webp")}" data-vz data-grp="{i["id"]}" data-full="{imgv("/img/s/"+i["id"]+"-"+str(j)+"-full.webp")}" data-cap="{E(scap(i,j) or i["publication"]+" · стр. "+str(j)+" от "+str(n))}"><img {pgwh(i["id"],j)} src="{imgv("/img/s/"+i["id"]+"-"+str(j)+"-1400.webp")}" srcset="{imgv("/img/s/"+i["id"]+"-"+str(j)+"-700.webp")} 700w,{imgv("/img/s/"+i["id"]+"-"+str(j)+"-1400.webp")} 1400w" sizes="(max-width:1100px) 96vw,1100px" alt="{E((scap(i,j)+" – „"+i["title"]+"“") if scap(i,j) else "Скан на „"+i["title"]+"“, "+i["publication"]+", страница "+str(j)+" от "+str(n))}" {"fetchpriority=high" if j==1 else "loading=lazy"} decoding="async"><span class="hint">⤢ {j}/{n}</span></a>' for j in range(1,n+1))
     ocr=i['status']!='verified'
     note='<p class="warn">Този текст е получен чрез машинно разчитане (OCR) и все още не е сверен изцяло със сканирането – възможни са грешки. Сканът горе е авторитетният източник.</p>' if ocr else ''
     ed=''
@@ -608,8 +678,8 @@ for k,i in enumerate(ITEMS):
     prev=ITEMS[k-1] if k>0 else None;nxt=ITEMS[k+1] if k<len(ITEMS)-1 else None
     pn='<div class="pn">'+(f'<a href="/presa/{prev["id"]}/" rel="prev">← {E(prev["title"])}</a>' if prev else '<span></span>')+(f'<a href="/presa/{nxt["id"]}/" rel="next">{E(nxt["title"])} →</a>' if nxt else '')+'</div>'
     orig_rel=f'img/s/{i["id"]}-1-original.jpg'
-    orig_l=f'<a class="btn alt" href="/{orig_rel}" target="_blank" rel="noopener">Оригинален скан (необработен)</a>' if os.path.exists(D+orig_rel) else ''
-    full_l=f'<a class="btn alt" href="/img/s/{i["id"]}-1-full.webp" target="_blank" rel="noopener">Пълен размер (обработен)</a>'
+    orig_l=f'<a class="btn alt" href="{imgv("/"+orig_rel)}" target="_blank" rel="noopener">Оригинален скан (необработен)</a>' if os.path.exists(D+orig_rel) else ''
+    full_l=f'<a class="btn alt" href="{imgv("/img/s/"+i["id"]+"-1-full.webp")}" target="_blank" rel="noopener">Пълен размер (обработен)</a>'
     scanlinks=f'<p class="scanlinks">{full_l} {orig_l}</p>'
     body=f'''<nav class="crumb" aria-label="Пътека"><a href="/presa/">← Преса</a></nav><h1 class="doc">{E(i["title"])}</h1><p class="meta">{line}{(" · "+b_tag) if b_tag else ""}</p>
 <p class="tools2"><a class="btn" href="#text">Към текста ↓</a> <span class="hintline">Натиснете страница за голям мащаб; в прегледа – колелце/щипване за увеличение, влачене за придвижване.</span></p>
@@ -617,13 +687,13 @@ for k,i in enumerate(ITEMS):
 <p class="share"><a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/presa/{i["id"]}/">Сподели във Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/presa/{i["id"]}/">Копирай връзката</button></p>{pn}'''
     desc=re.sub(r'\s+',' ',(i.get('summary') or plain[:200]))[:190]
     desc=f'{i["publication"]}: {desc}'[:300]
-    ldx={"@context":"https://schema.org","@type":"CreativeWork","name":i['title'],"inLanguage":"bg","about":{"@id":PERSON_ID},"isPartOf":{"@type":"CreativeWork","name":i['publication']},"image":[SITE+f'/img/s/{i["id"]}-{j}-full.webp' for j in range(1,n+1)][:5],"url":SITE+f'/presa/{i["id"]}/',"provider":{"@type":"Organization","name":"Регионална библиотека „Николай Вранчев“ – Смолян"}}
+    ldx={"@context":"https://schema.org","@type":"CreativeWork","name":i['title'],"inLanguage":"bg","about":{"@type":"Person","@id":PERSON_ID,"name":NAME},"isPartOf":{"@type":"CreativeWork","name":i['publication']},"image":[SITE+imgv(f'/img/s/{i["id"]}-{j}-full.webp') for j in range(1,n+1)][:5],"url":SITE+f'/presa/{i["id"]}/',"provider":{"@type":"Organization","name":"Регионална библиотека „Николай Вранчев“ – Смолян"}}
     if i.get('collection')=='family':ldx['provider']={"@type":"Organization","name":"Семеен архив"}
     if Y:ldx['datePublished']=Y
     if i['author'] and 'без подпис' not in i['author']:ldx['author']={"@type":"Person","name":i['author']}
     robots='noindex,follow' if ocr else None
     tfile=i.get('text_file') or 'data/items.json'
-    write(f'/presa/{i["id"]}/',shell(f'/presa/{i["id"]}/',f'{i["title"]} – {i["publication"]} | Вълко Гайдаров',desc,body,og=f'/img/og/s-{i["id"]}-1.jpg',ld=[ldx,crumbs(('Начало','/'),('Преса','/presa/'),(i['title'],f'/presa/{i["id"]}/'))],robots=robots,active='/presa/',bodyclass='doc-page'),[SITE+f'/img/s/{i["id"]}-1-full.webp'] if not ocr else [],index=not ocr,lastmod=src_lastmod(tfile,'data/items.json'))
+    write(f'/presa/{i["id"]}/',shell(f'/presa/{i["id"]}/',f'{i["title"]} – {i["publication"]} | Вълко Гайдаров',desc,body,og=f'/img/og/s-{i["id"]}-1.jpg',ld=[ldx,crumbs(('Начало','/'),('Преса','/presa/'),(i['title'],f'/presa/{i["id"]}/'))],robots=robots,active='/presa/',bodyclass='doc-page',og_type='article'),[SITE+imgv(f'/img/s/{i["id"]}-1-full.webp')] if not ocr else [],index=not ocr,lastmod=src_lastmod(tfile,'data/items.json'))
     search.append({'id':i['id'],'u':f'/presa/{i["id"]}/','t':i['title'],'p':i['publication'],'y':Y,'x':plain[:30000],'k':'p'})
 for a in PAINTINGS:
     search.append({'id':a['id'],'u':f'/kartini/{a["id"][1:]}/','ue':f'/en/paintings/{a["id"][1:]}/','t':a['title'],'p':a['technique'] or 'картина','y':'','x':'','k':'a','i':ai(a,480)})
@@ -737,7 +807,7 @@ def add(y,h,k):
 for y,b,s in LIFE:add(y,f'<b>{E(b)}</b> <span class="meta">{s}</span>','life')
 TL_SKIP=set()
 for i in ITEMS:
-    if yr(i) and i['id'] not in TL_SKIP:add(yr(i),f'<img src="/img/s/{i["id"]}-1-700.webp" width="64" height="64" alt="Скан: {E(i["title"])}" loading="lazy"><a href="/presa/{i["id"]}/">{E(i["title"])}</a> <span class="meta">{E(i["publication"])}</span>','press')
+    if yr(i) and i['id'] not in TL_SKIP:add(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Скан: {E(i["title"])}" loading="lazy"><a href="/presa/{i["id"]}/">{E(i["title"])}</a> <span class="meta">{E(i["publication"])}</span>','press')
 for y,b,u in FILMS:add(y,f'<b>{E(b)}</b> <a href="{u}" target="_blank" rel="noopener">Гледай в YouTube</a>','film')
 for a in PAINTINGS:
     if a['year']:add(str(a['year']),f'<img src="{ai(a,480)}" width="64" height="64" alt="Картина: {E(a["title"])}" loading="lazy"><a href="/kartini/{a["id"][1:]}/">{E(a["title"])}</a> <span class="meta">{E(tech_display(a))}</span>','art')
@@ -788,8 +858,8 @@ for f_ in os.listdir(R+'src/films'):
 fcards='';fld=[crumbs(('Начало','/'),('Филми','/filmi/'))]
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1];fd=FILMD[vid]
-    fcards+=f'<article class="film"><div class="meta">{y} · продължителност {fdur(fd["dur"])}</div><h2>{E(fd["title"])}</h2><div class="ytw"><a class="yt" href="{u}" data-yt="{vid}" data-title="{E(fd["title"])}" target="_blank" rel="noopener"><img src="/img/films/{vid}.webp" width="480" height="270" alt="Кадър от видеото „{E(fd["title"])}“" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Пусни видеото (YouTube, без бисквитки до натискане)</span></a></div><p>{E(fd["desc"])}</p><p class="meta">{E(b)} · <a href="{u}" target="_blank" rel="noopener">Отвори в YouTube ↗</a></p></article>'
-    fld.append({"@context":"https://schema.org","@type":"VideoObject","name":fd["title"],"description":fd["desc"],"thumbnailUrl":SITE+f'/img/films/{vid}.webp',"uploadDate":fd["up"]+"T00:00:00+03:00","duration":f'PT{fd["dur"]//60}M{fd["dur"]%60}S',"embedUrl":f'https://www.youtube-nocookie.com/embed/{vid}',"inLanguage":"bg","about":{"@id":PERSON_ID}})
+    fcards+=f'<article class="film"><div class="meta">{y} · продължителност {fdur(fd["dur"])}</div><h2>{E(fd["title"])}</h2><div class="ytw"><a class="yt" href="{u}" data-yt="{vid}" data-title="{E(fd["title"])}" target="_blank" rel="noopener"><img src="{imgv("/img/films/"+vid+".webp")}" width="480" height="270" alt="Кадър от видеото „{E(fd["title"])}“" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Пусни видеото (YouTube, без бисквитки до натискане)</span></a></div><p>{E(fd["desc"])}</p><p class="meta">{E(b)} · <a href="{u}" target="_blank" rel="noopener">Отвори в YouTube ↗</a></p></article>'
+    fld.append({"@context":"https://schema.org","@type":"VideoObject","name":fd["title"],"description":fd["desc"],"thumbnailUrl":SITE+imgv(f'/img/films/{vid}.webp'),"uploadDate":fd["up"]+"T00:00:00+03:00","duration":f'PT{fd["dur"]//60}M{fd["dur"]%60}S',"embedUrl":f'https://www.youtube-nocookie.com/embed/{vid}',"inLanguage":"bg","about":{"@id":PERSON_ID}})
 fb='<h1>Филми</h1><p class="sub">Видеото се зарежда от YouTube (youtube-nocookie.com) едва след като натиснете картинката.</p><div class="films">'+fcards+'</div>'
 write('/filmi/',shell('/filmi/','Филми за Вълко Гайдаров – документален филм и интервю','„Родопа планина и художникът“ (2006) и разговор с Вълко Гайдаров в ателието му в Смолян – ТВ Евроком България, 2008 – със вграден плейър.',fb,ld=fld,active='/filmi/'),[],lastmod=src_lastmod('build.py'))
 
@@ -836,7 +906,7 @@ print('kritici',len(_ga),'authors',nq,'quotes')
 ARHP=[('haiduti-1969',1603,2265),('haiduti-1969-grab',1459,2022),('vulko-pred-kompoziciya',2560,1920),('hg-invite-1987',650,512),('hg-old-gallery',1600,901),('hg-opening-group',1600,901),('hg-opening-students',1600,901),('hg-poster-2006-a',901,1600),('hg-poster-2006-b',901,1600),('hg-poster-2017',1617,2400)]
 def arhfig(k,cap,alt,lazy=True):
     w,h=next((w,h) for k_,w,h in ARHP if k_==k)
-    return f'<figure class="arhf"><a class="pg" href="/img/arh/{k}-full.webp" data-vz data-grp="arh" data-full="/img/arh/{k}-full.webp" data-cap="{E(alt)}"><img src="/img/arh/{k}-900.webp" width="{w}" height="{h}" alt="{E(alt)}" {"loading=lazy" if lazy else ""} decoding="async"></a><figcaption>{cap}</figcaption></figure>'
+    return f'<figure class="arhf"><a class="pg" href="{imgv("/img/arh/"+k+"-full.webp")}" data-vz data-grp="arh" data-full="{imgv("/img/arh/"+k+"-full.webp")}" data-cap="{E(alt)}"><img src="{imgv("/img/arh/"+k+"-900.webp")}" width="{w}" height="{h}" alt="{E(alt)}" {"loading=lazy" if lazy else ""} decoding="async"></a><figcaption>{cap}</figcaption></figure>'
 ARH_BG=[('haiduti-1969','<b>„Хайдути“</b>, 1969. Фигурална композиция. Запазена е само на тази черно-бяла снимка от семейния архив; техниката и размерът не са известни.','Композиция „Хайдути“ от Вълко Гайдаров, 1969 – черно-бяла снимка от семейния архив'),
 ('haiduti-1969-grab','Гърбът на снимката: „Композиция „Хайдути“ В. Гайдаров 1969 г.“ Числата, дописани с химикал и молив, не са разчетени като дата и не са използвани.','Гърбът на снимката с надпис „Композиция „Хайдути“ В. Гайдаров 1969 г.“'),
 ('vulko-pred-kompoziciya','Вълко Гайдаров с четка в ръка пред голяма фигурална композиция с хайдути. Снимка от семейния архив; годината не е отбелязана и не е установено дали това е същата композиция.','Вълко Гайдаров с четка в ръка пред фигурална композиция с хайдути – снимка от семейния архив'),
@@ -849,14 +919,14 @@ ARH_BG=[('haiduti-1969','<b>„Хайдути“</b>, 1969. Фигурална �
 ('hg-poster-2017','<b>Юбилеен плакат „80 години от рождението на художника“</b> – откриване 9 ноември 2017 г., зала № 6, Художествена галерия – Смолян. Източник: Художествена галерия – Смолян.','Плакат за юбилейна изложба „80 години от рождението на Вълко Гайдаров“, 9 ноември 2017 г., ХГ – Смолян')]
 p396_arhf=(f'<figure class="arhf"><a class="pg" href="{ai(p396,"full")}" data-vz data-grp="arh" data-full="{ai(p396,"full")}" data-cap="Вълко Гайдаров – портретна фотография"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Снимка на художника Вълко Гайдаров от семейния архив" loading="lazy" decoding="async"></a><figcaption>Портретна фотография на Вълко Гайдаров. Снимка от семейния архив (<a href="/kartini/0396/">страница на снимката</a>).</figcaption></figure>' if p396 else '')
 arb='<h1>Архивни снимки, покани и плакати</h1><p class="sub">Фотографии на художника, изложбени покани и плакати от семейния архив и от фонда на Художествена галерия – Смолян. Натиснете изображение за голям мащаб.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_BG))+p396_arhf+'</div><p class="credit">Източници: <b>Семеен архив</b> и <b>Художествена галерия – Смолян</b>. Вижте и <a href="/kartini/galeriya-smolyan/">картините във фонда на ХГ – Смолян →</a></p>'
-write('/arhivni-snimki/',shell('/arhivni-snimki/','Архивни снимки – творби и фотографии на Вълко Гайдаров','Черно-бели снимки от семейния архив на творби на Вълко Гайдаров, които не са запазени по друг начин: композицията „Хайдути“ (1969) и портретна фотография.',arb,og='/img/og/home.jpg',ld=[crumbs(('Начало','/'),('Архивни снимки','/arhivni-snimki/'))],active='/arhivni-snimki/'),[SITE+'/img/arh/haiduti-1969-full.webp'],lastmod=src_lastmod('build.py'))
+write('/arhivni-snimki/',shell('/arhivni-snimki/','Архивни снимки – творби и фотографии на Вълко Гайдаров','Черно-бели снимки от семейния архив на творби на Вълко Гайдаров, които не са запазени по друг начин: композицията „Хайдути“ (1969) и портретна фотография.',arb,og='/img/og/home.jpg',ld=[crumbs(('Начало','/'),('Архивни снимки','/arhivni-snimki/'))],active='/arhivni-snimki/'),[SITE+imgv('/img/arh/haiduti-1969-full.webp')],lastmod=src_lastmod('build.py'))
 
 # ---------- awards (otlichiya) ----------
 import json as _j
 OTL_DIM=_j.load(open(S+'data/otl-dims.json'))
 def otlfig(k,cap,alt):
     w,h=OTL_DIM[k]
-    return f'<figure class="arhf"><a class="pg" href="/img/otl/medal-{k}-full.webp" data-vz data-grp="otl" data-full="/img/otl/medal-{k}-full.webp" data-cap="{E(alt)}"><img src="/img/otl/medal-{k}-900.webp" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async"></a><figcaption>{cap}</figcaption></figure>'
+    return f'<figure class="arhf"><a class="pg" href="{imgv("/img/otl/medal-"+k+"-full.webp")}" data-vz data-grp="otl" data-full="{imgv("/img/otl/medal-"+k+"-full.webp")}" data-cap="{E(alt)}"><img src="{imgv("/img/otl/medal-"+k+"-900.webp")}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async"></a><figcaption>{cap}</figcaption></figure>'
 OTL_BG=[('05','Медал с надписи <b>„40 години“</b> и <b>„Социалистическа България“</b>, с лента в националните цветове.','Медал с надписи „40 години“ и „Социалистическа България“ с трицветна лента, в кутия'),
 ('06','Медал с надпис <b>„За постигнати успехи в художественото творчество“</b>. Снимана е само тази страна.','Медал с надпис „За постигнати успехи в художественото творчество“, в кутия'),
 ('07','Медал с надпис <b>„Окръжен съвет за култура Смолян“</b>.','Медал с надпис „Окръжен съвет за култура Смолян“'),
@@ -878,15 +948,15 @@ otb+='<li><b>Златен плакет на Община Смолян</b> – 20
 otb+='<li><b>Почетен гражданин на Девин</b> (посмъртно) – 2012 · по справка № 37/2026 (№ 130–132; статиите още не са сканирани)</li></ul>'
 otb+='<h2>Медали и плакети в семейния архив</h2><p>Годините и поводите на връчване не са отбелязани върху тях и не са посочени тук.</p></div><div class="arhg">'+''.join(otlfig(k,c,a) for k,c,a in OTL_BG)+'</div>'
 otb+='<p class="credit">Снимки: <b>Семеен архив</b>.</p>'
-write('/otlichiya/',shell('/otlichiya/','Отличия – ордени, медали и плакети на Вълко Гайдаров','Отличията на Вълко Гайдаров по документите – ордени „Кирил и Методий“ III и I ст., „Червено знаме на труда“, медал „40 години 9.IX.1944“ – и медалите от семейния архив.',otb,og='/img/og/otlichiya.jpg',ld=[crumbs(('Начало','/'),('Биография','/biografiya/'),('Отличия','/otlichiya/'))],active='/otlichiya/'),[SITE+'/img/otl/medal-08-full.webp'],lastmod=src_lastmod('data/otl-dims.json','build.py'))
+write('/otlichiya/',shell('/otlichiya/','Отличия – ордени, медали и плакети на Вълко Гайдаров','Отличията на Вълко Гайдаров по документите – ордени „Кирил и Методий“ III и I ст., „Червено знаме на труда“, медал „40 години 9.IX.1944“ – и медалите от семейния архив.',otb,og='/img/og/otlichiya.jpg',ld=[crumbs(('Начало','/'),('Биография','/biografiya/'),('Отличия','/otlichiya/'))],active='/otlichiya/'),[SITE+imgv('/img/otl/medal-08-full.webp')],lastmod=src_lastmod('data/otl-dims.json','build.py'))
 
 # ---------- from Vulko's collection (works by other artists) ----------
 KOLCAP_BG='<p><b>Вл. Рилски</b>, художник от Девин.</p><p>Пейзаж: къщи с червени покриви в подножието на планински склон, дървена постройка на колове и мост над каменисто речно корито. Снимка на картината в рамка.</p><p>Подпис долу вдясно: „Вл. Рилски“. Заглавието, годината, техниката и размерът не са известни.</p><p><b>Творбата не е от Вълко Гайдаров</b> – тя е от неговата колекция.</p><p class="meta">Източник: Семеен архив</p>'
 KOLALT_BG='Пейзаж с къщи с червени покриви под планински склон и мост над каменисто речно корито – картина от Вл. Рилски в рамка, от колекцията на Вълко Гайдаров'
 def kolfig(cap,alt):
-    return f'<figure class="kolf"><a class="pg" href="/img/kol/rilski-1-full.webp" data-vz data-grp="kol" data-full="/img/kol/rilski-1-full.webp" data-cap="{E(alt)}"><img src="/img/kol/rilski-1-900.webp" srcset="/img/kol/rilski-1-900.webp 900w,/img/kol/rilski-1-full.webp 2400w" sizes="(max-width:900px) 92vw,760px" width="900" height="719" alt="{E(alt)}" fetchpriority="high" decoding="async"></a><figcaption>{cap}</figcaption></figure>'
+    return f'<figure class="kolf"><a class="pg" href="{imgv("/img/kol/rilski-1-full.webp")}" data-vz data-grp="kol" data-full="{imgv("/img/kol/rilski-1-full.webp")}" data-cap="{E(alt)}"><img src="{imgv("/img/kol/rilski-1-900.webp")}" srcset="{imgv("/img/kol/rilski-1-900.webp")} 900w,{imgv("/img/kol/rilski-1-full.webp")} 2400w" sizes="(max-width:900px) 92vw,760px" width="900" height="719" alt="{E(alt)}" fetchpriority="high" decoding="async"></a><figcaption>{cap}</figcaption></figure>'
 kolb='<h1>От колекцията на Вълко</h1><p class="sub">Творби на други художници, които Вълко Гайдаров е притежавал. Те не са негови и не са включени в галерията с неговите картини.</p>'+kolfig(KOLCAP_BG,KOLALT_BG)+'<p class="more"><a href="/kartini/">Картините на Вълко Гайдаров →</a></p>'
-write('/kolekciya/',shell('/kolekciya/','От колекцията на Вълко – творби на други художници','Творби на други художници от колекцията на Вълко Гайдаров: пейзаж от Вл. Рилски, художник от Девин. Семеен архив.',kolb,og='/img/og/kol-rilski-1.jpg',ld=[crumbs(('Начало','/'),('От колекцията на Вълко','/kolekciya/'))],active='/kolekciya/'),[SITE+'/img/kol/rilski-1-full.webp'],lastmod=src_lastmod('build.py'))
+write('/kolekciya/',shell('/kolekciya/','От колекцията на Вълко – творби на други художници','Творби на други художници от колекцията на Вълко Гайдаров: пейзаж от Вл. Рилски, художник от Девин. Семеен архив.',kolb,og='/img/og/kol-rilski-1.jpg',ld=[crumbs(('Начало','/'),('От колекцията на Вълко','/kolekciya/'))],active='/kolekciya/'),[SITE+imgv('/img/kol/rilski-1-full.webp')],lastmod=src_lastmod('build.py'))
 
 # ---------- galeriya smolyan ----------
 FBA='https://www.facebook.com/media/set/?set=a.3221739204587144&amp;type=3'
@@ -980,18 +1050,33 @@ sb='<h1>Търсене</h1><form class="sform" action="/search/" method="get"><i
 write('/search/',shell('/search/','Търсене в архива – Вълко Гайдаров','Пълнотекстово търсене в статиите и картините на Вълко Гайдаров.',sb,robots='noindex,follow'),index=False)
 
 # ---------- EN ----------
-exec(open(R+'build_en.py').read())
+exec(compile(open(R+'build_en.py',encoding='utf-8').read(),R+'build_en.py','exec'))
 
 # ---------- 404 ----------
 write('/404.html',shell('/404.html','Страницата не е намерена – Вълко Гайдаров','',
  '<h1>Страницата не е намерена</h1><p>Възможно е връзката да е стара. Опитайте търсене или някой от разделите: <a href="/kartini/">Картини</a>, <a href="/biografiya/">Биография</a>, <a href="/izlozhbi/">Изложби</a>, <a href="/presa/">Преса</a>, <a href="/hronologia/">Хронология</a>.</p>',robots='noindex'),index=False)
 
-for y,b,sx in LIFE:search.append({'u':f'/hronologia/#y{y}','ue':f'/en/timeline/#y{y}','t':f'{y} – {b}','p':'Хронология','pe':'Timeline','y':y,'x':f'{y} {b} '+re.sub(r'<[^>]+>',' ',sx),'k':'c'})
+for y,b,sx in LIFE:
+    _le=life_en(b) if 'life_en' in globals() else None
+    _te=f'{y} – {_le[0]}' if _le else f'{y} – {b}'
+    _xe=(f'{y} {_le[0]} '+re.sub(r'<[^>]+>',' ',_le[1])) if _le else ''
+    search.append({'u':f'/hronologia/#y{y}','ue':f'/en/timeline/#y{y}','t':f'{y} – {b}','te':_te,'p':'Хронология','pe':'Timeline','y':y,'x':f'{y} {b} '+re.sub(r'<[^>]+>',' ',sx),'xe':_xe,'k':'c'})
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1]
-    search.append({'u':'/filmi/','ue':'/en/films/','t':f'{y} – {b}','p':'Филм','pe':'Film','y':y,'x':FILMD[vid]['title']+' '+FILMD[vid]['desc'],'k':'c'})
-for _se in search:_se.pop('id',None)
-json.dump(search,open(D+'search-index.json','w'),ensure_ascii=False,separators=(',',':'))
+    _fe=EN.FILMS_EN.get(vid,{}) if 'EN' in globals() else {}
+    search.append({'u':'/filmi/','ue':'/en/films/','t':f'{y} – {b}','te':f'{y} – {_fe.get("line",b)}','p':'Филм','pe':'Film','y':y,'x':FILMD[vid]['title']+' '+FILMD[vid]['desc'],'xe':(_fe.get('title','')+' '+_fe.get('desc','')).strip(),'k':'c'})
+_search_full={}
+_search_lite=[]
+for _se in search:
+    _se.pop('id',None)
+    if _se.get('k')=='p' and len(_se.get('x',''))>280:
+        _search_full[_se['u']]=_se['x']
+        _copy=dict(_se);_copy['x']=_se['x'][:280]
+        _search_lite.append(_copy)
+    else:
+        _search_lite.append(_se)
+json.dump(_search_lite,open(D+'search-index.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+json.dump(_search_full,open(D+'search-index-full.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 
 # ---------- sitemap / robots / headers ----------
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -1017,6 +1102,8 @@ hd='''/*
 /img/*
   Cache-Control: public, max-age=31536000, immutable
 /search-index.json
+  Cache-Control: public, max-age=3600
+/search-index-full.json
   Cache-Control: public, max-age=3600
 '''
 open(D+'_headers','w').write(hd)

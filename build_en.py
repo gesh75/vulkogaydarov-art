@@ -64,6 +64,7 @@ ENSITE='Vulko Gaydarov Archive'
 PAIR={
     '/':'/en/',
     '/kartini/':'/en/paintings/',
+    '/kartini/katalog/':'/en/paintings/catalogue/',
     '/kartini/rodopi/':'/en/paintings/rhodopes/',
     '/kartini/esen/':'/en/paintings/autumn/',
     '/kartini/more/':'/en/paintings/sea/',
@@ -112,12 +113,12 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     alt=''
     if bg and PAIR.get(bg)==path:
         alt=f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}"><link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{bg}">'
-    h=head(title,desc,path,og,ld,robots,extra=alt+'<meta property="og:locale:alternate" content="bg_BG">')
-    h=h.replace('<html lang="bg">','<html lang="en">').replace('content="Архив „Вълко Гайдаров“"',f'content="{ENSITE}"').replace('content="bg_BG"><meta property="og:title"','content="en_GB"><meta property="og:title"')
+    h=head(title,desc,path,og,ld,robots,extra=alt,lang='en')
     nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (act.startswith(u) and not any(act.startswith(u2) and len(u2)>len(u) for u2,_ in NAV_EN)) else ""}>{t}</a>' for u,t in NAV_EN)
     arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
     sub=''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in ARCH_NAV_EN)
-    nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{" style=\"color:var(--accent)\"" if arch_on and "dark-page" not in bodyclass else ""}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
+    _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
+    nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">DRAFT · preview · not published</div>' if PREVIEW else ''
     bgl=bg or '/'
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Painting title, publication, year, or keyword…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
@@ -167,7 +168,7 @@ def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300
 def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, for correction</span>'
 def card_en(i):
     b=badge_en(i)
-    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="/img/s/{i["id"]}-card.webp" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><h3>{E(press_title_en(i))}</h3><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
+    return f'<a class="card" data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><h3>{E(press_title_en(i))}</h3><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
 
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
@@ -180,7 +181,7 @@ f=featured_a
 hero_en=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Digital archive</div><h1>Vulko Gaydarov</h1><p class="years">27 January 1937, Devin – 7 February 2009, Sofia</p><p class="lede">Master of the Rhodope landscape and watercolour, trained under Prof. Nenko Balkanski at the Academy of Fine Arts (1964). Connected with the Art Gallery – Smolyan from its founding in 1964, serving as its curator from 1964 and longtime director until 2003. A digital archive of his paintings and publications ({RANGE}).</p>
 <div class="stats"><div><b>{NP}</b><span>paintings</span></div><div><b>{len(items)}</b><span>articles and documents</span></div><div><b>{RANGE}</b><span>publications</span></div></div>
 <a class="btn" href="/en/paintings/">Browse the paintings</a><a class="btn alt" href="/en/biography/">Biography</a>{SOCIAL}</div>
-<a class="hf" href="/en/paintings/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(en_alt(f))}" draggable="false" fetchpriority="high"><span>{E(re.sub(r' \([IVXLCDM]+\)$','',title_en(f)))}{(" · "+E(tech_en(f))) if tech_en(f) else ""}</span></a></div></section>'''
+<a class="hf" href="/en/paintings/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(en_alt(f))}" draggable="false" fetchpriority="high"><span>{E(strip_roman(title_en(f)))}{(" · "+E(tech_en(f))) if tech_en(f) else ""}</span></a></div></section>'''
 
 jub_bar_en=f'<div class="jub-bar"><div><span class="kick">Jubilee 2027 · 27 January 2027</span><b>90th Anniversary of Vulko Gaydarov’s Birth (1937–2027)</b></div><div class="jub-acts"><a class="btn" href="/en/exhibitions/#jubilee-2027">Exhibitions &amp; Jubilee →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("2027 Jubilee Inquiry – Vulko Gaydarov")}">Email {EMAIL}</a></div></div>'
 themes_en=('<div class="sec-head"><h2>Curated Themes</h2></div><div class="themes">'
@@ -214,8 +215,11 @@ gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     f'<p class="meta" id="gcount" role="status" aria-live="polite">Showing {min(48,NP)} of {NP} works</p></div>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Load 48 more</button><button type="button" class="btn alt" id="gall-btn">Show all ({NP})</button></div>'
+    +f'<p class="meta" style="text-align:center;margin-top:8px"><a href="/en/paintings/catalogue/">Complete HTML index of all {NP} works (no JavaScript required) →</a></p>'
     +'<p class="more">Curated pages: <a href="/en/paintings/smolyan-gallery/">Art Gallery – Smolyan Collection</a> · <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a></p>'
     +'<p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>')
+_kat_en=''.join(f'<li><a href="/en/paintings/{a["id"][1:]}/"><b>{E(title_en(a))}</b></a> <span class="meta">No. {a["id"][1:]}{(" · "+E(tech_en(a))) if tech_known(a) and tech_en(a) else ""}{(" · "+str(a["year"])) if a.get("year") else ""}</span></li>' for a in PAINTINGS)
+write('/en/paintings/catalogue/',en_shell('/en/paintings/catalogue/',f'Complete Catalogue of Paintings ({NP}) – Vulko Gaydarov',f'Complete static HTML list with direct links to all {NP} paintings and drawings by Vulko Gaydarov.',f'<nav class="crumb" aria-label="Breadcrumb"><a href="/en/paintings/">← Paintings</a></nav><h1>Complete Catalogue ({NP} works)</h1><p class="sub">Direct links to all {NP} works in the archive.</p><ol class="prose">{_kat_en}</ol>',og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),('Complete Catalogue','/en/paintings/catalogue/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py','en_data.py'))
 write('/en/paintings/',en_shell('/en/paintings/','Paintings – Vulko Gaydarov',f'Gallery of {NP} paintings and drawings by Vulko Gaydarov: Rhodope landscapes, drawings, still lifes and portraits.',gb,og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py'))
 
 # ---------- Curated static EN SEO theme pages ----------
@@ -260,7 +264,7 @@ for a in art:
     if photo:
         ldx={"@context":"https://schema.org","@type":"ImageObject","name":"Vulko Gaydarov","contentUrl":SITE+ai(a,'full'),"about":{"@id":PERSON_ID}}
     else:
-        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":te,"identifier":f'VG-{n}',"creator":{"@id":PERSON_ID},"copyrightHolder":{"@id":PERSON_ID},"artform":"Painting","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/en/paintings/{n}/',"mainEntityOfPage":SITE+f'/en/paintings/{n}/',"inLanguage":"en"}
+        ldx={"@context":"https://schema.org","@type":"VisualArtwork","name":te,"identifier":f'VG-{n}',"creator":{"@type":"Person","@id":PERSON_ID,"name":"Vulko Gaydarov"},"copyrightHolder":{"@type":"Person","@id":PERSON_ID,"name":"Vulko Gaydarov"},"artform":"Painting","image":SITE+ai(a,'full'),"thumbnailUrl":SITE+ai(a,480),"url":SITE+f'/en/paintings/{n}/',"mainEntityOfPage":SITE+f'/en/paintings/{n}/',"inLanguage":"en"}
         if tech_known(a) and a['technique'] in EN.TECH:ldx['artMedium']=EN.TECH[a['technique']]
         if a['year']:ldx['dateCreated']=str(a['year'])
     def nt(x):
@@ -301,7 +305,7 @@ for a in art:
     insc=''
     if a.get('inscription_img'):
         iw,ih=a.get('inscription_w') or '',a.get('inscription_h') or '';wh=(f' width="{iw}" height="{ih}"' if iw and ih else '')
-        insc=f'<figure class="insc"><img src="{E(a["inscription_img"])}" alt="Inscription on the back of “{E(te)}”"{wh} loading="lazy" decoding="async"><figcaption>Inscription on the back.</figcaption></figure>'
+        insc=f'<figure class="insc"><img src="{E(imgv(a["inscription_img"]))}" alt="Inscription on the back of “{E(te)}”"{wh} loading="lazy" decoding="async"><figcaption>Inscription on the back.</figcaption></figure>'
     bgt=re.sub(r' \((?:[IVXLCDM]+|№ \d+)\)$','',a['title'])
     cite_str=f'Vulko Gaydarov, “{te}”, Cat. No. VG-{n}, Vulko Gaydarov Archive, {SITE}/en/paintings/{n}/'
 
@@ -443,7 +447,7 @@ for y,b,s in LIFE:
     t=life_en(b)
     adde(y,(f'<b>{E(t[0])}</b> <span class="meta">{t[1]}</span>' if t else f'<b>Entry not yet translated</b> <span class="meta"><a href="/hronologia/#y{y}" hreflang="bg">see the Bulgarian timeline</a></span>'),'life')
 for i in ITEMS:
-    if yr(i):adde(yr(i),f'<img src="/img/s/{i["id"]}-1-700.webp" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
+    if yr(i):adde(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1];adde(y,f'<b>{E(EN.FILMS_EN.get(vid,{}).get("line","Film"))}</b> <a href="{u}" target="_blank" rel="noopener">Watch on YouTube</a>','film')
 for a in PAINTINGS:
@@ -545,8 +549,8 @@ fce='';flde=[crumbs_en(('Home','/en/'),('Films','/en/films/'))]
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1];fd=FILMD[vid];fe=EN.FILMS_EN.get(vid)
     if not fe:MISSING.append('film '+vid);continue
-    fce+=f'<article class="film"><div class="meta">{y} · duration {fdur(fd["dur"])}</div><h2>{E(fe["title"])}</h2><div class="ytw"><a class="yt" href="{u}" data-yt="{vid}" data-title="{E(fe["title"])}" target="_blank" rel="noopener"><img src="/img/films/{vid}.webp" width="480" height="270" alt="Still from the video “{E(fe["title"])}”" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Play the video (YouTube, no cookies until you click)</span></a></div><p>{E(fe["desc"])}</p><p class="meta">{E(fe["line"])} · <a href="{u}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>'
-    flde.append({"@context":"https://schema.org","@type":"VideoObject","name":fe["title"],"description":fe["desc"],"thumbnailUrl":SITE+f'/img/films/{vid}.webp',"uploadDate":fd["up"]+"T00:00:00+03:00","duration":f'PT{fd["dur"]//60}M{fd["dur"]%60}S',"embedUrl":f'https://www.youtube-nocookie.com/embed/{vid}',"about":{"@id":PERSON_ID}})
+    fce+=f'<article class="film"><div class="meta">{y} · duration {fdur(fd["dur"])}</div><h2>{E(fe["title"])}</h2><div class="ytw"><a class="yt" href="{u}" data-yt="{vid}" data-title="{E(fe["title"])}" target="_blank" rel="noopener"><img src="{imgv("/img/films/"+vid+".webp")}" width="480" height="270" alt="Still from the video “{E(fe["title"])}”" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="sr">Play the video (YouTube, no cookies until you click)</span></a></div><p>{E(fe["desc"])}</p><p class="meta">{E(fe["line"])} · <a href="{u}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>'
+    flde.append({"@context":"https://schema.org","@type":"VideoObject","name":fe["title"],"description":fe["desc"],"thumbnailUrl":SITE+imgv(f'/img/films/{vid}.webp'),"uploadDate":fd["up"]+"T00:00:00+03:00","duration":f'PT{fd["dur"]//60}M{fd["dur"]%60}S',"embedUrl":f'https://www.youtube-nocookie.com/embed/{vid}',"about":{"@id":PERSON_ID}})
 fbe='<h1>Films</h1><p class="sub">The video loads from YouTube (youtube-nocookie.com) only after you click the picture.</p><div class="films">'+fce+'</div>'
 write('/en/films/',en_shell('/en/films/','Films about Vulko Gaydarov – documentary and interview','“Rhodope Mountain and the Painter” (2006) and a conversation with Vulko Gaydarov in his studio in Smolyan – TV Evrocom Bulgaria, 2008.',fbe,ld=flde,active='/en/films/'),[],lastmod=src_lastmod('build_en.py'))
 
@@ -577,13 +581,13 @@ ARH_EN=[('haiduti-1969','<b>“Haiduks”</b> <span lang="bg">(„Хайдути
 ('hg-poster-2017','<b>Jubilee poster “80th Anniversary of the Artist’s Birth”</b> – opening 9 November 2017, Hall 6, Art Gallery – Smolyan. Source: Art Gallery – Smolyan.','Poster for the 80th Anniversary exhibition of Vulko Gaydarov, 9 November 2017, Art Gallery – Smolyan')]
 p396_arhf_en=(f'<figure class="arhf"><a class="pg" href="{ai(p396,"full")}" data-vz data-grp="arh" data-full="{ai(p396,"full")}" data-cap="Vulko Gaydarov – portrait photograph"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Photograph of the painter Vulko Gaydarov from the family archive" loading="lazy" decoding="async"></a><figcaption>Portrait photograph of Vulko Gaydarov. Family archive (<a href="/en/paintings/0396/">photo page</a>).</figcaption></figure>' if p396 else '')
 are='<h1>Archive photographs, invitations &amp; posters</h1><p class="sub">Portrait photographs, exhibition invitations, and posters from the family archive and the Art Gallery – Smolyan. Click any image to view it at large size.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_EN))+p396_arhf_en+'</div><p class="credit">Sources: <b>family archive</b> and <b>Art Gallery – Smolyan</b>. See also <a href="/en/paintings/smolyan-gallery/">works in the Smolyan Gallery collection →</a></p>'
-write('/en/archive-photos/',en_shell('/en/archive-photos/','Archive photographs – works by Vulko Gaydarov preserved only in photographs','Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved: the composition “Haiduks” (1969) and portrait photograph.',are,ld=[crumbs_en(('Home','/en/'),('Archive photographs','/en/archive-photos/'))],active='/en/archive-photos/'),[SITE+'/img/arh/haiduti-1969-full.webp'],lastmod=src_lastmod('build_en.py'))
+write('/en/archive-photos/',en_shell('/en/archive-photos/','Archive photographs – works by Vulko Gaydarov preserved only in photographs','Black-and-white photographs from the family archive of works by Vulko Gaydarov that are not otherwise preserved: the composition “Haiduks” (1969) and portrait photograph.',are,ld=[crumbs_en(('Home','/en/'),('Archive photographs','/en/archive-photos/'))],active='/en/archive-photos/'),[SITE+imgv('/img/arh/haiduti-1969-full.webp')],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN from Vulko's collection ----------
 KOLCAP_EN='<p><b>Vl. Rilski</b> <span lang="bg">(Вл. Рилски)</span>, an artist from Devin.</p><p>Landscape: houses with red roofs at the foot of a mountain slope, a wooden structure on posts and a bridge over a stony riverbed. Photograph of the framed painting.</p><p>Signed lower right: “Vl. Rilski” <span lang="bg">(„Вл. Рилски“)</span>. Title, year, technique and size are not known.</p><p><b>This work is not by Vulko Gaydarov</b> – it is from his collection.</p><p class="meta">Source: family archive</p>'
 KOLALT_EN='Landscape with red-roofed houses below a mountain slope and a bridge over a stony riverbed – framed painting by Vl. Rilski from Vulko Gaydarov’s collection'
 kole='<h1>From Vulko’s Collection</h1><p class="sub">Works by other artists that Vulko Gaydarov owned. They are not his own work and are not included in the gallery of his paintings.</p>'+kolfig(KOLCAP_EN,KOLALT_EN)+'<p class="more"><a href="/en/paintings/">Paintings by Vulko Gaydarov →</a></p>'
-write('/en/collection/',en_shell('/en/collection/','From Vulko’s Collection – works by other artists','Works by other artists from Vulko Gaydarov’s collection: a landscape by Vl. Rilski, an artist from Devin. Family archive.',kole,og='/img/og/kol-rilski-1.jpg',ld=[crumbs_en(('Home','/en/'),('From Vulko’s Collection','/en/collection/'))],active='/en/collection/'),[SITE+'/img/kol/rilski-1-full.webp'],lastmod=src_lastmod('build_en.py'))
+write('/en/collection/',en_shell('/en/collection/','From Vulko’s Collection – works by other artists','Works by other artists from Vulko Gaydarov’s collection: a landscape by Vl. Rilski, an artist from Devin. Family archive.',kole,og='/img/og/kol-rilski-1.jpg',ld=[crumbs_en(('Home','/en/'),('From Vulko’s Collection','/en/collection/'))],active='/en/collection/'),[SITE+imgv('/img/kol/rilski-1-full.webp')],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN awards ----------
 OTL_EN=[('05','Medal inscribed <b>“40 years”</b> and <b>“Socialist Bulgaria”</b> <span lang="bg">(„40 години“, „Социалистическа България“)</span>, with a ribbon in the national colours.','Medal inscribed “40 years” and “Socialist Bulgaria” with a tricolour ribbon, in its case'),
@@ -606,7 +610,7 @@ ote+='<li><b>Gold plaque of the Municipality of Smolyan</b> – 2007 · decision
 ote+='<li><b>Honorary citizen of Devin</b> (posthumously) – 2012 · per reference No. 37/2026 (Nos. 130–132; not yet scanned)</li></ul>'
 ote+='<h2>Medals and plaquettes in the family archive</h2><p>The years and occasions of the awards are not marked on them and are not given here.</p></div><div class="arhg">'+''.join(otlfig(k,c,a) for k,c,a in OTL_EN)+'</div>'
 ote+='<p class="credit">Photographs: <b>family archive</b>.</p>'
-write('/en/awards/',en_shell('/en/awards/','Awards – orders, medals and plaquettes of Vulko Gaydarov','Vulko Gaydarov’s awards according to the documents – the Order of Saints Cyril and Methodius (3rd and 1st class), the Order of the Red Banner of Labour, the medal “40 Years, 9.IX.1944” – and the medals in the family archive.',ote,og='/img/og/otlichiya.jpg',ld=[crumbs_en(('Home','/en/'),('Biography','/en/biography/'),('Awards','/en/awards/'))],active='/en/awards/'),[SITE+'/img/otl/medal-08-full.webp'],lastmod=src_lastmod('data/otl-dims.json','build_en.py'))
+write('/en/awards/',en_shell('/en/awards/','Awards – orders, medals and plaquettes of Vulko Gaydarov','Vulko Gaydarov’s awards according to the documents – the Order of Saints Cyril and Methodius (3rd and 1st class), the Order of the Red Banner of Labour, the medal “40 Years, 9.IX.1944” – and the medals in the family archive.',ote,og='/img/og/otlichiya.jpg',ld=[crumbs_en(('Home','/en/'),('Biography','/en/biography/'),('Awards','/en/awards/'))],active='/en/awards/'),[SITE+imgv('/img/otl/medal-08-full.webp')],lastmod=src_lastmod('data/otl-dims.json','build_en.py'))
 
 # ---------- EN critics ----------
 ce=f'<h1>Critics</h1><p class="sub">Assessments of Vulko Gaydarov’s work – verbatim quotations from signed texts in the press, transcribed and checked against the scans from the {LIB_EN}. The full text and the scan of each publication are on its Bulgarian page.</p>'

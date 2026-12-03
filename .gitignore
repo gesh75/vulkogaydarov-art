@@ -25,3 +25,9 @@ Thumbs.db
 secrets/
 *.pem
 *.key
+
+# Audit artifacts (keep scripts, ignore generated captures/reports)
+audit/*.png
+audit/lh*.json
+audit/audit_result.json
+audit/lh/

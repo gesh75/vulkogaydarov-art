@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Zero-dependency post-build validator for vulkogaydarov-art.
+Checks: sitemap integrity, JSON-LD validity, hreflang symmetry, og:locale:alternate,
+language-specific font preloads, unhashed /img/ URLs, search index EN parity, and internal links.
+"""
+import argparse, json, os, re, sys
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dir', default='dist', help='Build output directory to validate')
+    ap.add_argument('--site-url', default='https://vulkogaydarov.art')
+    ap.add_argument('--check-img-hashes', action='store_true', help='Fail if /img/ links lack ?v= hash (requires images present)')
+    args = ap.parse_args()
+
+    out = Path(args.dir).resolve()
+    site = args.site_url.rstrip('/')
+    errors = []
+    warnings = []
+
+    def fail(msg):
+        errors.append(msg)
+
+    # 1. Required root files
+    for req in ('index.html', 'en/index.html', '404.html', 'robots.txt', 'sitemap.xml', '_headers', '_redirects',
+                'search-index.json', 'search-index-full.json', 'assets/style.css', 'assets/app.js', 'assets/gallery-data.json'):
+        if not (out / req).exists():
+            fail(f'Missing required build file: {req}')
+
+    # 2. Validate search-index.json (split & EN timeline/film coverage)
+    si_path = out / 'search-index.json'
+    if si_path.exists():
+        si = json.loads(si_path.read_text(encoding='utf-8'))
+        sf = json.loads((out / 'search-index-full.json').read_text(encoding='utf-8')) if (out / 'search-index-full.json').exists() else {}
+        chron_no_te = [x['t'] for x in si if x.get('k') == 'c' and not x.get('te')]
+        if chron_no_te:
+            fail(f'{len(chron_no_te)} timeline/film search entries missing EN title (te)')
+        print(f'Search index: lite={si_path.stat().st_size/1e3:.1f} KB ({len(si)} entries), full={len(sf)} press texts')
+
+    # 3. Validate sitemap.xml
+    sm_path = out / 'sitemap.xml'
+    if sm_path.exists():
+        try:
+            root = ET.fromstring(sm_path.read_text(encoding='utf-8'))
+            ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+            locs = [el.text for el in root.findall('sm:url/sm:loc', ns)]
+            if len(locs) < 2000:
+                warnings.append(f'Unexpectedly low sitemap URL count: {len(locs)}')
+            print(f'Sitemap valid XML: {len(locs)} URLs')
+        except ET.ParseError as exc:
+            fail(f'Invalid sitemap.xml: {exc}')
+
+    # 4. Walk generated HTML files
+    html_files = list(out.rglob('*.html'))
+    jsonld_count = 0
+    unhashed_imgs = 0
+    cyr_preload_on_en = 0
+    missing_og_alt = 0
+    broken_links = set()
+
+    for hf in html_files:
+        rel = '/' + hf.relative_to(out).as_posix()
+        txt = hf.read_text(encoding='utf-8')
+        is_en = '<html lang="en">' in txt
+
+        # Language-aware font preload check
+        if is_en and 'YrXtKgS4.woff2' in txt:
+            cyr_preload_on_en += 1
+        if 'og:locale:alternate' not in txt:
+            missing_og_alt += 1
+
+        # JSON-LD validity
+        for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
+            jsonld_count += 1
+            try:
+                obj = json.loads(raw_ld)
+                if obj.get('@type') == 'VisualArtwork':
+                    cr = obj.get('creator') or {}
+                    if not (isinstance(cr, dict) and cr.get('name')):
+                        fail(f'{rel}: VisualArtwork creator missing inline name')
+            except json.JSONDecodeError as exc:
+                fail(f'{rel}: Invalid JSON-LD ({exc})')
+
+        # Press page og:type check
+        if rel.startswith('/presa/') and rel != '/presa/index.html':
+            if 'property="og:type" content="article"' not in txt:
+                fail(f'{rel}: Press page missing og:type="article"')
+
+        # Internal link resolution (sample static paths)
+        for href in re.findall(r'href="(/[^"#?]+)"', txt):
+            if href.startswith(('/img/', '/assets/', '/favicon', '/apple-touch-icon', '/manifest')):
+                continue
+            target = out / href.lstrip('/')
+            if href.endswith('/'):
+                target = target / 'index.html'
+            if not target.exists():
+                broken_links.add((rel, href))
+
+        if args.check_img_hashes:
+            for src in re.findall(r'(?:src|data-full)="(/img/[^"]+)"', txt):
+                if '?v=' not in src:
+                    unhashed_imgs += 1
+
+    if cyr_preload_on_en:
+        fail(f'{cyr_preload_on_en} EN pages still preload Cyrillic font subset')
+    if missing_og_alt:
+        fail(f'{missing_og_alt} pages missing og:locale:alternate')
+    if broken_links:
+        sample = sorted(broken_links)[:10]
+        fail(f'{len(broken_links)} broken internal links, sample: {sample}')
+    if args.check_img_hashes and unhashed_imgs:
+        fail(f'{unhashed_imgs} /img/ URLs missing ?v= content hash')
+
+    print(f'Validated {len(html_files)} HTML pages, {jsonld_count} JSON-LD blocks.')
+    for w in warnings:
+        print('WARN:', w)
+    if errors:
+        for err in errors:
+            print('FAIL:', err, file=sys.stderr)
+        sys.exit(1)
+    print('ALL CHECKS PASSED!')
+
+if __name__ == '__main__':
+    main()

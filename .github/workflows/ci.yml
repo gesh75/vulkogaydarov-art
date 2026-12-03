@@ -1,0 +1,49 @@
+name: Build & Validate Archive
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (sparse, skip 1.7GB raw images in PR checks)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build.py
+            build_en.py
+            en_data.py
+            images.py
+            card_thumbs.py
+            card_thumbs_v2.py
+            src
+            data
+            texts
+            scripts
+            wrangler.jsonc
+            wrangler.launch.jsonc
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Check JS syntax
+        run: node --check src/app.js
+
+      - name: Build preview site and fail on MISSING-EN
+        run: |
+          python3 build.py --mode preview --out dist | tee build.log
+          if grep -q "MISSING-EN" build.log; then
+            echo "::error::Missing English translations detected!"
+            exit 1
+          fi
+
+      - name: Validate generated HTML, JSON-LD, links, sitemap, and search index
+        run: python3 scripts/validate_build.py --dir dist

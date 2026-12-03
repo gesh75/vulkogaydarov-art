@@ -1,8 +1,8 @@
 import json,os
 from PIL import Image,ImageOps
 import numpy as np
-D='/workspace/vulko-site-v3/dist/img/s/'
-items=json.load(open('/workspace/vulko-archive-site/data/items.json'))['items']
+D=str(__import__('pathlib').Path(__file__).resolve().parent / 'dist/img/s')+'/'
+items=json.load(open(str(__import__('pathlib').Path(__file__).resolve().parent / 'data/items.json')))['items']
 for i in items:
     out=D+i['id']+'-card.webp'
     src=D+i['id']+'-1-1400.webp'
