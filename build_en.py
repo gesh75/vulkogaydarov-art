@@ -91,6 +91,11 @@ EN2BG={v:k for k,v in PAIR.items()}
 
 NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
 ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact')]
+ARCH_GROUPS_EN=[
+    ('Research & History',[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
+    ('Prints & Partners',[('/en/prints/','Museum Prints')]),
+    ('Support & Contact',[('/en/support/','Support the Archive'),('/en/about/','About & Contact')]),
+]
 ARCH_PATHS_EN={h for h,_ in ARCH_NAV_EN}
 
 PERSON_EN={
@@ -116,7 +121,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     h=head(title,desc,path,og,ld,robots,extra=alt,lang='en')
     nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (act.startswith(u) and not any(act.startswith(u2) and len(u2)>len(u) for u2,_ in NAV_EN)) else ""}>{t}</a>' for u,t in NAV_EN)
     arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
-    sub=''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in ARCH_NAV_EN)
+    sub=''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in glinks) for gl,glinks in ARCH_GROUPS_EN)
     _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">DRAFT · preview · not published</div>' if PREVIEW else ''
@@ -155,14 +160,18 @@ def en_alt(a):
     if a.get('year'):bits.append(str(a['year']))
     return f'“{te}” – {", ".join(bits)} by Bulgarian painter Vulko Gaydarov (1937–2009), Cat. No. VG-{a["id"][1:]}'
 
-def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'):
+def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px',uniform_badge=False):
     n=a['id'][1:]
     te=title_en(a)
     sub_parts=[]
     if tech_known(a):sub_parts.append(tech_en(a))
     if a['year']:sub_parts.append(str(a['year']))
-    if not sub_parts and f'(No. {n})' not in te:sub_parts.append(f'No. {n}')
-    sub_html=f'<i>{E(" · ".join(sub_parts))}</i>' if sub_parts else ''
+    if uniform_badge:
+        badge=f'<span class="cat-badge">No. {n}</span>'
+        sub_html=f'<i>{badge}{(" · "+E(" · ".join(sub_parts))) if sub_parts else ""}</i>'
+    else:
+        if not sub_parts and f'(No. {n})' not in te:sub_parts.append(f'No. {n}')
+        sub_html=f'<i>{E(" · ".join(sub_parts))}</i>' if sub_parts else ''
     return f'<figure data-t="{E(tech_bucket(a))}" data-g="{art_genre(a)}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/en/paintings/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" draggable="false"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(te)}{sub_html}</figcaption></figure>'
 
 def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, for correction</span>'
@@ -191,10 +200,12 @@ themes_en=('<div class="sec-head"><h2>Curated Themes</h2></div><div class="theme
     +theme_card('/en/exhibitions/#jubilee-2027','p0356','Jubilee 2027','90th Anniversary (1937–2027)','Solo and international exhibitions (1969–2008) and the upcoming 90th anniversary.')
     +'</div>')
 
+collectors_call_en=f'<aside class="collectors-call" aria-label="Open call for private collectors"><div><span class="kick">Private Collections</span><p>Own a painting by Vulko Gaydarov? Send a photograph and dimensions to <a href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">{EMAIL}</a> to include it in the digital catalogue (with an option for anonymity).</p></div><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">Send photo →</a></aside>'
 body=(jub_bar_en+keyquote_en()
- +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a) for a in curated_art)}</div>'
+ +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a,uniform_badge=True) for a in curated_art)}</div>'
  +themes_en
- +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>')
+ +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>'
+ +collectors_call_en)
 ldn=dict(PERSON_EN)
 web_en={"@context":"https://schema.org","@type":"WebSite","name":ENSITE,"url":SITE+"/en/","inLanguage":"en","about":{"@id":PERSON_ID},"potentialAction":{"@type":"SearchAction","target":SITE+"/en/search/?q={search_term_string}","query-input":"required name=search_term_string"}}
 write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive of paintings and press',f'Digital archive of the Bulgarian painter Vulko Gaydarov (Devin 1937 – Sofia 2009): paintings, press from {min(YRS)} to {max(YRS)}, biography and films.',body,ld=[ldn,web_en],hero=hero_en,active='/x'),[SITE+ai(f,'full')],lastmod=src_lastmod('build_en.py','data/paintings.json','data/items.json'))
@@ -565,7 +576,7 @@ abe=f'''<h1>About the Archive &amp; Contact</h1><div class="text prose"><h2>Ackn
 <li><a href="/en/press/">Press ({len(items)} items)</a> · <a href="/en/critics/">Critics</a> · <a href="/en/films/">Films</a></li>
 <li><a href="/en/awards/">Awards</a> · <a href="/en/collection/">From Vulko’s Collection</a> · <a href="/domino/" hreflang="bg">Domino Art Galleries (in Bulgarian)</a></li>
 </ul>
-<h2>Other sources &amp; forthcoming</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) and the pages of Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">artist page</a>, <a href="{DOMGU}" target="_blank" rel="noopener">gallery page</a>). Materials from the State Archives – Smolyan and further scanning of the family archive are forthcoming.</p></div>'''
+<h2>Other sources &amp; forthcoming</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) and the pages of Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">artist page</a>, <a href="{DOMGU}" target="_blank" rel="noopener">gallery page</a>). Materials from the State Archives – Smolyan and further scanning of the family archive are forthcoming.</p></div>'''+collectors_call_en
 write('/en/about/',en_shell('/en/about/','About the archive & contact – Vulko Gaydarov',f'The Vulko Gaydarov archive: acknowledgement of the {LIB_EN}, contact for collectors and researchers, sources and methodology.',abe,ld=[crumbs_en(('Home','/en/'),('About','/en/about/'))],active='/en/about/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN archive photos ----------

@@ -22,6 +22,8 @@ nav#site-nav>a.on{border-bottom:2px solid var(--accent)}
 .nav-drop.open .nav-sub,.nav-drop:focus-within .nav-sub{display:block}
 .nav-sub a{display:block;padding:8px 16px;text-decoration:none;color:var(--ink);font:500 13.5px/1.35 Inter,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap}
 .nav-sub a:hover,.nav-sub a.on{background:var(--paper);color:var(--accent)}
+.nav-grp{display:block;padding:8px 16px 4px;margin-top:6px;border-top:1px solid var(--line);font:600 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nav-grp:first-child{margin-top:0;border-top:0}
 
 .top-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:1px solid var(--line);background:var(--snow);color:var(--ink);font:500 17px/1 Inter,sans-serif;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
@@ -93,6 +95,11 @@ button.btn{font-family:Inter,sans-serif}
 .jub-bar .kick{display:block;font-size:11px;margin-bottom:2px}
 .jub-bar b{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
 .jub-acts{display:flex;gap:8px;flex-wrap:wrap}.jub-acts .btn{margin:0}
+.collectors-call{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--snow);border:1px solid var(--line);border-left:4px solid var(--muted);padding:18px 22px;margin:44px 0 8px}
+.collectors-call .kick{display:block;font-size:11px;margin-bottom:4px}
+.collectors-call p{margin:0;max-width:68ch;font:14.5px/1.55 Inter,sans-serif;color:var(--ink)}
+.collectors-call p a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.collectors-call .btn{margin:0;white-space:nowrap}
 .themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 12px}
 .theme{display:flex;flex-direction:column;background:var(--snow);border:1px solid var(--line);border-top:3px solid var(--accent);text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
 .theme:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.08)}
@@ -126,6 +133,7 @@ button.btn{font-family:Inter,sans-serif}
 .grid figure a:hover img{transform:scale(1.04)}
 .grid figcaption{font:600 14.5px/1.35 Inter,sans-serif;padding:8px 2px 4px;color:var(--ink)}
 .grid figcaption i{font-weight:400;font-style:normal;display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.cat-badge{display:inline-block;padding:1px 6px;border:1px solid var(--line);background:var(--snow);color:var(--ink);font:500 11.5px/1.35 Inter,sans-serif;letter-spacing:.03em;vertical-align:baseline}
 .lq{background-size:cover;background-position:center;background-color:#e4dccb;position:relative;overflow:hidden}
 .grid figure a.lq{background-color:#e4dccb}.scans .pg.lq{background-color:#2a2620;overflow:hidden}
 .js .lq:not(.ld)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);animation:shim 1.5s infinite}
@@ -156,6 +164,7 @@ button.btn{font-family:Inter,sans-serif}
 .dark-page .nav-sub{background:var(--wall2);border-color:#443c32}
 .dark-page .nav-sub a{color:#efe6d3}
 .dark-page .nav-sub a:hover,.dark-page .nav-sub a.on{background:#342d26;color:var(--glow)}
+.dark-page .nav-grp{color:#a89b87;border-color:#443c32}
 .dark-page .icon-btn{background:var(--wall2);color:#efe6d3;border-color:#4a4236}
 .dark-page .icon-btn:hover{border-color:#efe6d3}
 .dark-page .lang{color:#efe6d3;border-color:#efe6d3}.dark-page .lang:hover{background:#efe6d3;color:var(--wall)}

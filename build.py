@@ -4,8 +4,8 @@ Usage: python3 build.py [--mode preview|launch] [--site-url https://...]
 Web images live in assets-base/img, with assets-extra/img layered on top. images.py may still cache into dist/img as a local fallback. Reuses data/texts from the repo."""
 import ast,json,os,re,html,shutil,hashlib,sys,argparse,datetime,base64,io,subprocess,urllib.parse,concurrent.futures
 from PIL import Image,ImageDraw,ImageFont
-ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist');ap.add_argument('--no-originals',action='store_true',help='Skip copying *-original.jpg press scans into build output')
-A=ap.parse_args();PREVIEW=A.mode=='preview';SITE=A.site_url.rstrip('/')
+ap=argparse.ArgumentParser();ap.add_argument('--mode',default='preview');ap.add_argument('--site-url',default=os.environ.get('SITE_URL','https://vulkogaydarov.art'));ap.add_argument('--gsc-token',default='');ap.add_argument('--out',default='dist');ap.add_argument('--no-originals',action='store_true',help='Skip copying *-original.jpg press scans into build output');ap.add_argument('--include-originals',action='store_true',help='Include *-original.jpg press scans even in --mode launch')
+A=ap.parse_args();PREVIEW=A.mode=='preview';SITE=A.site_url.rstrip('/');NO_ORIGINALS=A.no_originals or (A.mode=='launch' and not A.include_originals)
 R=os.path.dirname(os.path.abspath(__file__))+'/';S=R;D=R+A.out.rstrip('/')+'/'
 TODAY=datetime.date.today().isoformat()
 E=lambda s:html.escape(str(s or ''),quote=True)
@@ -118,7 +118,7 @@ def _copy_img_tree(src_root,dst_root):
                 m=re.match(r'^a-(\d+)\.jpg$',fn)
                 if m and m.group(1) not in _VALID_PIDS:
                     skipped+=1;continue
-            elif rel_dir=='s' and A.no_originals and fn.endswith('-original.jpg'):
+            elif rel_dir=='s' and NO_ORIGINALS and fn.endswith('-original.jpg'):
                 skipped+=1;continue
             src_f=os.path.join(dp,fn);dst_f=os.path.join(out_dir,fn)
             if not os.path.exists(dst_f) or os.path.getsize(src_f)!=os.path.getsize(dst_f) or os.path.getmtime(src_f)>os.path.getmtime(dst_f):
@@ -351,6 +351,11 @@ COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
 NAV=[('/kartini/','Картини'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
 ARCH_NAV=[('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/domino/','Domino Art Galleries'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива и контакт')]
+ARCH_GROUPS=[
+    ('Изследвания и история',[('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко')]),
+    ('Принтове и партньори',[('/printove/','Музейни принтове'),('/domino/','Domino Art Galleries')]),
+    ('Подкрепа и контакт',[('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива и контакт')]),
+]
 PILOT_PRINT_IDS=['p0001','p0005','p0009','p0010','p0014','p0017','p0050','p0051','p0295','p0044','p0138','p0301','p0013','p0227']
 PILOT_PRINT_SET=set(PILOT_PRINT_IDS)
 ARCH_PATHS={h for h,_ in ARCH_NAV}
@@ -387,7 +392,7 @@ def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,e
     act=active or path
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if (act.startswith(h) and not any(act.startswith(h2) and len(h2)>len(h) for h2,_ in NAV)) else ""}>{t}</a>' for h,t in NAV)
     arch_on=any(act.startswith(h) for h in ARCH_PATHS)
-    sub=''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in ARCH_NAV)
+    sub=''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in glinks) for gl,glinks in ARCH_GROUPS)
     _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">ЧЕРНОВА · предварителен преглед · не е публикуван</div>' if PREVIEW else ''
@@ -411,13 +416,17 @@ PERSON={"@context":"https://schema.org","@type":"Person","@id":PERSON_ID,"name":
 def crumbs(*c):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":k+1,"name":n,"item":SITE+u} for k,(n,u) in enumerate(c)]}
 def ai(a,w=480):return imgv(f'/img/a/{a["id"][1:]}-{w}.webp')
-def fig(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px'):
+def fig(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px',uniform_badge=False):
     n=a['id'][1:]
     sub_parts=[]
     if tech_known(a):sub_parts.append(a['technique'])
     if a['year']:sub_parts.append(str(a['year']))
-    if not sub_parts and f'(№ {n})' not in a['title']:sub_parts.append(f'№ {n}')
-    sub_html=f'<i>{E(" · ".join(sub_parts))}</i>' if sub_parts else ''
+    if uniform_badge:
+        badge=f'<span class="cat-badge">№ {n}</span>'
+        sub_html=f'<i>{badge}{(" · "+E(" · ".join(sub_parts))) if sub_parts else ""}</i>'
+    else:
+        if not sub_parts and f'(№ {n})' not in a['title']:sub_parts.append(f'№ {n}')
+        sub_html=f'<i>{E(" · ".join(sub_parts))}</i>' if sub_parts else ''
     return f'<figure data-t="{E(tech_bucket(a))}" data-g="{art_genre(a)}" style="--ar:{a["w"]/a["h"]:.3f}"><a class="lq" href="/kartini/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="{sizes}" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false"{" loading=lazy decoding=async" if lazy else ""}></a><figcaption>{E(a["title"])}{sub_html}</figcaption></figure>'
 
 def badge(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, за корекция</span>'
@@ -506,11 +515,13 @@ themes_bg=('<div class="sec-head"><h2>Тематични посоки</h2></div>
     +theme_card('/izlozhbi/#jubilee-2027','p0356','Юбилей 2027','90 години (1937–2027)','Самостоятелни и представителни изложби (1969–2008) и юбилейната годишнина.')
     +'</div>')
 
+collectors_call_bg=f'<aside class="collectors-call" aria-label="Покана към колекционери"><div><span class="kick">Частни колекции</span><p>Притежавате картина на Вълко Гайдаров? Изпратете снимка и размери на <a href="mailto:{EMAIL}?subject={urllib.parse.quote("Картина в частна колекция – Вълко Гайдаров")}">{EMAIL}</a>, за да я включим в дигиталния каталог (с опция за анонимност).</p></div><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Картина в частна колекция – Вълко Гайдаров")}">Изпрати снимка →</a></aside>'
 feat=[byid['rb-smolyan-'+n] for n in('1','19','39','96','114','120')]
 body=(jub_bar+keyquote_bg()
- +f'<div class="sec-head"><h2>Избрани картини</h2><p class="more"><a href="/kartini/">Всички {NP} картини →</a></p></div><div class="grid">{"".join(fig(a) for a in curated_art)}</div>'
+ +f'<div class="sec-head"><h2>Избрани картини</h2><p class="more"><a href="/kartini/">Всички {NP} картини →</a></p></div><div class="grid">{"".join(fig(a,uniform_badge=True) for a in curated_art)}</div>'
  +themes_bg
- +f'<div class="sec-head"><h2>Избрано от пресата</h2><p class="more"><a href="/presa/">Всички {len(items)} материала →</a></p></div><div class="cards featured">{"".join(card(i) for i in feat)}</div>')
+ +f'<div class="sec-head"><h2>Избрано от пресата</h2><p class="more"><a href="/presa/">Всички {len(items)} материала →</a></p></div><div class="cards featured">{"".join(card(i) for i in feat)}</div>'
+ +collectors_call_bg)
 ld=[PERSON,{"@context":"https://schema.org","@type":"WebSite","name":"Архив „Вълко Гайдаров“","url":SITE+"/","inLanguage":"bg","about":{"@id":PERSON_ID},"potentialAction":{"@type":"SearchAction","target":SITE+"/search/?q={search_term_string}","query-input":"required name=search_term_string"}}]
 write('/',shell('/','Вълко Гайдаров (1937–2009) – дигитален архив на картини и публикации','Дигитален архив на художника Вълко Гайдаров от Девин и Смолян: картини, публикации във вестници и списания от '+RANGE_TO+' г., биография и филми.',body,ld=ld,hero=hero,active='/x',extra='<link rel="alternate" hreflang="bg" href="'+SITE+'/"><link rel="alternate" hreflang="en" href="'+SITE+'/en/"><link rel="alternate" hreflang="x-default" href="'+SITE+'/">'),[SITE+ai(f,'full')],lastmod=src_lastmod('build.py','data/paintings.json','data/items.json'))
 
@@ -874,7 +885,7 @@ ab=f'''<h1>За архива и контакт</h1><div class="text prose"><h2>�
 <li><a href="/presa/">Преса ({len(items)} материала)</a> · <a href="/kritici/">Критици</a> · <a href="/filmi/">Филми</a></li>
 <li><a href="/galeriya-smolyan/">Художествена галерия – Смолян</a> · <a href="/otlichiya/">Отличия</a> · <a href="/kolekciya/">От колекцията на Вълко</a> · <a href="/domino/">Domino Art Galleries</a></li>
 </ul>
-<h2>Други източници и предстои</h2><p>Освен материалите от библиотеката архивът ползва историята на галерията на сайта на Художествена галерия – Смолян (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) и страниците на Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">страница на художника</a>, <a href="{DOMGU}" target="_blank" rel="noopener">страница на галерията</a>). Библиографската справка № 37/2026 обхваща периода 1968–2026 г.; очакват се материали от Държавен архив – Смолян и допълнително сканиране на семейния архив.</p></div>'''
+<h2>Други източници и предстои</h2><p>Освен материалите от библиотеката архивът ползва историята на галерията на сайта на Художествена галерия – Смолян (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) и страниците на Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">страница на художника</a>, <a href="{DOMGU}" target="_blank" rel="noopener">страница на галерията</a>). Библиографската справка № 37/2026 обхваща периода 1968–2026 г.; очакват се материали от Държавен архив – Смолян и допълнително сканиране на семейния архив.</p></div>'''+collectors_call_bg
 write('/za-arhiva/',shell('/za-arhiva/','За архива и контакт – Вълко Гайдаров','Архивът на Вълко Гайдаров: благодарност към РБ „Николай Вранчев“ – Смолян, контакт за колекционери и изследователи, източници и методология.',ab,ld=[crumbs(('Начало','/'),('За архива','/za-arhiva/'))],active='/za-arhiva/'),[],lastmod=src_lastmod('build.py'))
 
 # ---------- kritici ----------

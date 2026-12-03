@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--scan-max-bytes', type=int, default=1_500_000)
     ap.add_argument('--scan-max-dim', type=int, default=2400)
     ap.add_argument('--scan-quality', type=int, default=76)
+    ap.add_argument('--thumb-max-bytes', type=int, default=150_000)
     args = ap.parse_args()
 
     paintings = json.loads((ROOT / 'data/paintings.json').read_text(encoding='utf-8'))['items']
@@ -117,6 +118,51 @@ def main():
                 tmp.unlink()
     print(f'[4] Oversized press scan WebPs (> {fmt_mb(args.scan_max_bytes)}): {scan_count} files (saved {fmt_mb(scan_saved)})')
     saved += scan_saved
+
+    # 5. Re-compress oversized press -700.webp thumbnails (> 150 KB)
+    thumb_saved = 0
+    thumb_count = 0
+    if s_dir.exists():
+        for p in sorted(s_dir.glob('*-700.webp')):
+            old_sz = p.stat().st_size
+            if old_sz <= args.thumb_max_bytes:
+                continue
+            thumb_count += 1
+            if args.dry_run:
+                print(f'    would compress thumb {p.name} ({old_sz / 1024:.1f} KB)')
+                continue
+            with Image.open(p) as im:
+                rgb = im.convert('RGB')
+                best_bytes = old_sz
+                tmp = p.with_suffix('.webp.tmp')
+                for q in (72, 64, 56, 48, 40, 32, 24):
+                    rgb.save(tmp, 'WEBP', quality=q, method=6)
+                    new_sz = tmp.stat().st_size
+                    if new_sz < best_bytes:
+                        best_bytes = new_sz
+                    if new_sz <= args.thumb_max_bytes:
+                        break
+                if best_bytes > args.thumb_max_bytes:
+                    for scale_w in (560, 480, 380):
+                        if rgb.width > scale_w:
+                            sh = round(rgb.height * scale_w / rgb.width)
+                            resized = rgb.resize((scale_w, sh), Image.Resampling.LANCZOS)
+                            for q in (60, 48, 36, 24):
+                                resized.save(tmp, 'WEBP', quality=q, method=6)
+                                new_sz = tmp.stat().st_size
+                                if new_sz < best_bytes:
+                                    best_bytes = new_sz
+                                if new_sz <= args.thumb_max_bytes:
+                                    break
+                        if best_bytes <= args.thumb_max_bytes:
+                            break
+                if best_bytes < old_sz:
+                    os.replace(tmp, p)
+                    thumb_saved += (old_sz - best_bytes)
+                elif tmp.exists():
+                    tmp.unlink()
+    print(f'[5] Oversized press -700.webp thumbnails (> {args.thumb_max_bytes // 1000} KB): {thumb_count} files (saved {fmt_mb(thumb_saved)})')
+    saved += thumb_saved
     print(f'Total {"estimated " if args.dry_run else ""}savings: {fmt_mb(saved)}')
 
 if __name__ == '__main__':
