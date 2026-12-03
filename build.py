@@ -102,15 +102,37 @@ SBH='Съюз на българските художници'
 # ---------- static assets ----------
 os.makedirs(D,exist_ok=True)
 _VALID_PIDS={a['id'][1:] for a in art}
+_DZ_DIR_RE=re.compile(r'^[A-Za-z0-9]+-[0-9a-f]{8}$')
+_DZ_PREFIX_RE=re.compile(r'^/img/dzi/[A-Za-z0-9]+-[0-9a-f]{8}$')
+def _dz_meta(a):
+    dz=a.get('deep_zoom')
+    if not isinstance(dz,dict):return None
+    pref=str(dz.get('prefix',''))
+    if not _DZ_PREFIX_RE.match(pref):return None
+    try:
+        w,h=int(dz['width']),int(dz['height'])
+        ts,ov=int(dz.get('tileSize',256)),int(dz.get('overlap',1))
+    except (KeyError,TypeError,ValueError):return None
+    if w<1 or h<1 or ts<64 or ov<0:return None
+    return {'prefix':pref,'width':w,'height':h,'tileSize':ts,'overlap':ov}
 def _copy_img_tree(src_root,dst_root):
     if not os.path.isdir(src_root):return 0,0
     copied=skipped=0
     for dp,_,fns in os.walk(src_root):
         rel_dir=os.path.relpath(dp,src_root)
+        parts=rel_dir.split(os.sep)
+        if parts[0]=='dzi':
+            if len(parts)==1:
+                skipped+=len(fns);continue
+            if not _DZ_DIR_RE.match(parts[1]):
+                skipped+=len(fns);continue
         out_dir=dst_root if rel_dir=='.' else os.path.join(dst_root,rel_dir)
         os.makedirs(out_dir,exist_ok=True)
         for fn in fns:
-            if rel_dir=='a':
+            if parts[0]=='dzi':
+                if not fn.endswith('.webp'):
+                    skipped+=1;continue
+            elif rel_dir=='a':
                 m=re.match(r'^([^/-]+)-',fn)
                 if m and m.group(1) not in _VALID_PIDS:
                     skipped+=1;continue
@@ -129,6 +151,13 @@ _c1,_s1=(0,0)
 if os.path.exists(R+'assets-base/img'):_c1,_s1=_copy_img_tree(R+'assets-base/img',D+'img')
 elif A.out!='dist' and os.path.exists(R+'dist/img'):_c1,_s1=_copy_img_tree(R+'dist/img',D+'img')
 _c2,_s2=_copy_img_tree(R+'assets-extra/img',D+'img') if os.path.exists(R+'assets-extra/img') else (0,0)
+if os.path.isdir(D+'img/dzi'):
+    for _ent in list(os.listdir(D+'img/dzi')):
+        _ep=os.path.join(D+'img/dzi',_ent)
+        if os.path.isdir(_ep):
+            if not _DZ_DIR_RE.match(_ent):shutil.rmtree(_ep)
+        else:
+            os.remove(_ep)
 if _s1+_s2:print(f'Image sync: {_c1+_c2} copied, {_s1+_s2} orphan/excluded skipped')
 def _find_wm_font():
     candidates=[
@@ -150,11 +179,28 @@ def _protect_web_art(img_a_dir,cache_dir):
     font_path=_find_wm_font()
     font_tag=os.path.basename(font_path) if font_path else 'default'
     wm_text='© vulkogaydarov.art'
-    ver_tag='v2-1200-wm'
+    ver_tag='v3-1200-xmp'
+    copyright_utf8='© Архив „Вълко Гайдаров“ — vulkogaydarov.art'
     ex=Image.Exif()
-    ex[33432]='Copyright (c) Estate of Vulko Gaydarov / vulkogaydarov.art'
+    ex[33432]='Copyright (c) Archive Vulko Gaydarov - vulkogaydarov.art'
     ex[315]='Vulko Gaydarov (1937-2009)'
     ex_bytes=ex.tobytes()
+    _ce=html.escape(copyright_utf8,quote=False)
+    xmp_bytes=(
+        '<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?>'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/">'
+        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+        '<rdf:Description rdf:about="" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" '
+        'xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/">'
+        '<dc:rights><rdf:Alt><rdf:li xml:lang="x-default">'+_ce+'</rdf:li></rdf:Alt></dc:rights>'
+        '<dc:creator><rdf:Seq><rdf:li>Вълко Гайдаров (1937–2009)</rdf:li></rdf:Seq></dc:creator>'
+        '<photoshop:Credit>'+_ce+'</photoshop:Credit>'
+        '<xmpRights:Marked>True</xmpRights:Marked>'
+        '<xmpRights:WebStatement>https://vulkogaydarov.art/</xmpRights:WebStatement>'
+        '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+    ).encode('utf-8')
     targets=[fn for fn in sorted(os.listdir(img_a_dir)) if fn.endswith(('-full.webp','-1000.webp'))]
     def _one(fn):
         fp=os.path.join(img_a_dir,fn)
@@ -192,7 +238,8 @@ def _protect_web_art(img_a_dir,cache_dir):
         dr.text((tx,ty),wm_text,font=fnt,fill=(255,250,240,66))
         out=Image.alpha_composite(base,ov).convert('RGB')
         tmp=cp+'.tmp'
-        out.save(tmp,format='WEBP',quality=80,method=4,exif=ex_bytes)
+        try:out.save(tmp,format='WEBP',quality=80,method=4,exif=ex_bytes,xmp=xmp_bytes)
+        except TypeError:out.save(tmp,format='WEBP',quality=80,method=4,exif=ex_bytes)
         os.replace(tmp,cp)
         with open(sp,'w',encoding='utf-8') as sf:sf.write(key)
         shutil.copy2(cp,fp)
@@ -643,10 +690,11 @@ for a in art:
     inq_sub=urllib.parse.quote(f'Запитване за творба VG-{n} – {a["title"]}')
     inq_btn='' if photo else f'<a class="btn" href="mailto:{EMAIL}?subject={inq_sub}">Запитване за творбата</a> '
     prt_btn=f' <a class="btn alt" href="/printove/#vg-{n}">Музеен принт →</a>' if a['id'] in PILOT_PRINT_SET else ''
-    has_dz=bool(a.get('has_deep_zoom')) or os.path.exists(R+f'assets-extra/img/dzi/{n}.dzi') or os.path.exists(R+f'assets-base/img/dzi/{n}.dzi')
-    dz_btn=f'<p class="dz-cta"><button type="button" class="btn dz-open" data-dzi="/img/dzi/{n}.dzi" data-title="{E(a["title"])}">🔍 Увеличи до детайл (Deep Zoom)</button></p>' if has_dz else ''
-    wall_btn=(f'<button class="zoom dz-open" type="button" data-dzi="/img/dzi/{n}.dzi" data-title="{E(a["title"])}" aria-label="Увеличи до детайл: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Увеличи до детайл (Deep Zoom)</span></button>'
-              if has_dz else
+    dz=_dz_meta(a)
+    dz_attr=E(json.dumps(dz,separators=(',',':'))) if dz else ''
+    dz_btn=f'<p class="dz-cta"><button type="button" class="btn dz-open" data-dz="{dz_attr}" data-title="{E(a["title"])}">🔍 Увеличи до детайл (Deep Zoom)</button></p>' if dz else ''
+    wall_btn=(f'<button class="zoom dz-open" type="button" data-dz="{dz_attr}" data-title="{E(a["title"])}" aria-label="Увеличи до детайл: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Увеличи до детайл (Deep Zoom)</span></button>'
+              if dz else
               f'<button class="zoom" type="button" data-vz data-full="{ai(a,"full")}" data-cap="{E(a["title"])}" aria-label="Увеличи: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Увеличи</span></button>')
 
     body=f'''<nav class="crumb" aria-label="Пътека"><a href="/kartini/">← Картини</a></nav><section class="wall">{wall_btn}</section>{dz_btn}
@@ -1119,6 +1167,10 @@ hd='''/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=31536000, immutable
+/img/dzi/*
+  Cache-Control: private, max-age=86400
+  Vary: Sec-Fetch-Site, Referer
+  X-Robots-Tag: noindex, noimageindex
 /search-index.json
   Cache-Control: public, max-age=3600
 /search-index-full.json

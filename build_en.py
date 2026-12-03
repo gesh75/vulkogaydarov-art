@@ -326,10 +326,11 @@ for a in art:
         rel_html='<section class="related"><h2>Related Works</h2><div class="rel-grid">'+''.join(f'<a class="rel-card" href="/en/paintings/{r["id"][1:]}/"><img src="{ai(r,480)}" width="{r["w"]}" height="{r["h"]}" alt="{E(en_alt(r))}" loading="lazy" decoding="async"><span>{E(title_en(r))}</span></a>' for r in rel)+'</div></section>'
     inq_btn='' if photo else f'<a class="btn" href="mailto:{EMAIL}?subject={urllib.parse.quote(f"Inquiry about work VG-{n} – {te}")}">Inquire about this work</a> '
     prt_btn=f' <a class="btn alt" href="/en/prints/#vg-{n}">Museum print →</a>' if a['id'] in PILOT_PRINT_SET else ''
-    has_dz=bool(a.get('has_deep_zoom')) or os.path.exists(R+f'assets-extra/img/dzi/{n}.dzi') or os.path.exists(R+f'assets-base/img/dzi/{n}.dzi')
-    dz_btn=f'<p class="dz-cta"><button type="button" class="btn dz-open" data-dzi="/img/dzi/{n}.dzi" data-title="{E(te)}">🔍 Inspect Brushwork (Deep Zoom)</button></p>' if has_dz else ''
-    wall_btn=(f'<button class="zoom dz-open" type="button" data-dzi="/img/dzi/{n}.dzi" data-title="{E(te)}" aria-label="Inspect Brushwork: {E(te)}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Inspect Brushwork (Deep Zoom)</span></button>'
-              if has_dz else
+    dz=_dz_meta(a)
+    dz_attr=E(json.dumps(dz,separators=(',',':'))) if dz else ''
+    dz_btn=f'<p class="dz-cta"><button type="button" class="btn dz-open" data-dz="{dz_attr}" data-title="{E(te)}">🔍 Inspect Brushwork (Deep Zoom)</button></p>' if dz else ''
+    wall_btn=(f'<button class="zoom dz-open" type="button" data-dz="{dz_attr}" data-title="{E(te)}" aria-label="Inspect Brushwork: {E(te)}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Inspect Brushwork (Deep Zoom)</span></button>'
+              if dz else
               f'<button class="zoom" type="button" data-vz data-full="{ai(a,"full")}" data-cap="{E(te)}" aria-label="Enlarge: {E(te)}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,"full")} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Enlarge</span></button>')
 
     body=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/paintings/">← Paintings</a></nav><section class="wall">{wall_btn}</section>{dz_btn}

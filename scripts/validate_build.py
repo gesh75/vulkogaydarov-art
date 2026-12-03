@@ -3,7 +3,7 @@
 Checks: sitemap integrity, JSON-LD validity, hreflang symmetry, og:locale:alternate,
 language-specific font preloads, unhashed /img/ URLs, search index EN parity, and internal links.
 """
-import argparse, json, os, re, sys
+import argparse, html, json, os, re, sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -51,6 +51,19 @@ def main():
         except ET.ParseError as exc:
             fail(f'Invalid sitemap.xml: {exc}')
 
+    # 3b. Validate Deep Zoom tile tree (no public .dzi XML or legacy *_files dirs)
+    dzi_dir_re = re.compile(r'^[A-Za-z0-9]+-[0-9a-f]{8}$')
+    dzi_prefix_re = re.compile(r'^/img/dzi/[A-Za-z0-9]+-[0-9a-f]{8}$')
+    dzi_root = out / 'img' / 'dzi'
+    if dzi_root.exists():
+        for p in dzi_root.rglob('*.dzi'):
+            fail(f'Public .dzi XML manifest found in build output: {p.relative_to(out)}')
+        for entry in dzi_root.iterdir():
+            if entry.is_dir() and not dzi_dir_re.match(entry.name):
+                fail(f'Unhashed/legacy DZI folder in build output: img/dzi/{entry.name}')
+            elif entry.is_file():
+                fail(f'Unexpected file at img/dzi root: img/dzi/{entry.name}')
+
     # 4. Walk generated HTML files
     html_files = list(out.rglob('*.html'))
     jsonld_count = 0
@@ -96,6 +109,21 @@ def main():
                 target = target / 'index.html'
             if not target.exists():
                 broken_links.add((rel, href))
+
+        if 'data-dzi=' in txt:
+            fail(f'{rel}: legacy data-dzi attribute found (must use JSON data-dz)')
+        for raw_dz in re.findall(r'data-dz="([^"]+)"', txt):
+            try:
+                dz_obj = json.loads(html.unescape(raw_dz))
+                pref = dz_obj.get('prefix', '')
+                dw, dh = int(dz_obj.get('width', 0)), int(dz_obj.get('height', 0))
+                ts, ov = int(dz_obj.get('tileSize', 0)), int(dz_obj.get('overlap', -1))
+                if not isinstance(pref, str) or not dzi_prefix_re.match(pref):
+                    fail(f'{rel}: invalid data-dz prefix {pref!r}')
+                if dw < 1 or dh < 1 or max(dw, dh) > 3400 or ts < 64 or ov < 0:
+                    fail(f'{rel}: invalid data-dz bounds ({dw}x{dh}, tileSize={ts}, overlap={ov})')
+            except Exception as exc:
+                fail(f'{rel}: malformed data-dz JSON ({exc})')
 
         if args.check_img_hashes:
             for src in re.findall(r'(?:src|data-full)="(/img/[^"]+)"', txt):

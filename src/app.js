@@ -304,12 +304,23 @@ function loadOSD(){
 document.addEventListener("click",e=>{
   const btn=e.target.closest(".dz-open");
   if(!btn)return;
-  const dzi=btn.dataset.dzi,title=btn.dataset.title||"";
+  const rawDz=btn.dataset.dz,title=btn.dataset.title||"";
+  let dz=null;
+  try{dz=rawDz?JSON.parse(rawDz):null}catch(_){dz=null}
+  if(!dz||typeof dz.prefix!=="string"||!/^\/img\/dzi\/[A-Za-z0-9]+-[0-9a-f]{8}$/.test(dz.prefix)||!(dz.width>0&&dz.height>0))return;
+  const tileSize=Number(dz.tileSize)||256,overlap=Math.max(0,Number(dz.overlap)||0);
+  const maxLevel=Math.ceil(Math.log2(Math.max(dz.width,dz.height)));
   const opener=btn;
   const m=document.createElement("div");
   m.className="dz-modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",title||"Deep Zoom");
   m.innerHTML=`<div class="dz-bar"><span class="dz-cap">${esc(title)}</span><button type="button" data-dza="out" aria-label="${L("Намали","Zoom out")}">−</button><button type="button" data-dza="in" aria-label="${L("Увеличи","Zoom in")}">+</button><button type="button" data-dza="fit">${L("Помести","Fit")}</button><button type="button" data-dza="close" aria-label="${L("Затвори","Close")}">✕</button></div><div class="dz-stage" id="dz-stage"><p class="dz-loading">${L("Зареждане на детайлния преглед…","Loading Deep Zoom…")}</p></div>`;
+  const block=ev=>ev.preventDefault();
+  m.addEventListener("contextmenu",block);
+  m.addEventListener("dragstart",block);
+  m.addEventListener("selectstart",block);
   document.body.appendChild(m);document.body.style.overflow="hidden";
+  const closeBtn=m.querySelector('[data-dza="close"]');
+  if(closeBtn)closeBtn.focus();
   let viewer=null;
   const close=()=>{
     if(viewer){try{viewer.destroy()}catch(_){}}
@@ -317,7 +328,16 @@ document.addEventListener("click",e=>{
     document.removeEventListener("keydown",onKey);
     if(opener&&typeof opener.focus==="function")opener.focus();
   };
-  const onKey=ev=>{if(ev.key==="Escape")close()};
+  const onKey=ev=>{
+    if(ev.key==="Escape"){close();return}
+    if(ev.key==="Tab"){
+      const fs=[...m.querySelectorAll("button,[href],[tabindex]:not([tabindex='-1'])")].filter(el=>!el.disabled);
+      if(!fs.length)return;
+      const first=fs[0],last=fs[fs.length-1];
+      if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}
+      else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}
+    }
+  };
   document.addEventListener("keydown",onKey);
   m.addEventListener("click",ev=>{
     const a=ev.target.closest("[data-dza]");
@@ -333,12 +353,20 @@ document.addEventListener("click",e=>{
     const stg=m.querySelector("#dz-stage");stg.innerHTML="";
     viewer=OSD({
       element:stg,
-      tileSources:dzi,
+      tileSources:{
+        width:dz.width,
+        height:dz.height,
+        tileSize:tileSize,
+        tileOverlap:overlap,
+        minLevel:0,
+        maxLevel:maxLevel,
+        getTileUrl:(level,x,y)=>`${dz.prefix}/${level}/${x}_${y}.webp`
+      },
       showNavigationControl:false,
       gestureSettingsMouse:{clickToZoom:true,dblClickToZoom:true,scrollToZoom:true},
       gestureSettingsTouch:{pinchToZoom:true,dblClickToZoom:true},
       animationTime:0.4,
-      maxZoomPixelRatio:2.2,
+      maxZoomPixelRatio:1.0,
       minZoomImageRatio:0.85,
       visibilityRatio:0.8
     });

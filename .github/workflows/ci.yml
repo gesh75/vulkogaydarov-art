@@ -23,6 +23,7 @@ jobs:
             data
             texts
             scripts
+            worker.js
             wrangler.jsonc
             wrangler.launch.jsonc
 
@@ -35,7 +36,7 @@ jobs:
         run: pip install pillow
 
       - name: Check JS syntax
-        run: node --check src/app.js
+        run: node --check src/app.js && node --check worker.js
 
       - name: Build preview site and fail on MISSING-EN
         run: |

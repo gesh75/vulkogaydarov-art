@@ -344,12 +344,13 @@ footer b{font-weight:600}
   .brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{.top,.scans,.share,.tools2,.draft,.smodal,.dz-modal{display:none}}
-.dz-modal{position:fixed;inset:0;z-index:110;background:#120f0c;display:flex;flex-direction:column}
+.dz-modal{position:fixed;inset:0;z-index:110;background:#120f0c;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .dz-cta{text-align:center;margin:-6px 0 18px}.dz-cta .btn{margin:0}
 .dz-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #2e2720;background:#1a1612;color:#f3ead9}
 .dz-cap{margin-right:auto;font:600 16px/1.2 "Cormorant Garamond",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dz-bar button{background:#2a231c;color:#f3ead9;border:1px solid #4a4035;padding:6px 12px;font:500 13px/1.2 Inter,sans-serif;cursor:pointer}
 .dz-bar button:hover{border-color:var(--glow);color:var(--glow)}
 .dz-stage{flex:1;position:relative;overflow:hidden;touch-action:none}
+.dz-stage,.dz-stage canvas,.dz-stage img{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .dz-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cdbfa8;font:14px Inter,sans-serif;margin:0}
+@media print{.top,.scans,.share,.tools2,.draft,.smodal,.dz-modal,.dz-modal *,.dz-stage,.dz-stage canvas{display:none!important;visibility:hidden!important}}

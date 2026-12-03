@@ -1,10 +1,17 @@
 {
   // LAUNCH config: deploys the live indexable site from ./dist-launch.
   "name": "vulko-gaydarov-archive",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
   // Custom domain route kept in sync with Cloudflare dashboard (uncomment if managing routes via Wrangler):
   // "routes": [{ "pattern": "vulkogaydarov.art", "custom_domain": true }],
-  "assets": { "directory": "./dist-launch", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  "assets": {
+    "directory": "./dist-launch",
+    "binding": "ASSETS",
+    "run_worker_first": ["/img/dzi/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
 }
