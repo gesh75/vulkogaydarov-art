@@ -287,6 +287,66 @@ if(sres){
 
 /* lazy-load placeholders */
 document.documentElement.classList.add("js");
+
+/* museum-grade lazy-loaded OpenSeadragon Deep Zoom modal */
+let osdPromise=null;
+function loadOSD(){
+  if(window.OpenSeadragon)return Promise.resolve(window.OpenSeadragon);
+  if(!osdPromise)osdPromise=new Promise((res,rej)=>{
+    const sc=document.createElement("script");
+    sc.src="/assets/vendor/openseadragon.min.js";
+    sc.onload=()=>res(window.OpenSeadragon);
+    sc.onerror=()=>rej(new Error("OSD load failed"));
+    document.head.appendChild(sc);
+  });
+  return osdPromise;
+}
+document.addEventListener("click",e=>{
+  const btn=e.target.closest(".dz-open");
+  if(!btn)return;
+  const dzi=btn.dataset.dzi,title=btn.dataset.title||"";
+  const opener=btn;
+  const m=document.createElement("div");
+  m.className="dz-modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",title||"Deep Zoom");
+  m.innerHTML=`<div class="dz-bar"><span class="dz-cap">${esc(title)}</span><button type="button" data-dza="out" aria-label="${L("Намали","Zoom out")}">−</button><button type="button" data-dza="in" aria-label="${L("Увеличи","Zoom in")}">+</button><button type="button" data-dza="fit">${L("Помести","Fit")}</button><button type="button" data-dza="close" aria-label="${L("Затвори","Close")}">✕</button></div><div class="dz-stage" id="dz-stage"><p class="dz-loading">${L("Зареждане на детайлния преглед…","Loading Deep Zoom…")}</p></div>`;
+  document.body.appendChild(m);document.body.style.overflow="hidden";
+  let viewer=null;
+  const close=()=>{
+    if(viewer){try{viewer.destroy()}catch(_){}}
+    m.remove();document.body.style.overflow="";
+    document.removeEventListener("keydown",onKey);
+    if(opener&&typeof opener.focus==="function")opener.focus();
+  };
+  const onKey=ev=>{if(ev.key==="Escape")close()};
+  document.addEventListener("keydown",onKey);
+  m.addEventListener("click",ev=>{
+    const a=ev.target.closest("[data-dza]");
+    if(!a)return;
+    const act=a.dataset.dza;
+    if(act==="close")close();
+    else if(viewer&&act==="in")viewer.viewport.zoomBy(1.5);
+    else if(viewer&&act==="out")viewer.viewport.zoomBy(1/1.5);
+    else if(viewer&&act==="fit")viewer.viewport.goHome();
+  });
+  loadOSD().then(OSD=>{
+    if(!document.body.contains(m))return;
+    const stg=m.querySelector("#dz-stage");stg.innerHTML="";
+    viewer=OSD({
+      element:stg,
+      tileSources:dzi,
+      showNavigationControl:false,
+      gestureSettingsMouse:{clickToZoom:true,dblClickToZoom:true,scrollToZoom:true},
+      gestureSettingsTouch:{pinchToZoom:true,dblClickToZoom:true},
+      animationTime:0.4,
+      maxZoomPixelRatio:2.2,
+      minZoomImageRatio:0.85,
+      visibilityRatio:0.8
+    });
+  }).catch(()=>{
+    const stg=m.querySelector("#dz-stage");
+    if(stg)stg.innerHTML=`<p class="dz-loading">${L("Грешка при зареждане на прегледа.","Failed to load Deep Zoom viewer.")}</p>`;
+  });
+});
 $$(".lq").forEach(a=>{const im=$("img",a);if(!im)return;const d=()=>a.classList.add("ld");if(im.complete&&im.naturalWidth)d();else{im.addEventListener("load",d,{once:true});im.addEventListener("error",d,{once:true})}});
 
 /* press filters (type x decade x quick search) */

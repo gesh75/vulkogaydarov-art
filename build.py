@@ -201,8 +201,10 @@ def _protect_web_art(img_a_dir,cache_dir):
         res=list(ex_pool.map(_one,targets))
     print(f'Web art protection: {len(res)} files ({res.count("built")} processed, {res.count("cached")} cached)')
 _protect_web_art(D+'img/a/',R+'.web-img-cache/')
-for d in('assets','assets/fonts'):os.makedirs(D+d,exist_ok=True)
+for d in('assets','assets/fonts','assets/vendor'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)
+if os.path.isdir(R+'src/vendor'):
+    for f in os.listdir(R+'src/vendor'):shutil.copy(R+'src/vendor/'+f,D+'assets/vendor/'+f)
 def _min_css(s):
     s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
     s=re.sub(r'\s+',' ',s)
@@ -641,11 +643,13 @@ for a in art:
     inq_sub=urllib.parse.quote(f'Запитване за творба VG-{n} – {a["title"]}')
     inq_btn='' if photo else f'<a class="btn" href="mailto:{EMAIL}?subject={inq_sub}">Запитване за творбата</a> '
     prt_btn=f' <a class="btn alt" href="/printove/#vg-{n}">Музеен принт →</a>' if a['id'] in PILOT_PRINT_SET else ''
+    has_dz=bool(a.get('has_deep_zoom')) or os.path.exists(R+f'assets-extra/img/dzi/{n}.dzi') or os.path.exists(R+f'assets-base/img/dzi/{n}.dzi')
+    dz_btn=f' <button type="button" class="btn alt dz-open" data-dzi="/img/dzi/{n}.dzi" data-title="{E(a["title"])}">Увеличи до детайл (Deep Zoom)</button>' if has_dz else ''
 
     body=f'''<nav class="crumb" aria-label="Пътека"><a href="/kartini/">← Картини</a></nav><section class="wall"><button class="zoom" type="button" data-vz data-full="{ai(a,'full')}" data-cap="{E(a["title"])}" aria-label="Увеличи: {E(a["title"])}"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{ai(a,'full')} 1200w" sizes="(max-width:1100px) 96vw,1000px" width="{a["w"]}" height="{a["h"]}" alt="{E(art_alt(a))}" draggable="false" fetchpriority="high"><span class="hint">⤢ Увеличи</span></button></section>
 <span class="catno">Каталожен № VG-{n}</span><h1>{E(a["title"])}</h1>{spec_line}{sizeline(a)}{artnote}<p class="byline">Вълко Гайдаров (1937–2009)</p>
 {arch_box}{insc}
-<p class="share">{inq_btn}<a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/kartini/{n}/">Сподели във Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/kartini/{n}/">Копирай връзката</button> <button class="btn alt" type="button" data-copy="{E(cite_str)}">Цитирай творбата</button>{prt_btn}</p>
+<p class="share">{inq_btn}{dz_btn}<a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/kartini/{n}/">Сподели във Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/kartini/{n}/">Копирай връзката</button> <button class="btn alt" type="button" data-copy="{E(cite_str)}">Цитирай творбата</button>{prt_btn}</p>
 {rel_html}
 <div class="pn"><a href="/kartini/{prev["id"][1:]}/" rel="prev">← {E(prev["title"])}</a><a href="/kartini/{nxt["id"][1:]}/" rel="next">{E(nxt["title"])} →</a></div>'''
     write(f'/kartini/{n}/',shell(f'/kartini/{n}/',f'{a["title"]} – Вълко Гайдаров',desc,body,og=f'/img/og/a-{n}.jpg',ld=[ldx,crumbs(('Начало','/'),('Картини','/kartini/'),(a['title'],f'/kartini/{n}/'))],active='/kartini/',bodyclass='dark-page'),[SITE+ai(a,'full')],lastmod=src_lastmod('data/paintings.json','data/paintings-extra.json'))

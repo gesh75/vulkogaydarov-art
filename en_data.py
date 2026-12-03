@@ -342,6 +342,7 @@ TITLES.update({
 })
 NOTES.update({
     'Снимка на рисунка/графика, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.': 'Photograph of a drawing/graphic work, added to the archive in November 2026. The title is a working description of the motif.',
+    'Заглавието, техниката (акрил, платно), размерът (70×100 см) и годината (2006) са потвърдени от семейството; високорезолюционната снимка на платното е добавена в архива през декември 2026 г.': 'Title, technique (acrylic on canvas), dimensions (70×100 cm), and year (2006) confirmed by the family; high-resolution master photograph added to the archive in December 2026.',
 })
 
 TITLES.update({

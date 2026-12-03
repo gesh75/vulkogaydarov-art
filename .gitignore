@@ -31,3 +31,6 @@ audit/*.png
 audit/lh*.json
 audit/audit_result.json
 audit/lh/
+
+# High-res unwatermarked masters (never commit or deploy)
+raw-masters/
