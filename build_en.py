@@ -81,6 +81,7 @@ PAIR={
     '/podkrepi/':'/en/support/',
     '/za-arhiva/':'/en/about/',
     '/kritici/':'/en/critics/',
+    '/poveritelnost/':'/en/privacy/',
     '/arhivni-snimki/':'/en/archive-photos/',
     '/kolekciya/':'/en/collection/',
     '/otlichiya/':'/en/awards/',
@@ -128,7 +129,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     bgl=bg or '/'
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Painting title, publication, year, or keyword…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
     ft_links=NAV_EN+ARCH_NAV_EN
-    ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026) and with photographs, documents, and paintings from the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/en/about/#contact">Contact the archive</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
+    ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026), materials from the <b>Art Gallery – Smolyan</b>, the <b>State Archives – Smolyan</b>, and the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/en/about/#contact">Contact the archive</a> · <a href="/en/privacy/">Privacy &amp; Cookies</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p><p><button type="button" class="link-btn" data-consent>Cookie Settings</button></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
     return h+f'''<body class="{bodyclass}"><a class="skip" href="#main">Skip to content</a>{banner}
 <header class="top"><a href="/en/" class="brand">Vulko Gaydarov <span>1937–2009</span></a><nav id="site-nav" aria-label="Main menu">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Search the archive" title="Search (/)">⌕</button><a class="lang" href="{bgl}" hreflang="bg" lang="bg" title="Българска версия">BG</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button></div></header>
 {smodal}{hero}<main id="main">{body}</main>{ft}
@@ -192,12 +193,12 @@ hero_en=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div cl
 <a class="btn" href="/en/paintings/">Browse the paintings</a><a class="btn alt" href="/en/biography/">Biography</a>{SOCIAL}</div>
 <a class="hf" href="/en/paintings/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f}"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(en_alt(f))}" draggable="false" fetchpriority="high"><span>{E(strip_roman(title_en(f)))}{(" · "+E(tech_en(f))) if tech_en(f) else ""}</span></a></div></section>'''
 
-jub_bar_en=f'<div class="jub-bar"><div><span class="kick">Jubilee 2027 · 27 January 2027</span><b>90th Anniversary of Vulko Gaydarov’s Birth (1937–2027)</b></div><div class="jub-acts"><a class="btn" href="/en/exhibitions/#jubilee-2027">Exhibitions &amp; Jubilee →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("2027 Jubilee Inquiry – Vulko Gaydarov")}">Email {EMAIL}</a></div></div>'
+jub_bar_en=f'<div class="jub-bar"><div><span class="kick">Jubilee 2027 · 27 January 2027</span><b>90th Birth Anniversary of Vulko Gaydarov (1937–2009)</b></div><div class="jub-acts"><a class="btn" href="/en/exhibitions/#jubilee-2027">Exhibitions &amp; Jubilee →</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("2027 Jubilee Inquiry – Vulko Gaydarov")}">Email {EMAIL}</a></div></div>'
 themes_en=('<div class="sec-head"><h2>Curated Themes</h2></div><div class="themes">'
     +theme_card('/en/paintings/rhodopes/','p0001','Album','Rhodopes & Landscapes','Devin, Smolyan, Shiroka Laka, Trigrad, Batak, and journeys in Spain and Cyprus.')
     +theme_card('/en/paintings/drawings/','p9700','Genres','Drawings & Portraits','Academic and portrait drawings, still lifes, and intimate oil portraits.')
     +theme_card('/en/smolyan-gallery/','p0060','History','Smolyan Art Gallery','From its founding in 1964 and the international plein-airs to 2003.')
-    +theme_card('/en/exhibitions/#jubilee-2027','p0356','Jubilee 2027','90th Anniversary (1937–2027)','Solo and international exhibitions (1969–2008) and the upcoming 90th anniversary.')
+    +theme_card('/en/exhibitions/#jubilee-2027','p0356','Jubilee 2027','90th Birth Anniversary · 2027','Solo and international exhibitions (1969–2008) and the upcoming 90th anniversary.')
     +'</div>')
 
 collectors_call_en=f'<aside class="collectors-call" aria-label="Open call for private collectors"><div><span class="kick">Private Collections</span><p>Own a painting by Vulko Gaydarov? Send a photograph and dimensions to <a href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">{EMAIL}</a> to include it in the digital catalogue (with an option for anonymity).</p></div><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">Send photo →</a></aside>'
@@ -487,7 +488,7 @@ bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <p>Recipient of the Order of Saints Cyril and Methodius 3rd and 1st class (1976, 1984), the Order of the Red Banner of Labour (1987), the Gold Plaque of the Municipality of Smolyan (2007), and posthumously named Honorary Citizen of Devin (2012) — see <a href="/en/awards/">Awards</a>. Vulko Gaydarov died on 7 February 2009 in Sofia and was buried on 9 February in Devin ({slE("120")}, {slE("121")}).</p>
 <p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
 </div>{p396_fig_en}</div>'''
-write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
+write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,og='/img/og/a-0396.jpg',ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN Smolyan Art Gallery ----------
 sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which Vulko Gaydarov’s whole life was connected – from its founding in 1964 to 2003. The text follows the gallery’s history on its website and Vulko Gaydarov’s text on Domino Art Galleries; quotations are translated from Bulgarian.</p><div class="text prose">
@@ -549,7 +550,7 @@ DGRP_EN=[
 ('1998','Montana – national painting plein-air',slE("86"))
 ]
 exb_en=f'''<h1>Exhibitions &amp; 2027 Jubilee</h1>
-<section class="jubilee" id="jubilee-2027"><span class="kick">Upcoming 90th Anniversary · 27 January 2027</span><h2>90th Anniversary of Vulko Gaydarov’s Birth (1937–2027)</h2><p>27 January 2027 marks the 90th anniversary of the birth of Vulko Gaydarov. This digital archive brings together his preserved paintings, press coverage from {min(YRS)} to {max(YRS)}, and documentary films ahead of the anniversary year. Curators, galleries, researchers, and collectors are warmly invited to write to <a href="mailto:{EMAIL}">{EMAIL}</a> regarding commemorative initiatives, exhibition loans, or archival documentation.</p><a class="btn" href="/en/paintings/">Browse {NP} paintings</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote('2027 Jubilee Inquiry – Vulko Gaydarov')}">Email the archive</a><a class="btn alt" href="/en/about/#contact">Contact details</a></section>
+<section class="jubilee" id="jubilee-2027"><span class="kick">Upcoming 90th Anniversary · 27 January 2027</span><h2>90th Birth Anniversary of Vulko Gaydarov (1937–2009)</h2><p>27 January 2027 marks the 90th anniversary of the birth of Vulko Gaydarov. This digital archive brings together his preserved paintings, press coverage from {min(YRS)} to {max(YRS)}, and documentary films ahead of the anniversary year. Curators, galleries, researchers, and collectors are warmly invited to write to <a href="mailto:{EMAIL}">{EMAIL}</a> regarding commemorative initiatives, exhibition loans, or archival documentation.</p><a class="btn" href="/en/paintings/">Browse {NP} paintings</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote('2027 Jubilee Inquiry – Vulko Gaydarov')}">Email the archive</a><a class="btn alt" href="/en/about/#contact">Contact details</a></section>
 <div class="text prose">
 <h2>Solo Exhibitions (1969–2008)</h2>
 <p class="meta">This list brings together documented solo exhibitions from press reviews, catalogues, and his artist profile on <a href="/domino/" hreflang="bg">Domino Art Galleries</a>. Where sources differ on venues or numbering, both versions are preserved in the <a href="/en/timeline/">timeline</a>.</p>
@@ -667,7 +668,25 @@ sup_e=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">← Home</a>
   <p class="share"><a class="btn" href="mailto:{EMAIL}?subject={sup_sub_en}">Email for one-time support</a> <a class="btn alt" href="/en/prints/">Support via a limited museum print →</a> <a class="btn alt" href="/en/about/#contact">Share a work or document →</a></p>
 </div>'''
 sup_ld_en={"@context":"https://schema.org","@type":"WebPage","name":"Support the Vulko Gaydarov Archive","url":SITE+"/en/support/","inLanguage":"en","about":{"@id":PERSON_ID}}
-write('/en/support/',en_shell('/en/support/','Support the Archive – Vulko Gaydarov (1937–2027)','One-time support for archival digitisation, ad-free open access, and the 2027 90th-anniversary bilingual album of Vulko Gaydarov.',sup_e,og='/img/og/home.jpg',ld=[sup_ld_en,crumbs_en(('Home','/en/'),('Support the Archive','/en/support/'))],active='/en/support/'),[],lastmod=src_lastmod('build_en.py'))
+write('/en/support/',en_shell('/en/support/','Support the Archive – Vulko Gaydarov (1937–2009)','One-time support for archival digitisation, ad-free open access, and the 2027 90th-anniversary bilingual album of Vulko Gaydarov.',sup_e,og='/img/og/home.jpg',ld=[sup_ld_en,crumbs_en(('Home','/en/'),('Support the Archive','/en/support/'))],active='/en/support/'),[],lastmod=src_lastmod('build_en.py'))
+
+# ---------- EN privacy & cookies (GDPR) ----------
+priv_e=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">← Home</a></nav>
+<h1>Privacy &amp; Cookies</h1>
+<div class="text prose">
+<p><b>vulkogaydarov.art</b> is an independent, non-commercial digital archive of the Bulgarian painter Vulko Gaydarov (1937–2009), maintained by his family.</p>
+<h2>What data is processed</h2>
+<ul>
+  <li><b>Essential technical security:</b> Cloudflare processes standard network requests for caching and security protection.</li>
+  <li><b>Analytics &amp; campaign measurement (consent only):</b> Analytics and attribution tools (Google Analytics 4, Meta Pixel / Conversions API via Cloudflare Zaraz) run only after explicit consent via the cookie banner. No marketing trackers load prior to consent.</li>
+  <li><b>Correspondence:</b> Emails sent to <a href="mailto:{EMAIL}">{EMAIL}</a> are used solely to reply and attribute archival contributions.</li>
+</ul>
+<h2>Manage consent &amp; contact</h2>
+<p>You may update or withdraw your cookie consent at any time:</p>
+<p><button type="button" class="btn alt" data-consent>Cookie Settings</button></p>
+<p>Privacy questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div>'''
+write('/en/privacy/',en_shell('/en/privacy/','Privacy & Cookies – Vulko Gaydarov','Data processing notice and cookie consent settings for the Vulko Gaydarov digital archive.',priv_e,og='/img/og/home.jpg',ld=[crumbs_en(('Home','/en/'),('Privacy & Cookies','/en/privacy/'))],active='/en/privacy/'),[],lastmod=src_lastmod('build_en.py'))
 
 def _print_card_en(pid):
     a=art_by_id.get(pid)

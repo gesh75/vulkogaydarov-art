@@ -364,11 +364,15 @@ document.addEventListener("click",e=>{
       },
       showNavigationControl:false,
       gestureSettingsMouse:{clickToZoom:true,dblClickToZoom:true,scrollToZoom:true},
-      gestureSettingsTouch:{pinchToZoom:true,dblClickToZoom:true},
+      gestureSettingsTouch:{pinchToZoom:true,dblClickToZoom:true,dragToPan:false},
       animationTime:0.4,
       maxZoomPixelRatio:1.0,
       minZoomImageRatio:0.85,
       visibilityRatio:0.8
+    });
+    viewer.addHandler("zoom",()=>{
+      const hz=viewer.viewport.getHomeZoom();
+      viewer.gestureSettingsTouch.dragToPan=viewer.viewport.getZoom()>hz*1.02;
     });
   }).catch(()=>{
     const stg=m.querySelector("#dz-stage");
@@ -397,4 +401,25 @@ if($(".pf")){
 /* painting contextmenu & drag protection */
 document.addEventListener("contextmenu",e=>{const im=e.target.closest("img");if(im&&(im.currentSrc||im.src||"").includes("/img/a/"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{const im=e.target.closest("img");if(im&&(im.currentSrc||im.src||"").includes("/img/a/"))e.preventDefault()});
+
+/* Zaraz analytics & consent hooks (no-op until Cloudflare Zaraz is enabled) */
+const zTrack=(ev,props)=>{try{if(window.zaraz&&typeof window.zaraz.track==="function")window.zaraz.track(ev,props||{})}catch(_){}};
+const artMatch=location.pathname.match(/^\/(?:kartini|en\/paintings)\/(\d+)\/$/);
+if(artMatch)zTrack("ViewContent",{content_type:"artwork",content_ids:["VG-"+artMatch[1]],lang:EN?"en":"bg"});
+document.addEventListener("click",e=>{
+  const dzBtn=e.target.closest(".dz-open");
+  if(dzBtn&&artMatch)zTrack("ViewContent",{content_type:"artwork",content_ids:["VG-"+artMatch[1]],method:"deep_zoom"});
+  const mail=e.target.closest('a[href^="mailto:"]');
+  if(mail)zTrack("Contact",{method:"mailto",href:mail.getAttribute("href"),page:location.pathname});
+  const cta=e.target.closest('a[href*="/printove/"],a[href*="/en/prints/"],a[href*="/podkrepi/"],a[href*="/en/support/"]');
+  if(cta)zTrack("SelectContent",{target:cta.getAttribute("href"),page:location.pathname});
+  const cBtn=e.target.closest("[data-consent]");
+  if(cBtn){
+    try{
+      if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.show==="function")window.zaraz.consent.show();
+      else if(window.zaraz&&typeof window.zaraz.showConsentModal==="function")window.zaraz.showConsentModal();
+      else alert(L("Бисквитките за статистика все още не са активирани на сайта.","Analytics cookies are not currently active on this site."));
+    }catch(_){}
+  }
+});
 })();
