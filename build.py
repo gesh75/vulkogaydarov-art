@@ -248,10 +248,13 @@ def _protect_web_art(img_a_dir,cache_dir):
         res=list(ex_pool.map(_one,targets))
     print(f'Web art protection: {len(res)} files ({res.count("built")} processed, {res.count("cached")} cached)')
 _protect_web_art(D+'img/a/',R+'.web-img-cache/')
-for d in('assets','assets/fonts','assets/vendor'):os.makedirs(D+d,exist_ok=True)
+for d in('assets','assets/fonts','assets/vendor','docs'):os.makedirs(D+d,exist_ok=True)
 for f in os.listdir(R+'src/fonts'):shutil.copy(R+'src/fonts/'+f,D+'assets/fonts/'+f)
 if os.path.isdir(R+'src/vendor'):
     for f in os.listdir(R+'src/vendor'):shutil.copy(R+'src/vendor/'+f,D+'assets/vendor/'+f)
+if os.path.isdir(R+'assets-extra/docs'):
+    for f in os.listdir(R+'assets-extra/docs'):
+        if f.endswith('.pdf'):shutil.copy(R+'assets-extra/docs/'+f,D+'docs/'+f)
 def _min_css(s):
     s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
     s=re.sub(r'\s+',' ',s)
@@ -746,7 +749,8 @@ for k,i in enumerate(ITEMS):
     orig_rel=f'img/s/{i["id"]}-1-original.jpg'
     orig_l=f'<a class="btn alt" href="{imgv("/"+orig_rel)}" target="_blank" rel="noopener">Оригинален скан (необработен)</a>' if os.path.exists(D+orig_rel) else ''
     full_l=f'<a class="btn alt" href="{imgv("/img/s/"+i["id"]+"-1-full.webp")}" target="_blank" rel="noopener">Пълен размер (обработен)</a>'
-    scanlinks=f'<p class="scanlinks">{full_l} {orig_l}</p>'
+    pdf_l=f' <a class="btn alt" href="/docs/{E(i["pdf"])}" target="_blank" rel="noopener">Свали PDF</a>' if i.get('pdf') and os.path.exists(D+'docs/'+i['pdf']) else ''
+    scanlinks=f'<p class="scanlinks">{full_l} {orig_l}{pdf_l}</p>'
     body=f'''<nav class="crumb" aria-label="Пътека"><a href="/presa/">← Преса</a></nav><h1 class="doc">{E(i["title"])}</h1><p class="meta">{line}{(" · "+b_tag) if b_tag else ""}</p>
 <p class="tools2"><a class="btn" href="#text">Към текста ↓</a> <span class="hintline">Натиснете страница за голям мащаб; в прегледа – колелце/щипване за увеличение, влачене за придвижване.</span></p>
 <div class="scans">{sc}</div>{scanlinks}{credit_bg(i)}<article class="text" id="text"><div class="tbar"><b>Текст</b><span><button type="button" data-fs="-1" aria-label="A−, по-дребен шрифт">A−</button><button type="button" data-fs="1" aria-label="A+, по-едър шрифт">A+</button></span></div>{note}{ed}{html_body}{metah}{qnote}</article>
@@ -969,7 +973,7 @@ write('/kritici/',shell('/kritici/','Критиците за Вълко Гайд
 print('kritici',len(_ga),'authors',nq,'quotes')
 
 # ---------- archive photos (B/W photos of works not otherwise preserved + portrait 0396) ----------
-ARHP=[('haiduti-1969',1603,2265),('haiduti-1969-grab',1459,2022),('vulko-pred-kompoziciya',2560,1920),('hg-invite-1987',650,512),('hg-old-gallery',1600,901),('hg-opening-group',1600,901),('hg-opening-students',1600,901),('hg-poster-2006-a',901,1600),('hg-poster-2006-b',901,1600),('hg-poster-2017',1617,2400)]
+ARHP=[('haiduti-1969',1603,2265),('haiduti-1969-grab',1459,2022),('vulko-pred-kompoziciya',2560,1920),('hg-invite-1987',650,512),('hg-old-gallery',1600,901),('hg-opening-group',1600,901),('hg-opening-students',1600,901),('hg-poster-2006-a',901,1600),('hg-poster-2006-b',901,1600),('hg-poster-2017',1617,2400),('hg-smolyan-suzdal-broshura',805,1670)]
 def arhfig(k,cap,alt,lazy=True):
     w,h=next((w,h) for k_,w,h in ARHP if k_==k)
     return f'<figure class="arhf"><a class="pg" href="{imgv("/img/arh/"+k+"-full.webp")}" data-vz data-grp="arh" data-full="{imgv("/img/arh/"+k+"-full.webp")}" data-cap="{E(alt)}"><img src="{imgv("/img/arh/"+k+"-900.webp")}" width="{w}" height="{h}" alt="{E(alt)}" {"loading=lazy" if lazy else ""} decoding="async"></a><figcaption>{cap}</figcaption></figure>'
@@ -982,7 +986,8 @@ ARH_BG=[('haiduti-1969','<b>„Хайдути“</b>, 1969. Фигурална �
 ('hg-invite-1987','<b>Покана за самостоятелна изложба живопис на Вълко Гайдаров</b> – откриване 31 юли 1987 г., 18 часа, Зала на Окръжна художествена галерия – Смолян. Източник: Художествена галерия – Смолян.','Покана за самостоятелна изложба живопис на Вълко Гайдаров, 31 юли 1987 г., Смолян'),
 ('hg-poster-2006-a','<b>Плакат (вариант I)</b> – Изложба живопис, Вълко Гайдаров, 28 март – 14 април 2006 г., зала „Петър Стайков“ – Смолян. Източник: Художествена галерия – Смолян.','Плакат за изложба живопис на Вълко Гайдаров, 28 март – 14 април 2006 г., зала „Петър Стайков“'),
 ('hg-poster-2006-b','<b>Плакат (вариант II)</b> – Изложба живопис, Вълко Гайдаров, 28 март – 14 април 2006 г., зала „Петър Стайков“ – Смолян. Източник: Художествена галерия – Смолян.','Втори плакат за изложба живопис на Вълко Гайдаров, 28 март – 14 април 2006 г., Смолян'),
-('hg-poster-2017','<b>Юбилеен плакат „80 години от рождението на художника“</b> – откриване 9 ноември 2017 г., зала № 6, Художествена галерия – Смолян. Източник: Художествена галерия – Смолян.','Плакат за юбилейна изложба „80 години от рождението на Вълко Гайдаров“, 9 ноември 2017 г., ХГ – Смолян')]
+('hg-poster-2017','<b>Юбилеен плакат „80 години от рождението на художника“</b> – откриване 9 ноември 2017 г., зала № 6, Художествена галерия – Смолян. Източник: Художествена галерия – Смолян.','Плакат за юбилейна изложба „80 години от рождението на Вълко Гайдаров“, 9 ноември 2017 г., ХГ – Смолян'),
+('hg-smolyan-suzdal-broshura','<b>Дипляна на Окръжна художествена галерия – Смолян</b> с репродукция на „Суздал“ (<a href="/kartini/0270/">№ 0270</a>) и текст на немски език, подписан от Вълко Гайдаров. Източник: РБ „Николай Вранчев“ – Смолян.','Дипляна на ОХГ – Смолян с „Суздал“ и текст от Вълко Гайдаров')]
 p396_arhf=(f'<figure class="arhf"><a class="pg" href="{ai(p396,"full")}" data-vz data-grp="arh" data-full="{ai(p396,"full")}" data-cap="Вълко Гайдаров – портретна фотография"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Снимка на художника Вълко Гайдаров от семейния архив" loading="lazy" decoding="async"></a><figcaption>Портретна фотография на Вълко Гайдаров. Снимка от семейния архив (<a href="/kartini/0396/">страница на снимката</a>).</figcaption></figure>' if p396 else '')
 arb='<h1>Архивни снимки, покани и плакати</h1><p class="sub">Фотографии на художника, изложбени покани и плакати от семейния архив и от фонда на Художествена галерия – Смолян. Натиснете изображение за голям мащаб.</p><div class="arhg">'+''.join(arhfig(k,c,a,lazy=(n>0)) for n,(k,c,a) in enumerate(ARH_BG))+p396_arhf+'</div><p class="credit">Източници: <b>Семеен архив</b> и <b>Художествена галерия – Смолян</b>. Вижте и <a href="/kartini/galeriya-smolyan/">картините във фонда на ХГ – Смолян →</a></p>'
 write('/arhivni-snimki/',shell('/arhivni-snimki/','Архивни снимки – творби и фотографии на Вълко Гайдаров','Черно-бели снимки от семейния архив на творби на Вълко Гайдаров, които не са запазени по друг начин: композицията „Хайдути“ (1969) и портретна фотография.',arb,og='/img/og/home.jpg',ld=[crumbs(('Начало','/'),('Архивни снимки','/arhivni-snimki/'))],active='/arhivni-snimki/'),[SITE+imgv('/img/arh/haiduti-1969-full.webp')],lastmod=src_lastmod('build.py'))

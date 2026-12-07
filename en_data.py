@@ -448,6 +448,8 @@ PRESS.update({
     'rb-smolyan-138': 'Scars of Fire (book cover; painting by Vulko Gaydarov)',
     'rb-smolyan-139': 'Painter Vulko Gaydarov Presented at the Petar Pironkov Museum-Gallery',
     'rb-smolyan-140': 'In the Shadow of Yuzenitsa (book cover; painting by Vulko Gaydarov)',
+    'rb-smolyan-141': 'Invitation to the 70th-Anniversary Retrospective Painting Exhibition of Vulko Gaydarov (2007)',
+    'rb-smolyan-142': 'Vulko Gaydarov — Painting (6-page brochure with 12 reproductions)',
 })
 
 PUB_OVR.update({
@@ -459,4 +461,6 @@ PUB_OVR.update({
     'rb-smolyan-136': 'Elena Yakimova, “To Touch the Invisible” (Da dokosnesh nevidimoto), 2018',
     'rb-smolyan-138': 'Georgi Grivnev, “Scars of Fire” (Belezi ot ogan), 2022',
     'rb-smolyan-140': 'Georgi Grivnev, “In the Shadow of Yuzenitsa” (V syankata na Yuzenitsa)',
+    'rb-smolyan-141': 'Exhibition Invitation, Art Gallery – Smolyan, 15 May 2007',
+    'rb-smolyan-142': 'Brochure “Vulko Gaydarov — Painting” (undated)',
 })
