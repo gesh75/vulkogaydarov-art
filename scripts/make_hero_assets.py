@@ -2,8 +2,8 @@
 """Generate homepage featured-work derivatives (hero + og detail) and, optionally, music.
 
 Rotation (e.g. January 2027 anniversary portrait) -- 3 steps:
-  1. Edit data/featured.json: work_id, display_title {bg,en}, focus_x_pct/focus_y_pct
-     (focus = the detail the Ken Burns zoom starts from, in % of the painting).
+  1. Edit data/featured.json works[] (order = homepage rotation order): work_id,
+     display_title {bg,en}, focus_x_pct/focus_y_pct (og crop focal point, % of painting).
   2. Run:  python3 scripts/make_hero_assets.py [--width 2000] [--focus-x N --focus-y N]
      (add --audio only when the music file must be (re)created).
   3. Mirror the same focus percentages + scale stops in src/style.css @keyframes featkb,
@@ -96,12 +96,16 @@ def main():
 
     cfg_path = os.path.join(ROOT, 'data/featured.json')
     cfg = json.load(open(cfg_path)) if os.path.exists(cfg_path) else {}
-    work = a.work_id or cfg.get('work_id', '')
+    works = cfg.get('works') or ([cfg] if cfg.get('work_id') else [])
+    work = a.work_id or (works[0].get('work_id', '') if works else '')
+    entry = next((w for w in works if w.get('work_id') == work), None)
+    if entry is None:
+        entry = {'work_id': work}; works.append(entry)
     if not work:
         sys.exit('ERROR: no work_id given and none in data/featured.json')
     num = work[1:] if work.startswith('p') else work
-    fx = a.focus_x if a.focus_x is not None else int(cfg.get('focus_x_pct', 50))
-    fy = a.focus_y if a.focus_y is not None else int(cfg.get('focus_y_pct', 50))
+    fx = a.focus_x if a.focus_x is not None else int(entry.get('focus_x_pct', cfg.get('focus_x_pct', 50)))
+    fy = a.focus_y if a.focus_y is not None else int(entry.get('focus_y_pct', cfg.get('focus_y_pct', 50)))
 
     master = None
     for cand in (f'assets-extra/img/a/{num}-full.webp', f'assets-base/img/a/{num}-full.webp'):
@@ -133,10 +137,12 @@ def main():
         make_audio()
 
     if not a.no_config_update:
-        cfg.update({'work_id': work, 'focus_x_pct': fx, 'focus_y_pct': fy,
+        entry.update({'work_id': work, 'focus_x_pct': fx, 'focus_y_pct': fy,
                     'hero_img': f'/img/hero/{num}-hero.webp',
                     'hero_width': hero.size[0], 'hero_height': hero.size[1],
                     'og_img': f'/img/og/hero-{num}.jpg'})
+        cfg['works'] = works
+        cfg.setdefault('og_img', works[0].get('og_img', ''))
         json.dump(cfg, open(cfg_path, 'w'), ensure_ascii=False, indent=2)
         print(f'updated data/featured.json (work {work}, focus {fx}%/{fy}%, hero {hero.size[0]}x{hero.size[1]})')
     print('DONE — next: mirror focus in @keyframes featkb (src/style.css), launch-build + validate.')

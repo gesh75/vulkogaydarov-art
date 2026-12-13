@@ -1,16 +1,86 @@
 {
-  "work_id": "p9019",
-  "display_title": {
-    "bg": "Родопска есен (III)",
-    "en": "Rhodope Autumn (III)"
-  },
-  "focus_x_pct": 58,
-  "focus_y_pct": 47,
-  "hero_img": "/img/hero/9019-hero.webp",
-  "hero_width": 2000,
-  "hero_height": 1583,
   "og_img": "/img/og/hero-9019.jpg",
   "audio_src": "src/audio/gymnopedie-no1.mp3",
   "audio_credit": "Ерик Сати — Gymnopédie No. 1 (1888), обществен домейн; запис: Michael Laucke, Wikimedia Commons (public domain)",
-  "audio_credit_en": "Erik Satie — Gymnopédie No. 1 (1888), public domain; recording by Michael Laucke via Wikimedia Commons (public domain)"
+  "audio_credit_en": "Erik Satie — Gymnopédie No. 1 (1888), public domain; recording by Michael Laucke via Wikimedia Commons (public domain)",
+  "works": [
+    {
+      "work_id": "p9019",
+      "display_title": {
+        "bg": "Родопска есен (III)",
+        "en": "Rhodope Autumn (III)"
+      },
+      "focus_x_pct": 58,
+      "focus_y_pct": 47,
+      "hero_img": "/img/hero/9019-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1583,
+      "og_img": "/img/og/hero-9019.jpg"
+    },
+    {
+      "work_id": "p9890",
+      "display_title": {
+        "bg": "Есенен пейзаж с къща на хълма",
+        "en": "Autumn Landscape with a House on a Hill"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9890-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1494,
+      "og_img": "/img/og/hero-9890.jpg"
+    },
+    {
+      "work_id": "p9891",
+      "display_title": {
+        "bg": "Есенен пейзаж под лилаво небе",
+        "en": "Autumn Landscape under a Purple Sky"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9891-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1682,
+      "og_img": "/img/og/hero-9891.jpg"
+    },
+    {
+      "work_id": "p9892",
+      "display_title": {
+        "bg": "Зелени хълмове с къщи",
+        "en": "Green Hills with Houses"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9892-hero.webp",
+      "hero_width": 1721,
+      "hero_height": 1230,
+      "og_img": "/img/og/hero-9892.jpg"
+    },
+    {
+      "work_id": "p9893",
+      "display_title": {
+        "bg": "Улица с червени покриви",
+        "en": "Street with Red Roofs"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9893-hero.webp",
+      "hero_width": 1552,
+      "hero_height": 1249,
+      "og_img": "/img/og/hero-9893.jpg"
+    },
+    {
+      "work_id": "p9894",
+      "display_title": {
+        "bg": "Мъгливо поле с дървета",
+        "en": "Misty Field with Trees"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9894-hero.webp",
+      "hero_width": 1985,
+      "hero_height": 1474,
+      "og_img": "/img/og/hero-9894.jpg"
+    }
+  ]
 }

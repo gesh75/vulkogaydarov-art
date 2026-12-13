@@ -95,6 +95,16 @@ button.btn{font-family:Inter,sans-serif}
 .feat-meta{margin:0;color:var(--muted)}
 .feat-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 0 auto}
 .feat-music{touch-action:manipulation}
+.feat-slide{display:none}
+.feat-slide.on{display:block;animation:featfade .6s ease}
+@keyframes featfade{from{opacity:0}to{opacity:1}}
+.feat-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.feat-dot{width:36px;height:36px;border:0;background:none;position:relative;cursor:pointer;padding:0}
+.feat-dot::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--glow)}
+.feat-dot.on::after{background:var(--glow)}
+.feat-arrow{min-width:44px;min-height:40px;font-size:20px;line-height:1.2}
+.feat-ctrl .feat-music{margin-left:auto}
+
 .feat-credit{flex-basis:100%;font-size:12px;color:var(--muted)}
 .cat-badge.feat{background:var(--glow);color:var(--wall);border-color:var(--glow)}
 @media(max-width:900px){.feat-hero .wrap{padding:0 18px}.feat-media{max-height:none}.feat-acts{margin-left:0}}
@@ -342,7 +352,8 @@ footer b{font-weight:600}
   nav#site-nav.open{display:flex}
   nav#site-nav>a,.nav-more{padding:12px 0;font-size:15px;border-bottom:1px solid var(--line);text-align:left;width:100%}
   .dark-page nav#site-nav>a,.dark-page .nav-more{border-color:#3a342b}
-  .nav-sub{position:static;display:block;box-shadow:none;border:0;border-left:2px solid var(--accent);margin:4px 0 8px 6px;padding:0 0 0 12px;background:transparent}
+  .nav-sub{position:static;display:none;box-shadow:none;border:0;border-left:2px solid var(--accent);margin:4px 0 8px 6px;padding:0 0 0 12px;background:transparent}
+  .nav-drop.open .nav-sub{display:block}
   .dark-page .nav-sub{background:transparent;border-color:var(--glow)}
   .nav-sub a{padding:8px 4px;font-size:14.5px}
   .wall-hero{padding:32px 18px 42px;min-height:0}

@@ -2,32 +2,40 @@
 const EN=document.documentElement.lang==="en",L=(b,e)=>EN?e:b;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* Ken Burns via Web Animations API (CSS animation remains as no-JS fallback).
-   JS path avoids the CSS-animation paint path that stalls on some mobile WebKit builds. */
+/* Ken Burns + featured rotation via Web Animations API (CSS animation remains as no-JS fallback). */
 (function(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const drive=(sel,frames,dur)=>{
-    const el=document.querySelector(sel);
-    if(!el||typeof el.animate!=="function")return;
-    el.style.animation="none";el.style.webkitAnimation="none";
-    el.animate(frames,{duration:dur,iterations:Infinity,easing:"ease-in-out",fill:"both"});
-  };
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const F=(transform,offset)=>({transform,offset,easing:"ease-in-out"});
-  drive(".hf-zoom",[
-    F("translate(0%,0%) scale(1)",0),
-    F("translate(11.6%,16%) scale(1.45)",0.35),
-    F("translate(11.4%,15.6%) scale(1.42)",0.68),
-    F("translate(0%,0%) scale(1)",1)],27000);
-  drive(".feat-zoom",[
-    F("translate(0%,0%) scale(1)",0),
-    F("translate(-19.2%,7.2%) scale(2.4)",0.16),
-    F("translate(-18.4%,6.9%) scale(2.3)",0.26),
-    F("translate(87.4%,41.4%) scale(2.3)",0.38),
-    F("translate(82.8%,39.2%) scale(2.18)",0.48),
-    F("translate(-82.8%,-55.2%) scale(2.3)",0.62),
-    F("translate(-78.5%,-52.3%) scale(2.18)",0.74),
-    F("translate(-8.3%,3.1%) scale(1.04)",0.88),
-    F("translate(0%,0%) scale(1)",1)],36000);
+  const PORTRAIT=[F("translate(0%,0%) scale(1)",0),F("translate(11.6%,16%) scale(1.45)",0.35),F("translate(11.4%,15.6%) scale(1.42)",0.68),F("translate(0%,0%) scale(1)",1)];
+  const TOUR=[F("translate(0%,0%) scale(1)",0),F("translate(-19.2%,7.2%) scale(2.4)",0.16),F("translate(-18.4%,6.9%) scale(2.3)",0.26),F("translate(87.4%,41.4%) scale(2.3)",0.38),F("translate(82.8%,39.2%) scale(2.18)",0.48),F("translate(-82.8%,-55.2%) scale(2.3)",0.62),F("translate(-78.5%,-52.3%) scale(2.18)",0.74),F("translate(-8.3%,3.1%) scale(1.04)",0.88),F("translate(0%,0%) scale(1)",1)];
+  function driveEl(el,frames,dur){
+    if(!el||typeof el.animate!=="function")return null;
+    el.style.animation="none";el.style.webkitAnimation="none";
+    return el.animate(frames,{duration:dur,iterations:Infinity,easing:"ease-in-out",fill:"both"});
+  }
+  if(!reduced)driveEl(document.querySelector(".hf-zoom"),PORTRAIT,27000);
+  const slides=[...document.querySelectorAll(".feat-slide")];
+  if(!slides.length)return;
+  const dots=[...document.querySelectorAll(".feat-dot")];
+  let cur=0,timer=null,kbAnim=null;
+  function startKB(i){
+    if(kbAnim){kbAnim.cancel();kbAnim=null;}
+    if(reduced)return;
+    kbAnim=driveEl(slides[i].querySelector(".feat-zoom"),TOUR,36000);
+  }
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach((s,j)=>s.classList.toggle("on",j===cur));
+    dots.forEach((d,j)=>{d.classList.toggle("on",j===cur);d.setAttribute("aria-current",j===cur?"true":"false");});
+    startKB(cur);
+    if(timer)clearTimeout(timer);
+    if(!reduced&&slides.length>1)timer=setTimeout(()=>show(cur+1),18000);
+  }
+  dots.forEach((d,j)=>d.addEventListener("click",()=>show(j)));
+  const pv=document.querySelector("[data-feat-prev]"),nx=document.querySelector("[data-feat-next]");
+  if(pv)pv.addEventListener("click",()=>show(cur-1));
+  if(nx)nx.addEventListener("click",()=>show(cur+1));
+  show(0);
 })();
 
 /* legacy hash URLs from the prototype -> real pages */

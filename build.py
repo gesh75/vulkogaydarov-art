@@ -508,29 +508,49 @@ byid={i['id']:i for i in items}
 PAINTINGS=[a for a in art if a['technique']!='снимка']
 art_by_id={a['id']:a for a in art}
 featured_a=next((a for a in art if a.get('portrait')),None) or next(a for a in art if a['id']=='p0001')
-# ---------- featured work (homepage hero; rotate via data/featured.json) ----------
+# ---------- featured work rotation (homepage hero; works list in data/featured.json) ----------
 try:
     FEAT=json.load(open(R+'data/featured.json'))
 except Exception:
     FEAT={}
-feat_a=art_by_id.get(str(FEAT.get('work_id',''))) if FEAT.get('work_id') else None
-FEAT_OG=(FEAT.get('og_img') or '/img/og/home.jpg') if feat_a is not None else '/img/og/home.jpg'
+FEAT_WORKS=FEAT.get('works') or ([dict(FEAT)] if FEAT.get('work_id') else [])
+feat_a=None
+for _w in FEAT_WORKS:
+    _cand=art_by_id.get(str(_w.get('work_id','')))
+    if _cand is not None:
+        feat_a=_cand; break
+FEAT_OG=(FEAT.get('og_img') or (FEAT_WORKS[0].get('og_img') if FEAT_WORKS else '') or '/img/og/home.jpg') if feat_a is not None else '/img/og/home.jpg'
 _feat_audio_fn=os.path.basename(str(FEAT.get('audio_src','gymnopedie-no1.mp3')))
 _feat_audio_v=ver('assets/audio/'+_feat_audio_fn) if os.path.exists(D+'assets/audio/'+_feat_audio_fn) else ''
 def feat_hero_html(lang):
-    if feat_a is None:return ''
-    en=(lang=='en');a=feat_a;n=a['id'][1:]
-    path=f'/en/paintings/{n}/' if en else f'/kartini/{n}/'
-    title=(FEAT.get('display_title') or {}).get(lang) or a['title']
-    tech=(tech_en(a) if en else (a.get('technique','') if tech_known(a) else ''))
-    size=str(a.get('size_cm',''))
-    if en:size=size.replace('см','cm')
-    meta=' \u00b7 '.join(x for x in [tech,size,str(a['year']) if a.get('year') else ''] if x)
+    en=(lang=='en')
+    works=[]
+    for _w in FEAT_WORKS:
+        _a=art_by_id.get(str(_w.get('work_id','')))
+        if _a is not None and _w.get('hero_img'):works.append((_w,_a))
+    if not works:return ''
     kick='Featured work' if en else 'Избрана творба'
     cta='View up close \u2192' if en else 'Разгледай отблизо \u2192'
-    alt=en_alt(a) if en else art_alt(a)
-    _fw=int(FEAT.get('hero_width') or a['w']);_fh=int(FEAT.get('hero_height') or a['h'])
-    _fx=max(0,min(100,int(FEAT.get('focus_x_pct',50))));_fy=max(0,min(100,int(FEAT.get('focus_y_pct',50))))
+    slides=[];labels=[]
+    for i,(_w,a) in enumerate(works):
+        n=a['id'][1:];path=f'/en/paintings/{n}/' if en else f'/kartini/{n}/'
+        title=(_w.get('display_title') or {}).get(lang) or (title_en(a) if en else a['title'])
+        labels.append(title)
+        tech=(tech_en(a) if en else (a.get('technique','') if tech_known(a) else ''))
+        size=str(a.get('size_cm',''))
+        if en:size=size.replace('см','cm')
+        meta=' \u00b7 '.join(x for x in [tech,size,str(a['year']) if a.get('year') else ''] if x)
+        alt=en_alt(a) if en else art_alt(a)
+        _fw=int(_w.get('hero_width') or a['w']);_fh=int(_w.get('hero_height') or a['h'])
+        slides.append(
+          f'<div class="feat-slide{" on" if i==0 else ""}" data-title="{E(title)}">'
+          f'<a class="feat-media" href="{path}"><span class="feat-zoom"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(_w["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></span></a>'
+          f'<div class="feat-cap"><span class="kick">{E(kick)}</span><h2><a href="{path}">{E(title)}</a></h2>'
+          +(f'<p class="feat-meta">{E(meta)}</p>' if meta else '')
+          +f'<p class="feat-acts"><a class="btn" href="{path}">{cta}</a></p></div></div>')
+    dots=''.join(f'<button type="button" class="feat-dot{" on" if i==0 else ""}" data-i="{i}" aria-label="{E(labels[i])}"></button>' for i in range(len(works)))
+    prev_l='Previous work' if en else 'Предишна творба';next_l='Next work' if en else 'Следваща творба'
+    nav=(f'<div class="feat-ctrl"><button type="button" class="btn alt feat-arrow" data-feat-prev aria-label="{prev_l}">&#8249;</button>{dots}<button type="button" class="btn alt feat-arrow" data-feat-next aria-label="{next_l}">&#8250;</button>')
     audio_html=''
     if _feat_audio_v:
         credit=str(FEAT.get('audio_credit_en' if en else 'audio_credit',''))
@@ -538,12 +558,10 @@ def feat_hero_html(lang):
         audio_html=(f'<button type="button" class="btn alt feat-music" data-feat-music aria-pressed="false">{btn_label}</button>'
             f'<audio data-feat-audio preload="none" loop src="/assets/audio/{_feat_audio_fn}?v={_feat_audio_v}"></audio>'
             +(f'<span class="feat-credit">{E(credit)}</span>' if credit else ''))
-    return (f'<section class="feat-hero" aria-label="{E(kick)}"><div class="wrap">'
-        f'<a class="feat-media" href="{path}"><span class="feat-zoom"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(FEAT["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></span></a>'
-        f'<div class="feat-cap"><span class="kick">{E(kick)}</span><h2><a href="{path}">{E(title)}</a></h2>'
-        f'<p class="feat-meta">{E(meta)}</p>'
-        f'<p class="feat-acts"><a class="btn" href="{path}">{cta}</a>{audio_html}</p></div></div></section>')
-feat_bio_bg=(f'<p><b>Избрана творба:</b> <a href="/kartini/{feat_a["id"][1:]}/">\u201e{E((FEAT.get("display_title") or {}).get("bg") or feat_a["title"])}\u201c</a> \u2014 разгледайте я отблизо с детайлен преглед (deep zoom) на страницата на творбата.</p>' if feat_a is not None else '')
+    nav=nav+audio_html+'</div>'
+    return (f'<section class="feat-hero" aria-label="{E(kick)}"><div class="wrap"><div class="feat-slides">'
+        +''.join(slides)+f'</div>{nav}</div></section>')
+feat_bio_bg=(f'<p><b>Избрана творба:</b> <a href="/kartini/{feat_a["id"][1:]}/">\u201e{E((FEAT_WORKS[0].get("display_title") or {}).get("bg") or feat_a["title"])}\u201c</a> \u2014 разгледайте я отблизо с детайлен преглед (deep zoom) на страницата на творбата.</p>' if feat_a is not None else '')
 NP=len(PAINTINGS)
 
 # ---------- Bozhkov key quote (verbatim from rb-smolyan-46) ----------
