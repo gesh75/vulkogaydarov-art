@@ -1,6 +1,7 @@
 # English translations for the Vulko Gaydarov archive (translation only; no new facts).
 # Keys are the Bulgarian source strings/ids, so Bulgarian edits that have no translation fall back visibly (build prints MISSING-EN).
 TITLES={
+'Есенен пейзаж с къща на хълма':'Autumn Landscape with a House on a Hill','Есенен пейзаж под лилаво небе':'Autumn Landscape under a Purple Sky','Зелени хълмове с къщи':'Green Hills with Houses','Улица с червени покриви':'Street with Red Roofs','Мъгливо поле с дървета':'Misty Field with Trees',
 'Есенна мъгла край Девин':'Autumn Mist near Devin','Скали край Триград':'Rocks near Trigrad','Цветя в кана':'Flowers in a Jug','Родопска ливада':'Rhodope Meadow',
 'Лято в Родопите II':'Summer in the Rhodopes II','Здрач край Смолян':'Dusk near Smolyan','Цветя в червена ваза':'Flowers in a Red Vase','Планина край Батак':'Mountain near Batak',
 'Пейзаж от Средногорци':'Landscape from Srednogortsi','Село в Родопите III':'Village in the Rhodopes III','Сини хълмове край Смолян':'Blue Hills near Smolyan','Кипариси':'Cypresses',
@@ -466,3 +467,8 @@ PUB_OVR.update({
     'rb-smolyan-141': 'Exhibition Invitation, Art Gallery – Smolyan, 15 May 2007',
     'rb-smolyan-142': 'Brochure “Vulko Gaydarov — Painting” (undated)',
 })
+
+NOTES.update({
+"Снимката е от семейния архив (декември 2026). Обработена е само с кроп до самото платно и изправяне на перспективата, без тонална намеса. Заглавието е работно, по мотива.":"Photograph from the family archive (December 2026). Processed only by cropping to the canvas itself and straightening the perspective, with no tonal intervention. The title is a working title, by motif.",
+"Снимката е от семейния архив (декември 2026). Обработена е само с кроп до самото платно и изправяне на перспективата, без тонална намеса. Заглавието е работно, по мотива. Долу вляво на платното се чете датата „9.09.07“.":"Photograph from the family archive (December 2026). Processed only by cropping to the canvas itself and straightening the perspective, with no tonal intervention. The title is a working title, by motif. The date \"9.09.07\" is legible at the lower left of the canvas.",
+"Снимката е от семейния архив (декември 2026). Обработена е само с кроп до самото платно и изправяне на перспективата, без тонална намеса. Заглавието е работно, по мотива. Долу вдясно до подписа на платното се чете „08“; годината е по подписа.":"Photograph from the family archive (December 2026). Processed only by cropping to the canvas itself and straightening the perspective, with no tonal intervention. The title is a working title, by motif. The signature at the lower right reads \"08\"; the year is taken from the signature."})
