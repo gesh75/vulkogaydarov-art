@@ -539,7 +539,7 @@ def feat_hero_html(lang):
             f'<audio data-feat-audio preload="none" loop src="/assets/audio/{_feat_audio_fn}?v={_feat_audio_v}"></audio>'
             +(f'<span class="feat-credit">{E(credit)}</span>' if credit else ''))
     return (f'<section class="feat-hero" aria-label="{E(kick)}"><div class="wrap">'
-        f'<a class="feat-media" href="{path}" style="--fx:{_fx}%;--fy:{_fy}%"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(FEAT["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></a>'
+        f'<a class="feat-media" href="{path}"><span class="feat-zoom"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(FEAT["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></span></a>'
         f'<div class="feat-cap"><span class="kick">{E(kick)}</span><h2><a href="{path}">{E(title)}</a></h2>'
         f'<p class="feat-meta">{E(meta)}</p>'
         f'<p class="feat-acts"><a class="btn" href="{path}">{cta}</a>{audio_html}</p></div></div></section>')
@@ -595,7 +595,7 @@ curated_art=[art_by_id[cid] for cid in CURATED_IDS if cid in art_by_id]
 hero=f'''<section class="wall-hero"><div class="wrap"><div class="ht"><div class="kick">Дигитален архив</div><h1>Вълко Гайдаров</h1><p class="years">27 януари 1937, Девин – 7 февруари 2009, София</p><p class="lede">Майстор на родопския пейзаж и акварела, възпитаник на проф. Ненко Балкански в Художествената академия (1964). Свързан с Художествената галерия – Смолян от основаването ѝ през 1964 г. — неин уредник от 1964 г. и дългогодишен директор до 2003 г. Пълен дигитален архив на картините му и публикациите за него ({RANGE}).</p>
 <div class="stats"><div><b>{NP}</b><span>картини</span></div><div><b>{len(items)}</b><span>статии и документи</span></div><div><b>{RANGE}</b><span>публикации</span></div></div>
 <a class="btn" href="/kartini/">Разгледай картините</a><a class="btn alt" href="/biografiya/">Биография</a>{SOCIAL}</div>
-<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f};--pfx:42%;--pfy:39%"><span class="hf-frame"><img class="hf-kb" src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" draggable="false" fetchpriority="high"></span><span>{E(strip_roman(f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
+<a class="hf" href="/kartini/{f["id"][1:]}/" style="--ar:{f["w"]/f["h"]:.3f};--pfx:42%;--pfy:39%"><span class="hf-frame"><span class="hf-zoom"><img src="{ai(f,1000)}" srcset="{ai(f,1000)} 1000w,{ai(f,'full')} 1200w" sizes="(max-width:900px) 92vw,560px" width="{f["w"]}" height="{f["h"]}" alt="{E(art_alt(f))}" draggable="false" fetchpriority="high"></span></span><span>{E(strip_roman(f["title"]))}{(" · "+E(f["technique"])) if f["technique"] else ""}</span></a></div></section>'''
 
 def theme_card(href,img_id,kick,title,desc):
     im=art_by_id.get(img_id)
