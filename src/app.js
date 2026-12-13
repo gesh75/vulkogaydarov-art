@@ -85,7 +85,7 @@ if(gfBar&&ggrid){
     if(!parts.length&&!title.includes(numTag))parts.push((EN?"No. ":"№ ")+it.n);
     const sub=parts.length?`<i>${esc(parts.join(" · "))}</i>`:"";
     const alt=EN?(tech?`“${title}” – ${tech}, Vulko Gaydarov`:`“${title}”, Vulko Gaydarov`):(tech?`„${title}“ – ${tech}, Вълко Гайдаров`:`„${title}“, Вълко Гайдаров`);
-    return `<figure data-t="${esc(it.tb)}" data-g="${esc(it.g)}" style="--ar:${(it.w/it.h).toFixed(3)}"><a class="lq" href="${href}"><img src="${it.s4}" srcset="${it.s4} 480w,${it.s1} 1000w" sizes="(max-width:600px) 90vw,(max-width:1100px) 33vw,300px" width="${it.w}" height="${it.h}" alt="${esc(alt)}" draggable="false" loading="lazy" decoding="async"></a><figcaption>${esc(title)}${sub}</figcaption></figure>`;
+    return `<figure data-t="${esc(it.tb)}" data-g="${esc(it.g)}" style="--ar:${(it.w/it.h).toFixed(3)}"><a class="lq" href="${href}"><img src="${it.s4}" srcset="${it.s4} 480w,${it.s1} 1000w" sizes="(max-width:600px) 90vw,(max-width:1100px) 33vw,300px" width="${it.w}" height="${it.h}" alt="${esc(alt)}" draggable="false" loading="lazy" decoding="async"></a><figcaption>${it.feat?`<span class="cat-badge feat">${EN?"Featured":"Избрана"}</span>`:""}${esc(title)}${sub}</figcaption></figure>`;
   };
   const renderG=()=>{
     syncUrl();
@@ -103,6 +103,7 @@ if(gfBar&&ggrid){
       });
       if(st.sort==="conf")rows.sort((a,b)=>(b.it.st-a.it.st)||(a.idx-b.idx));
       else if(st.sort==="az")rows.sort((a,b)=>(EN?a.it.te:a.it.t).localeCompare(EN?b.it.te:b.it.t,EN?"en":"bg"));
+      if(st.g==="landscape"&&st.sort==="cat")rows.sort((a,b)=>(b.it.feat-a.it.feat)||(a.idx-b.idx));
       const total=rows.length,shown=Math.min(total,st.limit);
       ggrid.innerHTML=total?rows.slice(0,shown).map(({it})=>figHtml(it)).join(""):`<p class="nores">${L("Няма намерени творби по избраните критерии.","No works match the selected filters.")}</p>`;
       markLq(ggrid);
@@ -140,6 +141,15 @@ if(gfBar&&ggrid){
   if(sp0.get("q")&&gq){gq.value=sp0.get("q");st.q=gq.value;if(st.q)needRender=true}
   if(needRender)renderG();
 }
+
+/* featured-work music toggle (off by default; user gesture only) */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-feat-music]");if(!b)return;
+  const au=b.parentElement&&b.parentElement.querySelector("[data-feat-audio]");if(!au)return;
+  const on=b.getAttribute("aria-pressed")==="true";
+  if(on){au.pause();b.setAttribute("aria-pressed","false");b.textContent=EN?"\u266a Music: off":"\u266a Музика: изключена"}
+  else{const p=au.play();if(p&&p.catch)p.catch(()=>{});b.setAttribute("aria-pressed","true");b.textContent=EN?"\u266a Music: on":"\u266a Музика: включена"}
+});
 
 /* timeline filters */
 document.addEventListener("click",e=>{

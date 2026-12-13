@@ -1,0 +1,16 @@
+{
+  "work_id": "p9019",
+  "display_title": {
+    "bg": "Родопска есен (III)",
+    "en": "Rhodope Autumn (III)"
+  },
+  "focus_x_pct": 58,
+  "focus_y_pct": 47,
+  "hero_img": "/img/hero/9019-hero.webp",
+  "hero_width": 1600,
+  "hero_height": 1266,
+  "og_img": "/img/og/hero-9019.jpg",
+  "audio_src": "src/audio/gymnopedie-no1.mp3",
+  "audio_credit": "Ерик Сати — Gymnopédie No. 1 (1888), обществен домейн; запис: Michael Laucke, Wikimedia Commons (public domain)",
+  "audio_credit_en": "Erik Satie — Gymnopédie No. 1 (1888), public domain; recording by Michael Laucke via Wikimedia Commons (public domain)"
+}

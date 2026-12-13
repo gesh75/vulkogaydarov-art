@@ -78,6 +78,21 @@ button.btn{font-family:Inter,sans-serif}
 .hf span{display:block;font:13px Inter,sans-serif;margin-top:12px;text-align:right}
 .social{margin:16px 0 0;font:500 14.5px Inter,sans-serif}.social a{color:inherit}.wall-hero .social a{color:#f3ead9}
 
+.feat-hero{padding:34px 0 10px}
+.feat-hero .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.feat-media{display:block;overflow:hidden;border-radius:2px;box-shadow:0 24px 50px rgba(0,0,0,.35);--fx:58%;--fy:47%}
+.feat-media img{width:100%;height:auto;aspect-ratio:2400/1899;max-height:560px;object-fit:cover;display:block;transform-origin:var(--fx) var(--fy);animation:featkb 26s ease-in-out infinite}
+@keyframes featkb{0%{transform:scale(1.55)}38%{transform:scale(1.03)}72%{transform:scale(1)}100%{transform:scale(1.55)}}
+.feat-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:18px}
+.feat-cap .kick{flex-basis:100%}
+.feat-cap h2{margin:0;font-size:30px}
+.feat-cap h2 a{color:inherit;text-decoration:none}
+.feat-meta{margin:0;color:var(--muted)}
+.feat-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 0 auto}
+.feat-credit{flex-basis:100%;font-size:12px;color:var(--muted)}
+.cat-badge.feat{background:var(--glow);color:var(--wall);border-color:var(--glow)}
+@media(max-width:900px){.feat-hero .wrap{padding:0 18px}.feat-media img{max-height:none}.feat-acts{margin-left:0}}
+
 /* ===== Key quote ===== */
 .keyq{max-width:860px;margin:44px auto 48px;padding:38px 28px 26px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
 .keyq::before{content:"“";position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 14px;font:600 58px/.65 "Cormorant Garamond",Georgia,serif;height:36px;color:var(--accent);pointer-events:none;z-index:0}

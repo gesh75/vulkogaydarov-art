@@ -161,13 +161,15 @@ def en_alt(a):
     if a.get('year'):bits.append(str(a['year']))
     return f'“{te}” – {", ".join(bits)} by Bulgarian painter Vulko Gaydarov (1937–2009), Cat. No. VG-{a["id"][1:]}'
 
-def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px',uniform_badge=False):
+def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300px',uniform_badge=False,feat=False):
     n=a['id'][1:]
     te=title_en(a)
     sub_parts=[]
     if tech_known(a):sub_parts.append(tech_en(a))
     if a['year']:sub_parts.append(str(a['year']))
-    if uniform_badge:
+    if feat:
+        sub_html=f'<i><span class="cat-badge feat">Featured</span>{(" \u00b7 "+E(" \u00b7 ".join(sub_parts))) if sub_parts else ""}</i>'
+    elif uniform_badge:
         badge=f'<span class="cat-badge">No. {n}</span>'
         sub_html=f'<i>{badge}{(" · "+E(" · ".join(sub_parts))) if sub_parts else ""}</i>'
     else:
@@ -202,14 +204,14 @@ themes_en=('<div class="sec-head"><h2>Curated Themes</h2></div><div class="theme
     +'</div>')
 
 collectors_call_en=f'<aside class="collectors-call" aria-label="Open call for private collectors"><div><span class="kick">Private Collections</span><p>Own a painting by Vulko Gaydarov? Send a photograph and dimensions to <a href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">{EMAIL}</a> to include it in the digital catalogue (with an option for anonymity).</p></div><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote("Painting in Private Collection – Vulko Gaydarov")}">Send photo →</a></aside>'
-body=(jub_bar_en+keyquote_en()
+body=(feat_hero_html('en')+jub_bar_en+keyquote_en()
  +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a,uniform_badge=True) for a in curated_art)}</div>'
  +themes_en
  +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>'
  +collectors_call_en)
 ldn=dict(PERSON_EN)
 web_en={"@context":"https://schema.org","@type":"WebSite","name":ENSITE,"url":SITE+"/en/","inLanguage":"en","about":{"@id":PERSON_ID},"potentialAction":{"@type":"SearchAction","target":SITE+"/en/search/?q={search_term_string}","query-input":"required name=search_term_string"}}
-write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive of paintings and press',f'Digital archive of the Bulgarian painter Vulko Gaydarov (Devin 1937 – Sofia 2009): paintings, press from {min(YRS)} to {max(YRS)}, biography and films.',body,ld=[ldn,web_en],hero=hero_en,active='/x'),[SITE+ai(f,'full')],lastmod=src_lastmod('build_en.py','data/paintings.json','data/items.json'))
+write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive of paintings and press',f'Digital archive of the Bulgarian painter Vulko Gaydarov (Devin 1937 – Sofia 2009): paintings, press from {min(YRS)} to {max(YRS)}, biography and films.',body,og=FEAT_OG,ld=[ldn,web_en],hero=hero_en,active='/x'),[SITE+ai(f,'full')],lastmod=src_lastmod('build_en.py','data/paintings.json','data/items.json','data/featured.json'))
 
 # ---------- EN gallery ----------
 genre_labels_en=[('landscape','Landscapes'),('drawing','Drawings'),('portrait','Portraits'),('still-life','Still Lifes')]
@@ -245,6 +247,7 @@ SEO_THEMES_EN=[
 ]
 for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
     _tworks=[a for a in PAINTINGS if _tfn(a)]
+    _tworks=sorted(_tworks,key=lambda a:0 if (feat_a is not None and a['id']==feat_a['id']) else 1)
     _tplain=re.sub(r'<[^>]+>','',_tdesc_html)
     _tog_ok=_tog if os.path.exists(D+_tog.lstrip('/')) else '/img/og/a-0001.jpg'
     _xnav=' · '.join(f'<a href="{x[0]}">{x[1]}</a>' for x in SEO_THEMES_EN if x[0]!=_tp)
@@ -252,7 +255,7 @@ for _tp,_th1,_tt,_tdesc_html,_thash,_tog,_tfn in SEO_THEMES_EN:
     _tbody=(f'<p class="crumb"><a href="/en/paintings/">← All paintings</a></p>'
         f'<h1>{_th1}</h1><p class="sub">{_tdesc_html} ({len(_tworks)} works in the archive)</p>'
         f'<p class="meta">Curated pages: {_xnav}</p>'
-        f'<div class="grid">{"".join(fig_en(a,lazy=(k>7)) for k,a in enumerate(_tworks[:48]))}</div>{_tcta}')
+        f'<div class="grid">{"".join(fig_en(a,lazy=(k>7),feat=(feat_a is not None and a['id']==feat_a['id'])) for k,a in enumerate(_tworks[:48]))}</div>{_tcta}')
     _th1_plain=html.unescape(_th1)
     _tld=[{"@context":"https://schema.org","@type":"CollectionPage","name":_th1_plain,"description":_tplain,"url":SITE+_tp,"inLanguage":"en","about":{"@id":PERSON_ID},"numberOfItems":len(_tworks)},crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),(_th1_plain,_tp))]
     _timgs=[SITE+ai(_tworks[0],'full')] if _tworks else ()
@@ -478,6 +481,7 @@ write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937�
 # ---------- EN biography ----------
 FBA_='https://www.facebook.com/media/set/?set=a.3221739204587144&amp;type=3'
 p396_fig_en=(f'<figure><a href="/en/paintings/0396/"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Portrait photograph of Vulko Gaydarov (family archive)"></a><figcaption>Vulko Gaydarov (1937–2009) · photograph from the family archive</figcaption></figure>' if p396 else '')
+feat_bio_en=(f'<p><b>Featured work:</b> <a href="/en/paintings/{feat_a["id"][1:]}/">\u201c{E((FEAT.get("display_title") or {}).get("en") or feat_a["title"])}\u201d</a> \u2014 view it up close with the detailed (deep zoom) viewer on the work page.</p>' if feat_a is not None else '')
 bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <h2>Devin &amp; Academy of Fine Arts (1937–1964)</h2>
 <p><b>Vulko Dimitrov Gaydarov</b> was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski ({slE("36")}, {slE("71")}, {slE("96")}).</p>
@@ -486,7 +490,7 @@ bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <p class="edit">{SBH_EN} For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
 <h2>Later Years &amp; Recognition</h2>
 <p>Recipient of the Order of Saints Cyril and Methodius 3rd and 1st class (1976, 1984), the Order of the Red Banner of Labour (1987), the Gold Plaque of the Municipality of Smolyan (2007), and posthumously named Honorary Citizen of Devin (2012) — see <a href="/en/awards/">Awards</a>. Vulko Gaydarov died on 7 February 2009 in Sofia and was buried on 9 February in Devin ({slE("120")}, {slE("121")}).</p>
-<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
+{feat_bio_en}<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
 </div>{p396_fig_en}</div>'''
 write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,og='/img/og/a-0396.jpg',ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
 
