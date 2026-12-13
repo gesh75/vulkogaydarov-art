@@ -78,21 +78,22 @@ button.btn{font-family:Inter,sans-serif}
 .hf span{display:block;font:13px Inter,sans-serif;margin-top:12px;text-align:right}
 .hf .hf-frame{display:block;overflow:hidden;border:10px solid #efe6d3;border-radius:1px;box-shadow:0 30px 60px rgba(0,0,0,.55);margin:0}
 .hf-frame img{border:0;box-shadow:none;border-radius:0}
-.hf-kb{transform-origin:var(--pfx,42%) var(--pfy,39%);animation:portraitkb 27s ease-in-out infinite}
-@keyframes portraitkb{0%{transform:scale(1)}35%{transform:scale(1.45)}68%{transform:scale(1.42)}100%{transform:scale(1)}}
+.hf-kb{transform-origin:50% 50%;will-change:transform;-webkit-animation:portraitkb 27s ease-in-out infinite;animation:portraitkb 27s ease-in-out infinite}
+@keyframes portraitkb{0%{transform:translate(0%,0%) scale(1)}35%{transform:translate(11.6%,16%) scale(1.45)}68%{transform:translate(11.4%,15.6%) scale(1.42)}100%{transform:translate(0%,0%) scale(1)}}@-webkit-keyframes portraitkb{0%{-webkit-transform:translate(0%,0%) scale(1)}35%{-webkit-transform:translate(11.6%,16%) scale(1.45)}68%{-webkit-transform:translate(11.4%,15.6%) scale(1.42)}100%{-webkit-transform:translate(0%,0%) scale(1)}}
 .social{margin:16px 0 0;font:500 14.5px Inter,sans-serif}.social a{color:inherit}.wall-hero .social a{color:#f3ead9}
 
 .feat-hero{padding:34px 0 10px}
 .feat-hero .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .feat-media{display:block;overflow:hidden;border-radius:2px;box-shadow:0 24px 50px rgba(0,0,0,.35);--fx:58%;--fy:47%}
-.feat-media img{width:100%;height:auto;aspect-ratio:2400/1899;max-height:560px;object-fit:cover;display:block;transform-origin:var(--fx) var(--fy);animation:featkb 36s ease-in-out infinite}
-@keyframes featkb{0%{transform:scale(1);transform-origin:58% 47%}16%{transform:scale(2.4);transform-origin:58% 47%}26%{transform:scale(2.3);transform-origin:58% 47%}38%{transform:scale(2.3);transform-origin:12% 32%}48%{transform:scale(2.18);transform-origin:12% 32%}62%{transform:scale(2.3);transform-origin:86% 74%}74%{transform:scale(2.18);transform-origin:86% 74%}88%{transform:scale(1.04);transform-origin:58% 47%}100%{transform:scale(1);transform-origin:58% 47%}}
+.feat-media img{width:100%;height:auto;aspect-ratio:2400/1899;max-height:560px;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;-webkit-animation:featkb 36s ease-in-out infinite;animation:featkb 36s ease-in-out infinite}
+@keyframes featkb{0%{transform:translate(0%,0%) scale(1)}16%{transform:translate(-19.2%,7.2%) scale(2.4)}26%{transform:translate(-18.4%,6.9%) scale(2.3)}38%{transform:translate(87.4%,41.4%) scale(2.3)}48%{transform:translate(82.8%,39.2%) scale(2.18)}62%{transform:translate(-82.8%,-55.2%) scale(2.3)}74%{transform:translate(-78.5%,-52.3%) scale(2.18)}88%{transform:translate(-8.3%,3.1%) scale(1.04)}100%{transform:translate(0%,0%) scale(1)}}@-webkit-keyframes featkb{0%{-webkit-transform:translate(0%,0%) scale(1)}16%{-webkit-transform:translate(-19.2%,7.2%) scale(2.4)}26%{-webkit-transform:translate(-18.4%,6.9%) scale(2.3)}38%{-webkit-transform:translate(87.4%,41.4%) scale(2.3)}48%{-webkit-transform:translate(82.8%,39.2%) scale(2.18)}62%{-webkit-transform:translate(-82.8%,-55.2%) scale(2.3)}74%{-webkit-transform:translate(-78.5%,-52.3%) scale(2.18)}88%{-webkit-transform:translate(-8.3%,3.1%) scale(1.04)}100%{-webkit-transform:translate(0%,0%) scale(1)}}
 .feat-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:18px}
 .feat-cap .kick{flex-basis:100%}
 .feat-cap h2{margin:0;font-size:30px}
 .feat-cap h2 a{color:inherit;text-decoration:none}
 .feat-meta{margin:0;color:var(--muted)}
 .feat-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 0 auto}
+.feat-music{touch-action:manipulation}
 .feat-credit{flex-basis:100%;font-size:12px;color:var(--muted)}
 .cat-badge.feat{background:var(--glow);color:var(--wall);border-color:var(--glow)}
 @media(max-width:900px){.feat-hero .wrap{padding:0 18px}.feat-media img{max-height:none}.feat-acts{margin-left:0}}

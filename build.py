@@ -539,7 +539,7 @@ def feat_hero_html(lang):
             f'<audio data-feat-audio preload="none" loop src="/assets/audio/{_feat_audio_fn}?v={_feat_audio_v}"></audio>'
             +(f'<span class="feat-credit">{E(credit)}</span>' if credit else ''))
     return (f'<section class="feat-hero" aria-label="{E(kick)}"><div class="wrap">'
-        f'<a class="feat-media" href="{path}" style="--fx:{_fx}%;--fy:{_fy}%"><img src="{imgv(str(FEAT["hero_img"]))}" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></a>'
+        f'<a class="feat-media" href="{path}" style="--fx:{_fx}%;--fy:{_fy}%"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(FEAT["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></a>'
         f'<div class="feat-cap"><span class="kick">{E(kick)}</span><h2><a href="{path}">{E(title)}</a></h2>'
         f'<p class="feat-meta">{E(meta)}</p>'
         f'<p class="feat-acts"><a class="btn" href="{path}">{cta}</a>{audio_html}</p></div></div></section>')
