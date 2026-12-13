@@ -403,6 +403,8 @@ NOTES.update({
 NOTES.update({
     'Симо е Симеон Николов, художник от Смолян, колега на Вълко Гайдаров.':
         'Simo is Simeon Nikolov, a painter from Smolyan and a colleague of Vulko Gaydarov.',
+    'Рисувана в деня на кончината на художника — 7 февруари 2009 г.':
+        'Painted on the day of the artist’s passing — 7 February 2009.',
     'Заглавието и техниката са потвърдени от семейството: „Портрет на Симо“, акварел.':
         'Title and technique were confirmed by the family: “Portrait of Simo”, watercolor.',
 })
