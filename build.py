@@ -450,6 +450,7 @@ def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,e
     banner='<div class="draft">ЧЕРНОВА · предварителен преглед · не е публикуван</div>' if PREVIEW else ''
     enp,pair=en_of(path)
     if pair and 'hreflang' not in extra:extra+=f'<link rel="alternate" hreflang="bg" href="{SITE}{path}"><link rel="alternate" hreflang="en" href="{SITE}{enp}"><link rel="alternate" hreflang="x-default" href="{SITE}{path}">'
+    extra+="<script>if(window.zaraz)zaraz.set('__zarazConsentLanguage','bg-BG')</script>"
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Търсене в архива</b><button type="button" class="smodal-x" aria-label="Затвори">✕</button></div><form class="smodal-form" action="/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Име на картина, издание, година или дума…" aria-label="Търсене в архива" autocomplete="off"><button class="btn" type="submit">Търси</button></form><p class="smodal-tags">Опитайте: <a href="/search/?q=%D0%95%D1%81%D0%B5%D0%BD%D0%BD%D0%B0+%D0%BC%D1%8A%D0%B3%D0%BB%D0%B0">Есенна мъгла</a><a href="/search/?q=%D0%94%D0%B5%D0%B2%D0%B8%D0%BD">Девин</a><a href="/search/?q=%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%B4">Златоград</a><a href="/search/?q=%D0%B0%D0%BA%D0%B2%D0%B0%D1%80%D0%B5%D0%BB">акварел</a></p></div></div>'''
     ft_links=NAV+ARCH_NAV
     ft='''<footer><div class="ft-grid"><div><h3>Архив „Вълко Гайдаров“</h3><p>Създава се със съдействието на <b>Регионална библиотека „Николай Вранчев“ – Смолян</b> (библиографска справка № 37/2026), материали от <b>Художествена галерия – Смолян</b>, <b>Държавен архив – Смолян</b> и семейния архив.</p></div><div><h3>Раздели</h3><ul>'''+''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in ft_links)+f'''</ul></div><div><h3>Достъп и контакти</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/za-arhiva/#kontakt">Връзка с архива</a> · <a href="/poveritelnost/">Поверителност</a></p><p><a href="{enp}" hreflang="en" lang="en">English version</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p><p><button type="button" class="link-btn" data-consent>Настройки за бисквитките</button></p></div></div><div class="ft-copy"><span>Дигитален архив на творчеството на Вълко Гайдаров (27.01.1937 – 7.02.2009)</span><span>{COPY}</span></div></footer>'''
@@ -766,7 +767,7 @@ for k,i in enumerate(ITEMS):
     write(f'/presa/{i["id"]}/',shell(f'/presa/{i["id"]}/',f'{i["title"]} – {i["publication"]} | Вълко Гайдаров',desc,body,og=f'/img/og/s-{i["id"]}-1.jpg',ld=[ldx,crumbs(('Начало','/'),('Преса','/presa/'),(i['title'],f'/presa/{i["id"]}/'))],robots=robots,active='/presa/',bodyclass='doc-page',og_type='article'),[SITE+imgv(f'/img/s/{i["id"]}-1-full.webp')] if not ocr else [],index=not ocr,lastmod=src_lastmod(tfile,'data/items.json'))
     search.append({'id':i['id'],'u':f'/presa/{i["id"]}/','t':i['title'],'p':i['publication'],'y':Y,'x':plain[:30000],'k':'p'})
 for a in PAINTINGS:
-    search.append({'id':a['id'],'u':f'/kartini/{a["id"][1:]}/','ue':f'/en/paintings/{a["id"][1:]}/','t':a['title'],'p':a['technique'] or 'картина','y':'','x':'','k':'a','i':ai(a,480)})
+    search.append({'id':a['id'],'u':f'/kartini/{a["id"][1:]}/','ue':f'/en/paintings/{a["id"][1:]}/','t':a['title'],'p':a['technique'] or 'картина','y':'','x':' '.join(a.get('alt_titles',[])),'k':'a','i':ai(a,480)})
 
 # ---------- timeline ----------
 def sl(n):
@@ -1185,7 +1186,7 @@ hd='''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-src https://www.youtube-nocookie.com
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-mzrFxyBnymeZ67SpQV1MpfDVQOozKe5FE83nRwohDlc=' 'sha256-ADeVSIqP2nQkOyuJ++WRjFHeurobLLxf8UNuhoaGzyw=' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-src https://www.youtube-nocookie.com
 '''+('  X-Robots-Tag: noindex, nofollow\n' if PREVIEW else '')+'''/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /img/*
@@ -1261,6 +1262,10 @@ open(D+'_redirects','w').write(
 '/kartini/9661 /kartini/9013/ 301\n'
 '/en/paintings/9661/ /en/paintings/9013/ 301\n'
 '/en/paintings/9661 /en/paintings/9013/ 301\n'
+'/kartini/9074/ /kartini/9013/ 301\n'
+'/kartini/9074 /kartini/9013/ 301\n'
+'/en/paintings/9074/ /en/paintings/9013/ 301\n'
+'/en/paintings/9074 /en/paintings/9013/ 301\n'
 )
 if len(LQC)!=_LQC_INIT:json.dump(LQC,open(LQF,'w'))
 print('pages',len(pages),'indexable in sitemap; total files',sum(len(f) for _,_,f in os.walk(D)))

@@ -119,6 +119,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     alt=''
     if bg and PAIR.get(bg)==path:
         alt=f'<link rel="alternate" hreflang="bg" href="{SITE}{bg}"><link rel="alternate" hreflang="en" href="{SITE}{path}"><link rel="alternate" hreflang="x-default" href="{SITE}{bg}">'
+    alt+="<script>if(window.zaraz)zaraz.set('__zarazConsentLanguage','en-US')</script>"
     h=head(title,desc,path,og,ld,robots,extra=alt,lang='en')
     nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (act.startswith(u) and not any(act.startswith(u2) and len(u2)>len(u) for u2,_ in NAV_EN)) else ""}>{t}</a>' for u,t in NAV_EN)
     arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
