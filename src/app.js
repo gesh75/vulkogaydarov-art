@@ -2,6 +2,34 @@
 const EN=document.documentElement.lang==="en",L=(b,e)=>EN?e:b;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
+/* Ken Burns via Web Animations API (CSS animation remains as no-JS fallback).
+   JS path avoids the CSS-animation paint path that stalls on some mobile WebKit builds. */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const drive=(sel,frames,dur)=>{
+    const el=document.querySelector(sel);
+    if(!el||typeof el.animate!=="function")return;
+    el.style.animation="none";el.style.webkitAnimation="none";
+    el.animate(frames,{duration:dur,iterations:Infinity,easing:"ease-in-out",fill:"both"});
+  };
+  const F=(transform,offset)=>({transform,offset,easing:"ease-in-out"});
+  drive(".hf-zoom",[
+    F("translate(0%,0%) scale(1)",0),
+    F("translate(11.6%,16%) scale(1.45)",0.35),
+    F("translate(11.4%,15.6%) scale(1.42)",0.68),
+    F("translate(0%,0%) scale(1)",1)],27000);
+  drive(".feat-zoom",[
+    F("translate(0%,0%) scale(1)",0),
+    F("translate(-19.2%,7.2%) scale(2.4)",0.16),
+    F("translate(-18.4%,6.9%) scale(2.3)",0.26),
+    F("translate(87.4%,41.4%) scale(2.3)",0.38),
+    F("translate(82.8%,39.2%) scale(2.18)",0.48),
+    F("translate(-82.8%,-55.2%) scale(2.3)",0.62),
+    F("translate(-78.5%,-52.3%) scale(2.18)",0.74),
+    F("translate(-8.3%,3.1%) scale(1.04)",0.88),
+    F("translate(0%,0%) scale(1)",1)],36000);
+})();
+
 /* legacy hash URLs from the prototype -> real pages */
 const h=location.hash;
 if(h.startsWith("#/")){const p=h.slice(2).split("/"),m={timeline:"/hronologia/",gallery:"/kartini/",press:"/presa/",about:"/za-arhiva/",doc:"/presa/"+(p[1]||"")+"/",search:"/search/?q="+(p[1]||"")};if(m[p[0]]&&location.pathname==="/")location.replace(m[p[0]])}

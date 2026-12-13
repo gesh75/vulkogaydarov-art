@@ -337,7 +337,7 @@ footer b{font-weight:600}
   .top{padding:10px 16px;gap:8px;min-height:56px}
   .top-acts{margin-left:auto}
   .menu-btn{display:inline-flex}
-  nav#site-nav{display:none;position:fixed;left:0;right:0;top:56px;bottom:0;background:var(--paper);flex-direction:column;align-items:stretch;gap:2px;padding:16px 20px 40px;overflow-y:auto;z-index:35;border-top:1px solid var(--line);margin-left:0}
+  nav#site-nav{display:none;position:fixed;left:0;right:0;top:56px;bottom:0;height:calc(100vh - 56px);height:calc(100dvh - 56px);background:var(--paper);flex-direction:column;align-items:stretch;gap:2px;padding:16px 20px 40px;overflow-y:auto;z-index:35;border-top:1px solid var(--line);margin-left:0}
   .dark-page nav#site-nav{background:var(--wall);border-color:#3a342b}
   nav#site-nav.open{display:flex}
   nav#site-nav>a,.nav-more{padding:12px 0;font-size:15px;border-bottom:1px solid var(--line);text-align:left;width:100%}
