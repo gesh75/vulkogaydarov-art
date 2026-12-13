@@ -76,6 +76,10 @@ button.btn{font-family:Inter,sans-serif}
 .hf{display:block;position:relative;text-decoration:none;color:#cdbfa8}
 .hf img{width:100%;height:auto;aspect-ratio:var(--ar,1.45);object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.55);border:10px solid #efe6d3;border-radius:1px;display:block}
 .hf span{display:block;font:13px Inter,sans-serif;margin-top:12px;text-align:right}
+.hf .hf-frame{display:block;overflow:hidden;border:10px solid #efe6d3;border-radius:1px;box-shadow:0 30px 60px rgba(0,0,0,.55);margin:0}
+.hf-frame img{border:0;box-shadow:none;border-radius:0}
+.hf-kb{transform-origin:var(--pfx,42%) var(--pfy,39%);animation:portraitkb 27s ease-in-out infinite}
+@keyframes portraitkb{0%{transform:scale(1)}35%{transform:scale(1.45)}68%{transform:scale(1.42)}100%{transform:scale(1)}}
 .social{margin:16px 0 0;font:500 14.5px Inter,sans-serif}.social a{color:inherit}.wall-hero .social a{color:#f3ead9}
 
 .feat-hero{padding:34px 0 10px}
