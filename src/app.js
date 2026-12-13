@@ -415,11 +415,37 @@ document.addEventListener("click",e=>{
   if(cta)zTrack("SelectContent",{target:cta.getAttribute("href"),page:location.pathname});
   const cBtn=e.target.closest("[data-consent]");
   if(cBtn){
-    try{
-      if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.show==="function")window.zaraz.consent.show();
-      else if(window.zaraz&&typeof window.zaraz.showConsentModal==="function")window.zaraz.showConsentModal();
-      else alert(L("Бисквитките за статистика все още не са активирани на сайта.","Analytics cookies are not currently active on this site."));
-    }catch(_){}
+    if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function")showConsentBanner(true);
+    else alert(L("Бисквитките за статистика все още не са активирани на сайта.","Analytics cookies are not currently active on this site."));
   }
 });
+function hasZarazConsentCookie(){return /(?:^|;\s*)cf_consent=/.test(document.cookie)}
+function showConsentBanner(force){
+  if(!force&&hasZarazConsentCookie())return;
+  if($(".cb"))return;
+  const b=document.createElement("div");b.className="cb";b.setAttribute("role","region");b.setAttribute("aria-label",L("Съгласие за бисквитки","Cookie consent"));
+  const txt=L(
+    'Използваме бисквитки за статистика (Google Analytics 4) и измерване на кампании (Meta), само с Вашето съгласие. <a href="/poveritelnost/">Политика за поверителност</a>.',
+    'We use cookies for analytics (Google Analytics 4) and campaign measurement (Meta) only with your consent. <a href="/en/privacy/">Privacy Policy</a>.'
+  );
+  b.innerHTML=`<p>${txt}</p><div class="cb-acts"><button type="button" class="cb-ok">${L("Приемам","Accept")}</button><button type="button" class="cb-no">${L("Отказвам","Decline")}</button></div>`;
+  const decide=allow=>{
+    try{
+      if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function"){
+        window.zaraz.consent.setAll(allow);
+        if(allow&&typeof window.zaraz.consent.sendQueuedEvents==="function")window.zaraz.consent.sendQueuedEvents();
+      }
+    }catch(_){}
+    b.remove();
+  };
+  $(".cb-ok",b).addEventListener("click",()=>decide(true));
+  $(".cb-no",b).addEventListener("click",()=>decide(false));
+  document.body.appendChild(b);
+}
+const initConsent=()=>{if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function")showConsentBanner(false)};
+if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function")initConsent();
+else{
+  document.addEventListener("zarazConsentAPIReady",initConsent,{once:true});
+  setTimeout(initConsent,1200);
+}
 })();
