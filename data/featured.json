@@ -26,8 +26,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9890-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1494,
+      "hero_width": 1929,
+      "hero_height": 1406,
       "og_img": "/img/og/hero-9890.jpg"
     },
     {
@@ -40,7 +40,7 @@
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9891-hero.webp",
       "hero_width": 2000,
-      "hero_height": 1682,
+      "hero_height": 1669,
       "og_img": "/img/og/hero-9891.jpg"
     },
     {
@@ -52,8 +52,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9892-hero.webp",
-      "hero_width": 1721,
-      "hero_height": 1230,
+      "hero_width": 1732,
+      "hero_height": 1227,
       "og_img": "/img/og/hero-9892.jpg"
     },
     {
@@ -65,8 +65,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9893-hero.webp",
-      "hero_width": 1552,
-      "hero_height": 1249,
+      "hero_width": 1548,
+      "hero_height": 1215,
       "og_img": "/img/og/hero-9893.jpg"
     },
     {
@@ -78,8 +78,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9894-hero.webp",
-      "hero_width": 1985,
-      "hero_height": 1474,
+      "hero_width": 1952,
+      "hero_height": 1462,
       "og_img": "/img/og/hero-9894.jpg"
     }
   ]

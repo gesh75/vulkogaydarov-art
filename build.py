@@ -542,9 +542,10 @@ def feat_hero_html(lang):
         meta=' \u00b7 '.join(x for x in [tech,size,str(a['year']) if a.get('year') else ''] if x)
         alt=en_alt(a) if en else art_alt(a)
         _fw=int(_w.get('hero_width') or a['w']);_fh=int(_w.get('hero_height') or a['h'])
+        _ld='loading="eager" fetchpriority="high"' if i==0 else 'loading="lazy"'
         slides.append(
           f'<div class="feat-slide{" on" if i==0 else ""}" data-title="{E(title)}">'
-          f'<a class="feat-media" href="{path}"><span class="feat-zoom"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(_w["hero_img"]))} {_fw}w" sizes="(max-width:900px) 92vw,1160px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async"></span></a>'
+          f'<a class="feat-media" href="{path}" style="aspect-ratio:{_fw}/{_fh};max-width:calc(min(76vh,820px)*{_fw}/{_fh})"><span class="feat-zoom"><img src="{ai(a,1000)}" srcset="{ai(a,1000)} 1000w,{imgv(str(_w["hero_img"]))} {_fw}w" sizes="(max-width:900px) 96vw,1340px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" {_ld} decoding="async"></span></a>'
           f'<div class="feat-cap"><span class="kick">{E(kick)}</span><h2><a href="{path}">{E(title)}</a></h2>'
           +(f'<p class="feat-meta">{E(meta)}</p>' if meta else '')
           +f'<p class="feat-acts"><a class="btn" href="{path}">{cta}</a></p></div></div>')
