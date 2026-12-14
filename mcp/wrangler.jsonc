@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vulko-gaydarov-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "mcp.vulkogaydarov.art",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
