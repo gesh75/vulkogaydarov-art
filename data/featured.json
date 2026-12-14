@@ -81,6 +81,71 @@
       "hero_width": 1952,
       "hero_height": 1462,
       "og_img": "/img/og/hero-9894.jpg"
+    },
+    {
+      "work_id": "p9007",
+      "display_title": {
+        "bg": "Есенни хълмове и дървета",
+        "en": "Autumn Hills and Trees"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9007-hero.webp",
+      "hero_width": 1846,
+      "hero_height": 1423,
+      "og_img": "/img/og/hero-9007.jpg"
+    },
+    {
+      "work_id": "p0356",
+      "display_title": {
+        "bg": "Зима в Широка лъка",
+        "en": "Winter in Shiroka Laka"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/0356-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1444,
+      "og_img": "/img/og/hero-0356.jpg"
+    },
+    {
+      "work_id": "p9130",
+      "display_title": {
+        "bg": "Есенен пейзаж (№ 9130)",
+        "en": "Autumn Landscape (No. 9130)"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9130-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1631,
+      "og_img": "/img/og/hero-9130.jpg"
+    },
+    {
+      "work_id": "p9619",
+      "display_title": {
+        "bg": "Есенен пейзаж (№ 9619)",
+        "en": "Autumn Landscape (No. 9619)"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9619-hero.webp",
+      "hero_width": 1977,
+      "hero_height": 1359,
+      "og_img": "/img/og/hero-9619.jpg"
+    },
+    {
+      "work_id": "p9109",
+      "display_title": {
+        "bg": "Планинска светлина",
+        "en": "Mountain Light"
+      },
+      "focus_x_pct": 50,
+      "focus_y_pct": 50,
+      "hero_img": "/img/hero/9109-hero.webp",
+      "hero_width": 2000,
+      "hero_height": 1553,
+      "og_img": "/img/og/hero-9109.jpg"
     }
   ]
 }

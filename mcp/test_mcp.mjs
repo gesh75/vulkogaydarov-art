@@ -64,7 +64,7 @@ async function rpc(method, params, id = 1, ip = '198.51.100.1') {
 
   const fw = await rpc('tools/call', { name: 'featured_work', arguments: {} }, 6);
   const fwd = fw.body.result.structuredContent;
-  assert.equal(fwd.rotation_count, 6);
+  assert.equal(fwd.rotation_count, 11);
   assert.ok(fwd.current.id.startsWith('VG-'));
   assert.ok(fwd.notice.includes('не се продават'));
   console.log('PASS featured_work():', fwd.current.id, fwd.current.title_bg);
