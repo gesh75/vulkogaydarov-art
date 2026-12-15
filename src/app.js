@@ -17,6 +17,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
   const slides=[...document.querySelectorAll(".feat-slide")];
   if(!slides.length)return;
   const dots=[...document.querySelectorAll(".feat-dot")];
+  const cnt=document.querySelector(".feat-count");
   let cur=0,timer=null,kbAnim=null;
   function startKB(i){
     if(kbAnim){kbAnim.cancel();kbAnim=null;}
@@ -27,6 +28,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
     cur=(i+slides.length)%slides.length;
     slides.forEach((s,j)=>s.classList.toggle("on",j===cur));
     dots.forEach((d,j)=>{d.classList.toggle("on",j===cur);d.setAttribute("aria-current",j===cur?"true":"false");});
+    if(cnt)cnt.textContent=(cur+1)+" / "+slides.length;
     startKB(cur);
     if(timer)clearTimeout(timer);
     if(!reduced&&slides.length>1)timer=setTimeout(()=>show(cur+1),18000);

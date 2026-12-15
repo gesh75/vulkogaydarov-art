@@ -5,6 +5,7 @@ MISSING=[]
 _TR=dict(zip('абвгдежзийклмнопрстуфхцчшщъьюя',['a','b','v','g','d','e','zh','z','i','y','k','l','m','n','o','p','r','s','t','u','f','h','ts','ch','sh','sht','a','y','yu','ya']))
 def translit(s):
     s=re.sub(r'ия\b','ia',s);s=re.sub(r'ИЯ\b','IA',s)
+    s=s.replace('Вълко','Vulko').replace('ВЪЛКО','VULKO')
     o=''
     for ch in s:
         l=ch.lower()
@@ -91,7 +92,7 @@ for a in art:PAIR[f'/kartini/{a["id"][1:]}/']=f'/en/paintings/{a["id"][1:]}/'
 EN2BG={v:k for k,v in PAIR.items()}
 
 NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact')]
+ARCH_NAV_EN=[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact'),('/domino/','Domino Art Galleries')]
 ARCH_GROUPS_EN=[
     ('Research & History',[('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
     ('Prints & Partners',[('/en/prints/','Museum Prints')]),
@@ -127,7 +128,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">DRAFT · preview · not published</div>' if PREVIEW else ''
     bgl=bg or '/'
-    smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Painting title, publication, year, or keyword…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
+    smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Search the Archive</b><button type="button" class="smodal-x" aria-label="Close">✕</button></div><form class="smodal-form" action="/en/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Title, publication, year…" aria-label="Search the archive" autocomplete="off"><button class="btn" type="submit">Search</button></form><p class="smodal-tags">Try: <a href="/en/search/?q=Autumn+Mist">Autumn Mist</a><a href="/en/search/?q=Devin">Devin</a><a href="/en/search/?q=Zlatograd">Zlatograd</a><a href="/en/search/?q=Smolyan">Smolyan</a></p></div></div>'''
     ft_links=NAV_EN+ARCH_NAV_EN
     ft='''<footer><div class="ft-grid"><div><h3>Vulko Gaydarov Archive</h3><p>Created with the assistance of the <b>'''+LIB_EN+'''</b> (bibliographic reference No. 37/2026), materials from the <b>Art Gallery – Smolyan</b>, the <b>State Archives – Smolyan</b>, and the family archive.</p></div><div><h3>Sections</h3><ul>'''+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in ft_links)+f'''</ul></div><div><h3>Access &amp; Contact</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/en/about/#contact">Contact the archive</a> · <a href="/en/privacy/">Privacy &amp; Cookies</a></p><p><a href="{bgl}" hreflang="bg" lang="bg">Български</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p><p><button type="button" class="link-btn" data-consent>Cookie Settings</button></p></div></div><div class="ft-copy"><span>Digital archive of the work of Vulko Gaydarov (27.01.1937 – 7.02.2009)</span><span>© Vulko Gaydarov Archive</span></div></footer>'''
     return h+f'''<body class="{bodyclass}"><a class="skip" href="#main">Skip to content</a>{banner}
@@ -226,7 +227,7 @@ gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     f'<div class="gtools"><input id="gq" type="search" placeholder="Filter by title or No.…" aria-label="Filter gallery" autocomplete="off">'
     f'<select id="gsort" aria-label="Sort order"><option value="cat">By catalogue No.</option><option value="conf">Confirmed titles first</option><option value="az">Alphabetical (A–Z)</option></select>'
     f'<select id="gtech" aria-label="Technique"><option value="">All techniques</option>{tech_opts_en}</select></div>'
-    f'<p class="meta" id="gcount" role="status" aria-live="polite">Showing {min(48,NP)} of {NP} works</p></div>'
+    f'</div><p class="meta" id="gcount" role="status" aria-live="polite">Showing {min(48,NP)} of {NP} works</p>'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Load 48 more</button><button type="button" class="btn alt" id="gall-btn">Show all ({NP})</button></div>'
     +f'<p class="meta" style="text-align:center;margin-top:8px"><a href="/en/paintings/catalogue/">Complete HTML index of all {NP} works (no JavaScript required) →</a></p>'
@@ -361,7 +362,7 @@ for _se in search:
 
 # ---------- EN press ----------
 TL_EN={'press':'Newspapers and magazines','catalog':'Catalogues','book':'Book','doc':'Documents'}
-PF_EN='<div class="filters pf" role="group" aria-label="Filter by type"><button class="on" data-g="t" data-v="">All types</button>'+''.join(f'<button data-g="t" data-v="{k}">{v} ({sum(1 for i in items if ptype(i)==k)})</button>' for k,v in TL_EN.items() if any(ptype(i)==k for i in items))+'</div><div class="filters pf" role="group" aria-label="Filter by decade"><button class="on" data-g="d" data-v="">All years</button>'+''.join(f'<button data-g="d" data-v="{d}">{d}s ({sum(1 for i in items if dec(i)==d)})</button>' for d in sorted({dec(i) for i in items if dec(i)!='nd'}))+'</div><div class="psearch"><input id="pq" type="search" placeholder="Filter by headline, author, or publication…" aria-label="Filter press" autocomplete="off"></div><p class="meta" id="pcount" role="status" aria-live="polite"></p>'
+PF_EN='<div class="filters pf" role="group" aria-label="Filter by type"><button class="on" data-g="t" data-v="">All types</button>'+''.join(f'<button data-g="t" data-v="{k}">{v} ({sum(1 for i in items if ptype(i)==k)})</button>' for k,v in TL_EN.items() if any(ptype(i)==k for i in items))+'</div><div class="filters pf" role="group" aria-label="Filter by decade"><button class="on" data-g="d" data-v="">All years</button>'+''.join(f'<button data-g="d" data-v="{d}">{d}s ({sum(1 for i in items if dec(i)==d)})</button>' for d in sorted({dec(i) for i in items if dec(i)!='nd'}))+'</div><div class="psearch"><input id="pq" type="search" placeholder="Headline, author, publication…" aria-label="Filter press" autocomplete="off"></div><p class="meta" id="pcount" role="status" aria-live="polite"></p>'
 pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. All {len(items)} texts are transcribed and checked against the large-format scans.</p>'
  f'<p class="edit"><b>The full texts are in Bulgarian.</b> Each item links to its Bulgarian page with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+'<div class="cards">'+''.join(card_en(i) for i in ITEMS)+'</div>')
 write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines with links to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
@@ -481,7 +482,7 @@ write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937�
 # ---------- EN biography ----------
 FBA_='https://www.facebook.com/media/set/?set=a.3221739204587144&amp;type=3'
 p396_fig_en=(f'<figure><a href="/en/paintings/0396/"><img src="{ai(p396,1000)}" width="{p396["w"]}" height="{p396["h"]}" alt="Portrait photograph of Vulko Gaydarov (family archive)"></a><figcaption>Vulko Gaydarov (1937–2009) · photograph from the family archive</figcaption></figure>' if p396 else '')
-feat_bio_en=(f'<p><b>Featured work:</b> <a href="/en/paintings/{feat_a["id"][1:]}/">\u201c{E((FEAT.get("display_title") or {}).get("en") or feat_a["title"])}\u201d</a> \u2014 view it up close with the detailed (deep zoom) viewer on the work page.</p>' if feat_a is not None else '')
+feat_bio_en=(f'<p><b>Featured work:</b> <a href="/en/paintings/{feat_a["id"][1:]}/">\u201c{E((FEAT.get("display_title") or {}).get("en") or title_en(feat_a))}\u201d</a> \u2014 view it up close with the detailed (deep zoom) viewer on the work page.</p>' if feat_a is not None else '')
 bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <h2>Devin &amp; Academy of Fine Arts (1937–1964)</h2>
 <p><b>Vulko Dimitrov Gaydarov</b> was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski ({slE("36")}, {slE("71")}, {slE("96")}).</p>
