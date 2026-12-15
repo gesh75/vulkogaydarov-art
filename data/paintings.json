@@ -917,7 +917,7 @@
     {
       "id": "p9001",
       "title": "Мелнишки скали",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "потвърдено",
       "img": "art/9001.jpg",
@@ -934,7 +934,7 @@
     {
       "id": "p9003",
       "title": "Брезова гора през есента",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9003.jpg",
@@ -947,7 +947,7 @@
     {
       "id": "p9004",
       "title": "Лятна гора с пътека и къща",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9004.jpg",
@@ -960,7 +960,7 @@
     {
       "id": "p9005",
       "title": "Лятна гора с фигура",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9005.jpg",
@@ -973,7 +973,7 @@
     {
       "id": "p9006",
       "title": "Есенни хълмове с къща",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9006.jpg",
@@ -986,7 +986,7 @@
     {
       "id": "p9007",
       "title": "Есенни хълмове и дървета",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9007.jpg",
@@ -999,7 +999,7 @@
     {
       "id": "p9008",
       "title": "Есенна гора с брези",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9008.jpg",
@@ -1012,7 +1012,7 @@
     {
       "id": "p9009",
       "title": "Златна есен в брезовата гора",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9009.jpg",
@@ -1025,7 +1025,7 @@
     {
       "id": "p9010",
       "title": "Зимен пейзаж с къщи",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9010.jpg",
@@ -1038,7 +1038,7 @@
     {
       "id": "p9012",
       "title": "Зимни хълмове",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9012.jpg",
@@ -1056,7 +1056,7 @@
         "Snowy Mountain",
         "VG-9074"
       ],
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9013.jpg",
@@ -1069,7 +1069,7 @@
     {
       "id": "p9014",
       "title": "Улица с хотел и палма",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9014.jpg",
@@ -1082,7 +1082,7 @@
     {
       "id": "p9015",
       "title": "Борове над морето",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9015.jpg",
@@ -1095,7 +1095,7 @@
     {
       "id": "p9016",
       "title": "Лятно поле с къщи",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9016.jpg",
@@ -1108,7 +1108,7 @@
     {
       "id": "p9017",
       "title": "Зелен пейзаж с река",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9017.jpg",
@@ -1121,7 +1121,7 @@
     {
       "id": "p9018",
       "title": "Златни поля и планини",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9018.jpg",
@@ -1155,7 +1155,7 @@
     {
       "id": "p9020",
       "title": "Есенни хълмове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9020.jpg",
@@ -1168,7 +1168,7 @@
     {
       "id": "p9021",
       "title": "Късна есен с брези",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9021.jpg",
@@ -1210,7 +1210,7 @@
     {
       "id": "p0038",
       "title": "Зимна уличка в село",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/0038.jpg",
@@ -1747,7 +1747,7 @@
     {
       "id": "p9022",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9022.jpg",
@@ -1760,7 +1760,7 @@
     {
       "id": "p9023",
       "title": "Южен двор",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9023.jpg",
@@ -1773,7 +1773,7 @@
     {
       "id": "p9024",
       "title": "Пролет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9024.jpg",
@@ -1786,7 +1786,7 @@
     {
       "id": "p9025",
       "title": "Родопите",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9025.jpg",
@@ -1799,7 +1799,7 @@
     {
       "id": "p9026",
       "title": "Портрет на момче",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9026.jpg",
@@ -1812,7 +1812,7 @@
     {
       "id": "p9027",
       "title": "Родопско село",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9027.jpg",
@@ -1825,7 +1825,7 @@
     {
       "id": "p9028",
       "title": "Полски цветя",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9028.jpg",
@@ -1838,7 +1838,7 @@
     {
       "id": "p9029",
       "title": "Синя гора",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9029.jpg",
@@ -1851,7 +1851,7 @@
     {
       "id": "p9030",
       "title": "Интериор",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9030.jpg",
@@ -1864,7 +1864,7 @@
     {
       "id": "p9031",
       "title": "Есенни хълмове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9031.jpg",
@@ -1877,7 +1877,7 @@
     {
       "id": "p9032",
       "title": "Есенна равнина",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9032.jpg",
@@ -1890,7 +1890,7 @@
     {
       "id": "p9033",
       "title": "Скалист пролом",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9033.jpg",
@@ -1903,7 +1903,7 @@
     {
       "id": "p9034",
       "title": "Есенен здрач",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9034.jpg",
@@ -1916,7 +1916,7 @@
     {
       "id": "p9035",
       "title": "Есен",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9035.jpg",
@@ -1929,7 +1929,7 @@
     {
       "id": "p9036",
       "title": "Морски залив",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9036.jpg",
@@ -1942,7 +1942,7 @@
     {
       "id": "p9037",
       "title": "Планинска долина",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9037.jpg",
@@ -1955,7 +1955,7 @@
     {
       "id": "p9038",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9038.jpg",
@@ -1968,7 +1968,7 @@
     {
       "id": "p9039",
       "title": "В градината",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9039.jpg",
@@ -1981,7 +1981,7 @@
     {
       "id": "p9040",
       "title": "Село в планината",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9040.jpg",
@@ -1994,7 +1994,7 @@
     {
       "id": "p9041",
       "title": "Планински рид",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9041.jpg",
@@ -2007,7 +2007,7 @@
     {
       "id": "p9042",
       "title": "Край замъка",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9042.jpg",
@@ -2020,7 +2020,7 @@
     {
       "id": "p9043",
       "title": "Пясъчен бряг",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9043.jpg",
@@ -2033,7 +2033,7 @@
     {
       "id": "p9044",
       "title": "Зелени хълмове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9044.jpg",
@@ -2046,7 +2046,7 @@
     {
       "id": "p9045",
       "title": "Тераса над морето",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9045.jpg",
@@ -2059,7 +2059,7 @@
     {
       "id": "p9046",
       "title": "Крайбрежна пътека",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9046.jpg",
@@ -2072,7 +2072,7 @@
     {
       "id": "p9047",
       "title": "Скалист бряг",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9047.jpg",
@@ -2085,7 +2085,7 @@
     {
       "id": "p9048",
       "title": "Лятна долина",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9048.jpg",
@@ -2098,7 +2098,7 @@
     {
       "id": "p9049",
       "title": "Пролетна ливада",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9049.jpg",
@@ -2111,7 +2111,7 @@
     {
       "id": "p9050",
       "title": "Розови скали",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9050.jpg",
@@ -2124,7 +2124,7 @@
     {
       "id": "p9051",
       "title": "Зелен склон",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9051.jpg",
@@ -2137,7 +2137,7 @@
     {
       "id": "p9052",
       "title": "Вечер край морето",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9052.jpg",
@@ -2150,7 +2150,7 @@
     {
       "id": "p9053",
       "title": "Тъмни хълмове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9053.jpg",
@@ -2163,7 +2163,7 @@
     {
       "id": "p9054",
       "title": "Есенно село",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9054.jpg",
@@ -2176,7 +2176,7 @@
     {
       "id": "p9055",
       "title": "Зима",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9055.jpg",
@@ -2189,7 +2189,7 @@
     {
       "id": "p9056",
       "title": "Натюрморт",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9056.jpg",
@@ -2202,7 +2202,7 @@
     {
       "id": "p9057",
       "title": "Планински мост",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9057.jpg",
@@ -2215,7 +2215,7 @@
     {
       "id": "p9058",
       "title": "Златни скали",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9058.jpg",
@@ -2228,7 +2228,7 @@
     {
       "id": "p9059",
       "title": "Охрени хълмове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9059.jpg",
@@ -2241,7 +2241,7 @@
     {
       "id": "p9060",
       "title": "Бели къщи",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9060.jpg",
@@ -2254,7 +2254,7 @@
     {
       "id": "p9061",
       "title": "Старият град",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9061.jpg",
@@ -2267,7 +2267,7 @@
     {
       "id": "p9062",
       "title": "Зимна гора",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9062.jpg",
@@ -2280,7 +2280,7 @@
     {
       "id": "p9063",
       "title": "Лодки на брега",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9063.jpg",
@@ -2293,7 +2293,7 @@
     {
       "id": "p9064",
       "title": "Хълмист пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9064.jpg",
@@ -2306,7 +2306,7 @@
     {
       "id": "p9065",
       "title": "Каменен мост",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9065.jpg",
@@ -2319,7 +2319,7 @@
     {
       "id": "p9066",
       "title": "Планинско езеро",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9066.jpg",
@@ -2332,7 +2332,7 @@
     {
       "id": "p9067",
       "title": "Снежни къщи",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9067.jpg",
@@ -2345,7 +2345,7 @@
     {
       "id": "p9068",
       "title": "Брезова гора",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9068.jpg",
@@ -2358,7 +2358,7 @@
     {
       "id": "p9069",
       "title": "Зелен хълм",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9069.jpg",
@@ -2371,7 +2371,7 @@
     {
       "id": "p9070",
       "title": "Златна есен",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9070.jpg",
@@ -2384,7 +2384,7 @@
     {
       "id": "p9071",
       "title": "Мъгливи върхове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9071.jpg",
@@ -2397,7 +2397,7 @@
     {
       "id": "p9072",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9072.jpg",
@@ -2410,7 +2410,7 @@
     {
       "id": "p9073",
       "title": "Снежно поле",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9073.jpg",
@@ -2423,7 +2423,7 @@
     {
       "id": "p9075",
       "title": "Есенни дървета",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9075.jpg",
@@ -2436,7 +2436,7 @@
     {
       "id": "p9076",
       "title": "Пролетен склон",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9076.jpg",
@@ -2449,7 +2449,7 @@
     {
       "id": "p9077",
       "title": "Зимен път",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9077.jpg",
@@ -2462,7 +2462,7 @@
     {
       "id": "p9078",
       "title": "Силует на планина",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9078.jpg",
@@ -2475,7 +2475,7 @@
     {
       "id": "p9079",
       "title": "Път край селото",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9079.jpg",
@@ -2488,7 +2488,7 @@
     {
       "id": "p9080",
       "title": "Топла есен",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9080.jpg",
@@ -2501,7 +2501,7 @@
     {
       "id": "p9081",
       "title": "Морски вълни",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9081.jpg",
@@ -2514,7 +2514,7 @@
     {
       "id": "p9083",
       "title": "Червени хълмове",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9083.jpg",
@@ -2527,7 +2527,7 @@
     {
       "id": "p9084",
       "title": "Жълта гора",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9084.jpg",
@@ -2540,7 +2540,7 @@
     {
       "id": "p9085",
       "title": "Портрет на мъж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9085.jpg",
@@ -2553,7 +2553,7 @@
     {
       "id": "p9086",
       "title": "Под върха",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9086.jpg",
@@ -2566,7 +2566,7 @@
     {
       "id": "p9087",
       "title": "Почивка",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9087.jpg",
@@ -2579,7 +2579,7 @@
     {
       "id": "p9088",
       "title": "Седнал мъж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9088.jpg",
@@ -2592,7 +2592,7 @@
     {
       "id": "p9089",
       "title": "Автопортрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9089.jpg",
@@ -2605,7 +2605,7 @@
     {
       "id": "p9090",
       "title": "Цветя в стомна",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9090.jpg",
@@ -2618,7 +2618,7 @@
     {
       "id": "p9091",
       "title": "Скален релеф",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9091.jpg",
@@ -2631,7 +2631,7 @@
     {
       "id": "p9092",
       "title": "Женски портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9092.jpg",
@@ -2644,7 +2644,7 @@
     {
       "id": "p9093",
       "title": "Къщи край моста",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9093.jpg",
@@ -2657,7 +2657,7 @@
     {
       "id": "p9094",
       "title": "Стръмна улица",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9094.jpg",
@@ -2670,7 +2670,7 @@
     {
       "id": "p9095",
       "title": "Червени покриви",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9095.jpg",
@@ -2683,7 +2683,7 @@
     {
       "id": "p9096",
       "title": "Плетачка",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9096.jpg",
@@ -2696,7 +2696,7 @@
     {
       "id": "p9097",
       "title": "Старец с тояга",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9097.jpg",
@@ -2709,7 +2709,7 @@
     {
       "id": "p9098",
       "title": "Зелена долина",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9098.jpg",
@@ -2722,7 +2722,7 @@
     {
       "id": "p9099",
       "title": "Под белите скали",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9099.jpg",
@@ -2735,7 +2735,7 @@
     {
       "id": "p9100",
       "title": "Стара крепост",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9100.jpg",
@@ -2748,7 +2748,7 @@
     {
       "id": "p9101",
       "title": "Планински ливади",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9101.jpg",
@@ -2761,7 +2761,7 @@
     {
       "id": "p9102",
       "title": "Крепостен град",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9102.jpg",
@@ -2774,7 +2774,7 @@
     {
       "id": "p9103",
       "title": "Къщи сред планини",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9103.jpg",
@@ -2787,7 +2787,7 @@
     {
       "id": "p9104",
       "title": "Есенен площад",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9104.jpg",
@@ -2800,7 +2800,7 @@
     {
       "id": "p9105",
       "title": "Светъл пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9105.jpg",
@@ -2813,7 +2813,7 @@
     {
       "id": "p9106",
       "title": "Академичен етюд",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9106.jpg",
@@ -2827,7 +2827,7 @@
     {
       "id": "p9107",
       "title": "Зимен градец",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9107.jpg",
@@ -2840,7 +2840,7 @@
     {
       "id": "p9108",
       "title": "Сини планини",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9108.jpg",
@@ -2853,7 +2853,7 @@
     {
       "id": "p9109",
       "title": "Планинска светлина",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9109.jpg",
@@ -2866,7 +2866,7 @@
     {
       "id": "p9110",
       "title": "Зимни брези",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9110.jpg",
@@ -2879,7 +2879,7 @@
     {
       "id": "p9112",
       "title": "Махала край реката",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9112.jpg",
@@ -2892,7 +2892,7 @@
     {
       "id": "p9113",
       "title": "Есенни върби",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9113.jpg",
@@ -2905,7 +2905,7 @@
     {
       "id": "p9114",
       "title": "Портрет на младеж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9114.jpg",
@@ -2918,7 +2918,7 @@
     {
       "id": "p9115",
       "title": "Портрет на момче",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9115.jpg",
@@ -2931,7 +2931,7 @@
     {
       "id": "p9116",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9116.jpg",
@@ -2944,7 +2944,7 @@
     {
       "id": "p9117",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9117.jpg",
@@ -2957,7 +2957,7 @@
     {
       "id": "p9118",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9118.jpg",
@@ -2970,7 +2970,7 @@
     {
       "id": "p9119",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9119.jpg",
@@ -2983,7 +2983,7 @@
     {
       "id": "p9120",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9120.jpg",
@@ -2996,7 +2996,7 @@
     {
       "id": "p9121",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9121.jpg",
@@ -3009,7 +3009,7 @@
     {
       "id": "p9122",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9122.jpg",
@@ -3022,7 +3022,7 @@
     {
       "id": "p9123",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9123.jpg",
@@ -3035,7 +3035,7 @@
     {
       "id": "p9125",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9125.jpg",
@@ -3048,7 +3048,7 @@
     {
       "id": "p9126",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9126.jpg",
@@ -3061,7 +3061,7 @@
     {
       "id": "p9127",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9127.jpg",
@@ -3074,7 +3074,7 @@
     {
       "id": "p9128",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9128.jpg",
@@ -3087,7 +3087,7 @@
     {
       "id": "p9129",
       "title": "Портрет на жена",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9129.jpg",
@@ -3100,7 +3100,7 @@
     {
       "id": "p9130",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9130.jpg",
@@ -3113,7 +3113,7 @@
     {
       "id": "p9131",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9131.jpg",
@@ -3126,7 +3126,7 @@
     {
       "id": "p9133",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9133.jpg",
@@ -3139,7 +3139,7 @@
     {
       "id": "p9134",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9134.jpg",
@@ -3152,7 +3152,7 @@
     {
       "id": "p9135",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9135.jpg",
@@ -3165,7 +3165,7 @@
     {
       "id": "p9136",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9136.jpg",
@@ -3178,7 +3178,7 @@
     {
       "id": "p9137",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9137.jpg",
@@ -3191,7 +3191,7 @@
     {
       "id": "p9138",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9138.jpg",
@@ -3204,7 +3204,7 @@
     {
       "id": "p9139",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9139.jpg",
@@ -3217,7 +3217,7 @@
     {
       "id": "p9140",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9140.jpg",
@@ -3230,7 +3230,7 @@
     {
       "id": "p9141",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9141.jpg",
@@ -3243,7 +3243,7 @@
     {
       "id": "p9142",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9142.jpg",
@@ -3256,7 +3256,7 @@
     {
       "id": "p9143",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9143.jpg",
@@ -3269,7 +3269,7 @@
     {
       "id": "p9144",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9144.jpg",
@@ -3282,7 +3282,7 @@
     {
       "id": "p9145",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9145.jpg",
@@ -3295,7 +3295,7 @@
     {
       "id": "p9146",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9146.jpg",
@@ -3308,7 +3308,7 @@
     {
       "id": "p9147",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9147.jpg",
@@ -3321,7 +3321,7 @@
     {
       "id": "p9148",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9148.jpg",
@@ -3334,7 +3334,7 @@
     {
       "id": "p9149",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9149.jpg",
@@ -3347,7 +3347,7 @@
     {
       "id": "p9150",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9150.jpg",
@@ -3360,7 +3360,7 @@
     {
       "id": "p9151",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9151.jpg",
@@ -3373,7 +3373,7 @@
     {
       "id": "p9152",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9152.jpg",
@@ -3386,7 +3386,7 @@
     {
       "id": "p9153",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9153.jpg",
@@ -3399,7 +3399,7 @@
     {
       "id": "p9154",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9154.jpg",
@@ -3412,7 +3412,7 @@
     {
       "id": "p9155",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9155.jpg",
@@ -3425,7 +3425,7 @@
     {
       "id": "p9156",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9156.jpg",
@@ -3438,7 +3438,7 @@
     {
       "id": "p9157",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9157.jpg",
@@ -3451,7 +3451,7 @@
     {
       "id": "p9158",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9158.jpg",
@@ -3464,7 +3464,7 @@
     {
       "id": "p9159",
       "title": "Фигурална композиция",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9159.jpg",
@@ -3477,7 +3477,7 @@
     {
       "id": "p9160",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9160.jpg",
@@ -3490,7 +3490,7 @@
     {
       "id": "p9161",
       "title": "Момиче в носия",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9161.jpg",
@@ -3503,7 +3503,7 @@
     {
       "id": "p9162",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9162.jpg",
@@ -3516,7 +3516,7 @@
     {
       "id": "p9163",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9163.jpg",
@@ -3529,7 +3529,7 @@
     {
       "id": "p9164",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9164.jpg",
@@ -3542,7 +3542,7 @@
     {
       "id": "p9165",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9165.jpg",
@@ -3555,7 +3555,7 @@
     {
       "id": "p9166",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9166.jpg",
@@ -3568,7 +3568,7 @@
     {
       "id": "p9167",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9167.jpg",
@@ -3581,7 +3581,7 @@
     {
       "id": "p9168",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9168.jpg",
@@ -3594,7 +3594,7 @@
     {
       "id": "p9169",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9169.jpg",
@@ -3607,7 +3607,7 @@
     {
       "id": "p9170",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9170.jpg",
@@ -3620,7 +3620,7 @@
     {
       "id": "p9171",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9171.jpg",
@@ -3633,7 +3633,7 @@
     {
       "id": "p9172",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9172.jpg",
@@ -3646,7 +3646,7 @@
     {
       "id": "p9173",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9173.jpg",
@@ -3659,7 +3659,7 @@
     {
       "id": "p9174",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9174.jpg",
@@ -3672,7 +3672,7 @@
     {
       "id": "p9175",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9175.jpg",
@@ -3685,7 +3685,7 @@
     {
       "id": "p9176",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9176.jpg",
@@ -3698,7 +3698,7 @@
     {
       "id": "p9177",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9177.jpg",
@@ -3711,7 +3711,7 @@
     {
       "id": "p9178",
       "title": "Натюрморт с бутилки",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9178.jpg",
@@ -3724,7 +3724,7 @@
     {
       "id": "p9179",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9179.jpg",
@@ -3737,7 +3737,7 @@
     {
       "id": "p9180",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9180.jpg",
@@ -3750,7 +3750,7 @@
     {
       "id": "p9181",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9181.jpg",
@@ -3763,7 +3763,7 @@
     {
       "id": "p9182",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9182.jpg",
@@ -3776,7 +3776,7 @@
     {
       "id": "p9183",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9183.jpg",
@@ -3789,7 +3789,7 @@
     {
       "id": "p9184",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9184.jpg",
@@ -3802,7 +3802,7 @@
     {
       "id": "p9185",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9185.jpg",
@@ -3815,7 +3815,7 @@
     {
       "id": "p9186",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9186.jpg",
@@ -3828,7 +3828,7 @@
     {
       "id": "p9187",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9187.jpg",
@@ -3841,7 +3841,7 @@
     {
       "id": "p9188",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9188.jpg",
@@ -3854,7 +3854,7 @@
     {
       "id": "p9189",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9189.jpg",
@@ -3867,7 +3867,7 @@
     {
       "id": "p9190",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9190.jpg",
@@ -3880,7 +3880,7 @@
     {
       "id": "p9191",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9191.jpg",
@@ -3893,7 +3893,7 @@
     {
       "id": "p9192",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9192.jpg",
@@ -3906,7 +3906,7 @@
     {
       "id": "p9193",
       "title": "Голо тяло",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9193.jpg",
@@ -3919,7 +3919,7 @@
     {
       "id": "p9194",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9194.jpg",
@@ -3932,7 +3932,7 @@
     {
       "id": "p9195",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9195.jpg",
@@ -3945,7 +3945,7 @@
     {
       "id": "p9196",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9196.jpg",
@@ -3958,7 +3958,7 @@
     {
       "id": "p9197",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9197.jpg",
@@ -3971,7 +3971,7 @@
     {
       "id": "p9198",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9198.jpg",
@@ -3984,7 +3984,7 @@
     {
       "id": "p9199",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9199.jpg",
@@ -3997,7 +3997,7 @@
     {
       "id": "p9200",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9200.jpg",
@@ -4010,7 +4010,7 @@
     {
       "id": "p9201",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9201.jpg",
@@ -4023,7 +4023,7 @@
     {
       "id": "p9202",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9202.jpg",
@@ -4036,7 +4036,7 @@
     {
       "id": "p9203",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9203.jpg",
@@ -4049,7 +4049,7 @@
     {
       "id": "p9204",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9204.jpg",
@@ -4062,7 +4062,7 @@
     {
       "id": "p9205",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9205.jpg",
@@ -4075,7 +4075,7 @@
     {
       "id": "p9206",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9206.jpg",
@@ -4088,7 +4088,7 @@
     {
       "id": "p9207",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9207.jpg",
@@ -4101,7 +4101,7 @@
     {
       "id": "p9208",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9208.jpg",
@@ -4114,7 +4114,7 @@
     {
       "id": "p9209",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9209.jpg",
@@ -4127,7 +4127,7 @@
     {
       "id": "p9210",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9210.jpg",
@@ -4140,7 +4140,7 @@
     {
       "id": "p9211",
       "title": "Майка с дете",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9211.jpg",
@@ -4153,7 +4153,7 @@
     {
       "id": "p9212",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9212.jpg",
@@ -4166,7 +4166,7 @@
     {
       "id": "p9213",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9213.jpg",
@@ -4179,7 +4179,7 @@
     {
       "id": "p9214",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9214.jpg",
@@ -4192,7 +4192,7 @@
     {
       "id": "p9215",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9215.jpg",
@@ -4205,7 +4205,7 @@
     {
       "id": "p9216",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9216.jpg",
@@ -4218,7 +4218,7 @@
     {
       "id": "p9217",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9217.jpg",
@@ -4231,7 +4231,7 @@
     {
       "id": "p9218",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9218.jpg",
@@ -4244,7 +4244,7 @@
     {
       "id": "p9219",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9219.jpg",
@@ -4257,7 +4257,7 @@
     {
       "id": "p9220",
       "title": "Момче на легло",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9220.jpg",
@@ -4270,7 +4270,7 @@
     {
       "id": "p9221",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9221.jpg",
@@ -4283,7 +4283,7 @@
     {
       "id": "p9222",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9222.jpg",
@@ -4296,7 +4296,7 @@
     {
       "id": "p9223",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9223.jpg",
@@ -4309,7 +4309,7 @@
     {
       "id": "p9224",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9224.jpg",
@@ -4322,7 +4322,7 @@
     {
       "id": "p9225",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9225.jpg",
@@ -4335,7 +4335,7 @@
     {
       "id": "p9226",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9226.jpg",
@@ -4348,7 +4348,7 @@
     {
       "id": "p9227",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9227.jpg",
@@ -4361,7 +4361,7 @@
     {
       "id": "p9228",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9228.jpg",
@@ -4374,7 +4374,7 @@
     {
       "id": "p9229",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9229.jpg",
@@ -4387,7 +4387,7 @@
     {
       "id": "p9230",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9230.jpg",
@@ -4400,7 +4400,7 @@
     {
       "id": "p9231",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9231.jpg",
@@ -4413,7 +4413,7 @@
     {
       "id": "p9232",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9232.jpg",
@@ -4426,7 +4426,7 @@
     {
       "id": "p9233",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9233.jpg",
@@ -4439,7 +4439,7 @@
     {
       "id": "p9234",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9234.jpg",
@@ -4452,7 +4452,7 @@
     {
       "id": "p9235",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9235.jpg",
@@ -4465,7 +4465,7 @@
     {
       "id": "p9236",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9236.jpg",
@@ -4478,7 +4478,7 @@
     {
       "id": "p9237",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9237.jpg",
@@ -4491,7 +4491,7 @@
     {
       "id": "p9238",
       "title": "Две фигури",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9238.jpg",
@@ -4504,7 +4504,7 @@
     {
       "id": "p9239",
       "title": "Цвете на прозорец",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9239.jpg",
@@ -4517,7 +4517,7 @@
     {
       "id": "p9240",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9240.jpg",
@@ -4530,7 +4530,7 @@
     {
       "id": "p9241",
       "title": "Майка с дете",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9241.jpg",
@@ -4543,7 +4543,7 @@
     {
       "id": "p9242",
       "title": "Женски портрет",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9242.jpg",
@@ -4556,7 +4556,7 @@
     {
       "id": "p9243",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9243.jpg",
@@ -4569,7 +4569,7 @@
     {
       "id": "p9244",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9244.jpg",
@@ -4582,7 +4582,7 @@
     {
       "id": "p9245",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9245.jpg",
@@ -4595,7 +4595,7 @@
     {
       "id": "p9246",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9246.jpg",
@@ -4608,7 +4608,7 @@
     {
       "id": "p9247",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9247.jpg",
@@ -4621,7 +4621,7 @@
     {
       "id": "p9248",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9248.jpg",
@@ -4634,7 +4634,7 @@
     {
       "id": "p9249",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9249.jpg",
@@ -4647,7 +4647,7 @@
     {
       "id": "p9250",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9250.jpg",
@@ -4660,7 +4660,7 @@
     {
       "id": "p9251",
       "title": "Народен мотив",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9251.jpg",
@@ -4673,7 +4673,7 @@
     {
       "id": "p9252",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9252.jpg",
@@ -4686,7 +4686,7 @@
     {
       "id": "p9253",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9253.jpg",
@@ -4699,7 +4699,7 @@
     {
       "id": "p9254",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9254.jpg",
@@ -4712,7 +4712,7 @@
     {
       "id": "p9255",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9255.jpg",
@@ -4725,7 +4725,7 @@
     {
       "id": "p9256",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9256.jpg",
@@ -4738,7 +4738,7 @@
     {
       "id": "p9257",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9257.jpg",
@@ -4751,7 +4751,7 @@
     {
       "id": "p9258",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9258.jpg",
@@ -4764,7 +4764,7 @@
     {
       "id": "p9259",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9259.jpg",
@@ -4777,7 +4777,7 @@
     {
       "id": "p9260",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9260.jpg",
@@ -4790,7 +4790,7 @@
     {
       "id": "p9261",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9261.jpg",
@@ -4803,7 +4803,7 @@
     {
       "id": "p9262",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9262.jpg",
@@ -4816,7 +4816,7 @@
     {
       "id": "p9263",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9263.jpg",
@@ -4829,7 +4829,7 @@
     {
       "id": "p9264",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9264.jpg",
@@ -4842,7 +4842,7 @@
     {
       "id": "p9265",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9265.jpg",
@@ -4855,7 +4855,7 @@
     {
       "id": "p9266",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9266.jpg",
@@ -4868,7 +4868,7 @@
     {
       "id": "p9267",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9267.jpg",
@@ -4881,7 +4881,7 @@
     {
       "id": "p9268",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9268.jpg",
@@ -4894,7 +4894,7 @@
     {
       "id": "p9269",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9269.jpg",
@@ -4907,7 +4907,7 @@
     {
       "id": "p9270",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9270.jpg",
@@ -4920,7 +4920,7 @@
     {
       "id": "p9271",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9271.jpg",
@@ -4933,7 +4933,7 @@
     {
       "id": "p9272",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9272.jpg",
@@ -4946,7 +4946,7 @@
     {
       "id": "p9273",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9273.jpg",
@@ -4959,7 +4959,7 @@
     {
       "id": "p9274",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9274.jpg",
@@ -4972,7 +4972,7 @@
     {
       "id": "p9275",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9275.jpg",
@@ -4985,7 +4985,7 @@
     {
       "id": "p9276",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9276.jpg",
@@ -4998,7 +4998,7 @@
     {
       "id": "p9277",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9277.jpg",
@@ -5011,7 +5011,7 @@
     {
       "id": "p9278",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9278.jpg",
@@ -5024,7 +5024,7 @@
     {
       "id": "p9279",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9279.jpg",
@@ -5037,7 +5037,7 @@
     {
       "id": "p9280",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9280.jpg",
@@ -5050,7 +5050,7 @@
     {
       "id": "p9281",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9281.jpg",
@@ -5063,7 +5063,7 @@
     {
       "id": "p9282",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9282.jpg",
@@ -5076,7 +5076,7 @@
     {
       "id": "p9283",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9283.jpg",
@@ -5089,7 +5089,7 @@
     {
       "id": "p9284",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9284.jpg",
@@ -5102,7 +5102,7 @@
     {
       "id": "p9285",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9285.jpg",
@@ -5115,7 +5115,7 @@
     {
       "id": "p9286",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9286.jpg",
@@ -5128,7 +5128,7 @@
     {
       "id": "p9287",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9287.jpg",
@@ -5141,7 +5141,7 @@
     {
       "id": "p9288",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9288.jpg",
@@ -5154,7 +5154,7 @@
     {
       "id": "p9289",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9289.jpg",
@@ -5167,7 +5167,7 @@
     {
       "id": "p9290",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9290.jpg",
@@ -5180,7 +5180,7 @@
     {
       "id": "p9291",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9291.jpg",
@@ -5193,7 +5193,7 @@
     {
       "id": "p9292",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9292.jpg",
@@ -5206,7 +5206,7 @@
     {
       "id": "p9293",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9293.jpg",
@@ -5219,7 +5219,7 @@
     {
       "id": "p9294",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9294.jpg",
@@ -5232,7 +5232,7 @@
     {
       "id": "p9295",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9295.jpg",
@@ -5245,7 +5245,7 @@
     {
       "id": "p9296",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9296.jpg",
@@ -5258,7 +5258,7 @@
     {
       "id": "p9297",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9297.jpg",
@@ -5271,7 +5271,7 @@
     {
       "id": "p9298",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9298.jpg",
@@ -5284,7 +5284,7 @@
     {
       "id": "p9299",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9299.jpg",
@@ -5297,7 +5297,7 @@
     {
       "id": "p9300",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9300.jpg",
@@ -5310,7 +5310,7 @@
     {
       "id": "p9301",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9301.jpg",
@@ -5323,7 +5323,7 @@
     {
       "id": "p9302",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9302.jpg",
@@ -5336,7 +5336,7 @@
     {
       "id": "p9303",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9303.jpg",
@@ -5349,7 +5349,7 @@
     {
       "id": "p9304",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9304.jpg",
@@ -5362,7 +5362,7 @@
     {
       "id": "p9305",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9305.jpg",
@@ -5375,7 +5375,7 @@
     {
       "id": "p9306",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9306.jpg",
@@ -5388,7 +5388,7 @@
     {
       "id": "p9307",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9307.jpg",
@@ -5401,7 +5401,7 @@
     {
       "id": "p9308",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9308.jpg",
@@ -5414,7 +5414,7 @@
     {
       "id": "p9309",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9309.jpg",
@@ -5427,7 +5427,7 @@
     {
       "id": "p9310",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9310.jpg",
@@ -5440,7 +5440,7 @@
     {
       "id": "p9311",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9311.jpg",
@@ -5453,7 +5453,7 @@
     {
       "id": "p9312",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9312.jpg",
@@ -5466,7 +5466,7 @@
     {
       "id": "p9313",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9313.jpg",
@@ -5479,7 +5479,7 @@
     {
       "id": "p9314",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9314.jpg",
@@ -5492,7 +5492,7 @@
     {
       "id": "p9315",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9315.jpg",
@@ -5505,7 +5505,7 @@
     {
       "id": "p9316",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9316.jpg",
@@ -5518,7 +5518,7 @@
     {
       "id": "p9317",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9317.jpg",
@@ -5531,7 +5531,7 @@
     {
       "id": "p9318",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9318.jpg",
@@ -5544,7 +5544,7 @@
     {
       "id": "p9319",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9319.jpg",
@@ -5557,7 +5557,7 @@
     {
       "id": "p9320",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9320.jpg",
@@ -5570,7 +5570,7 @@
     {
       "id": "p9321",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9321.jpg",
@@ -5583,7 +5583,7 @@
     {
       "id": "p9322",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9322.jpg",
@@ -5596,7 +5596,7 @@
     {
       "id": "p9323",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9323.jpg",
@@ -5609,7 +5609,7 @@
     {
       "id": "p9324",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9324.jpg",
@@ -5622,7 +5622,7 @@
     {
       "id": "p9325",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9325.jpg",
@@ -5635,7 +5635,7 @@
     {
       "id": "p9326",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9326.jpg",
@@ -5648,7 +5648,7 @@
     {
       "id": "p9327",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9327.jpg",
@@ -5661,7 +5661,7 @@
     {
       "id": "p9328",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9328.jpg",
@@ -5674,7 +5674,7 @@
     {
       "id": "p9329",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9329.jpg",
@@ -5687,7 +5687,7 @@
     {
       "id": "p9330",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9330.jpg",
@@ -5700,7 +5700,7 @@
     {
       "id": "p9331",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9331.jpg",
@@ -5713,7 +5713,7 @@
     {
       "id": "p9332",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9332.jpg",
@@ -5726,7 +5726,7 @@
     {
       "id": "p9333",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9333.jpg",
@@ -5739,7 +5739,7 @@
     {
       "id": "p9334",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9334.jpg",
@@ -5752,7 +5752,7 @@
     {
       "id": "p9335",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9335.jpg",
@@ -5765,7 +5765,7 @@
     {
       "id": "p9336",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9336.jpg",
@@ -5778,7 +5778,7 @@
     {
       "id": "p9337",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9337.jpg",
@@ -5791,7 +5791,7 @@
     {
       "id": "p9338",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9338.jpg",
@@ -5804,7 +5804,7 @@
     {
       "id": "p9339",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9339.jpg",
@@ -5817,7 +5817,7 @@
     {
       "id": "p9340",
       "title": "Огледало и ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9340.jpg",
@@ -5830,7 +5830,7 @@
     {
       "id": "p9341",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9341.jpg",
@@ -5843,7 +5843,7 @@
     {
       "id": "p9342",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9342.jpg",
@@ -5856,7 +5856,7 @@
     {
       "id": "p9343",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9343.jpg",
@@ -5869,7 +5869,7 @@
     {
       "id": "p9344",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9344.jpg",
@@ -5882,7 +5882,7 @@
     {
       "id": "p9345",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9345.jpg",
@@ -5895,7 +5895,7 @@
     {
       "id": "p9346",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9346.jpg",
@@ -5908,7 +5908,7 @@
     {
       "id": "p9347",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9347.jpg",
@@ -5921,7 +5921,7 @@
     {
       "id": "p9348",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9348.jpg",
@@ -5934,7 +5934,7 @@
     {
       "id": "p9349",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9349.jpg",
@@ -5947,7 +5947,7 @@
     {
       "id": "p9350",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9350.jpg",
@@ -5960,7 +5960,7 @@
     {
       "id": "p9351",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9351.jpg",
@@ -5973,7 +5973,7 @@
     {
       "id": "p9352",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9352.jpg",
@@ -5986,7 +5986,7 @@
     {
       "id": "p9353",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9353.jpg",
@@ -5999,7 +5999,7 @@
     {
       "id": "p9354",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9354.jpg",
@@ -6012,7 +6012,7 @@
     {
       "id": "p9355",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9355.jpg",
@@ -6025,7 +6025,7 @@
     {
       "id": "p9356",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9356.jpg",
@@ -6038,7 +6038,7 @@
     {
       "id": "p9357",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9357.jpg",
@@ -6051,7 +6051,7 @@
     {
       "id": "p9358",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9358.jpg",
@@ -6064,7 +6064,7 @@
     {
       "id": "p9359",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9359.jpg",
@@ -6077,7 +6077,7 @@
     {
       "id": "p9360",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9360.jpg",
@@ -6090,7 +6090,7 @@
     {
       "id": "p9361",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9361.jpg",
@@ -6103,7 +6103,7 @@
     {
       "id": "p9362",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9362.jpg",
@@ -6116,7 +6116,7 @@
     {
       "id": "p9363",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9363.jpg",
@@ -6129,7 +6129,7 @@
     {
       "id": "p9364",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9364.jpg",
@@ -6142,7 +6142,7 @@
     {
       "id": "p9365",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9365.jpg",
@@ -6155,7 +6155,7 @@
     {
       "id": "p9366",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9366.jpg",
@@ -6168,7 +6168,7 @@
     {
       "id": "p9367",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9367.jpg",
@@ -6181,7 +6181,7 @@
     {
       "id": "p9368",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9368.jpg",
@@ -6194,7 +6194,7 @@
     {
       "id": "p9369",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9369.jpg",
@@ -6207,7 +6207,7 @@
     {
       "id": "p9370",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9370.jpg",
@@ -6220,7 +6220,7 @@
     {
       "id": "p9371",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9371.jpg",
@@ -6233,7 +6233,7 @@
     {
       "id": "p9372",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9372.jpg",
@@ -6246,7 +6246,7 @@
     {
       "id": "p9373",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9373.jpg",
@@ -6259,7 +6259,7 @@
     {
       "id": "p9374",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9374.jpg",
@@ -6272,7 +6272,7 @@
     {
       "id": "p9375",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9375.jpg",
@@ -6285,7 +6285,7 @@
     {
       "id": "p9376",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9376.jpg",
@@ -6298,7 +6298,7 @@
     {
       "id": "p9377",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9377.jpg",
@@ -6311,7 +6311,7 @@
     {
       "id": "p9378",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9378.jpg",
@@ -6324,7 +6324,7 @@
     {
       "id": "p9379",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9379.jpg",
@@ -6337,7 +6337,7 @@
     {
       "id": "p9380",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9380.jpg",
@@ -6350,7 +6350,7 @@
     {
       "id": "p9381",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9381.jpg",
@@ -6363,7 +6363,7 @@
     {
       "id": "p9382",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9382.jpg",
@@ -6376,7 +6376,7 @@
     {
       "id": "p9383",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9383.jpg",
@@ -6389,7 +6389,7 @@
     {
       "id": "p9384",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9384.jpg",
@@ -6402,7 +6402,7 @@
     {
       "id": "p9385",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9385.jpg",
@@ -6415,7 +6415,7 @@
     {
       "id": "p9386",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9386.jpg",
@@ -6428,7 +6428,7 @@
     {
       "id": "p9387",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9387.jpg",
@@ -6441,7 +6441,7 @@
     {
       "id": "p9388",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9388.jpg",
@@ -6454,7 +6454,7 @@
     {
       "id": "p9389",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9389.jpg",
@@ -6467,7 +6467,7 @@
     {
       "id": "p9390",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9390.jpg",
@@ -6480,7 +6480,7 @@
     {
       "id": "p9391",
       "title": "Цветя в стомна",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9391.jpg",
@@ -6493,7 +6493,7 @@
     {
       "id": "p9392",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9392.jpg",
@@ -6506,7 +6506,7 @@
     {
       "id": "p9393",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9393.jpg",
@@ -6519,7 +6519,7 @@
     {
       "id": "p9394",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9394.jpg",
@@ -6532,7 +6532,7 @@
     {
       "id": "p9395",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9395.jpg",
@@ -6545,7 +6545,7 @@
     {
       "id": "p9396",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9396.jpg",
@@ -6558,7 +6558,7 @@
     {
       "id": "p9397",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9397.jpg",
@@ -6571,7 +6571,7 @@
     {
       "id": "p9398",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9398.jpg",
@@ -6584,7 +6584,7 @@
     {
       "id": "p9399",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9399.jpg",
@@ -6597,7 +6597,7 @@
     {
       "id": "p9400",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9400.jpg",
@@ -6610,7 +6610,7 @@
     {
       "id": "p9401",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9401.jpg",
@@ -6623,7 +6623,7 @@
     {
       "id": "p9402",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9402.jpg",
@@ -6636,7 +6636,7 @@
     {
       "id": "p9403",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9403.jpg",
@@ -6649,7 +6649,7 @@
     {
       "id": "p9404",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9404.jpg",
@@ -6662,7 +6662,7 @@
     {
       "id": "p9405",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9405.jpg",
@@ -6675,7 +6675,7 @@
     {
       "id": "p9406",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9406.jpg",
@@ -6688,7 +6688,7 @@
     {
       "id": "p9407",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9407.jpg",
@@ -6701,7 +6701,7 @@
     {
       "id": "p9408",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9408.jpg",
@@ -6714,7 +6714,7 @@
     {
       "id": "p9409",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9409.jpg",
@@ -6727,7 +6727,7 @@
     {
       "id": "p9410",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9410.jpg",
@@ -6740,7 +6740,7 @@
     {
       "id": "p9411",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9411.jpg",
@@ -6753,7 +6753,7 @@
     {
       "id": "p9412",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9412.jpg",
@@ -6766,7 +6766,7 @@
     {
       "id": "p9413",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9413.jpg",
@@ -6779,7 +6779,7 @@
     {
       "id": "p9414",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9414.jpg",
@@ -6792,7 +6792,7 @@
     {
       "id": "p9415",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9415.jpg",
@@ -6805,7 +6805,7 @@
     {
       "id": "p9416",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9416.jpg",
@@ -6818,7 +6818,7 @@
     {
       "id": "p9417",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9417.jpg",
@@ -6831,7 +6831,7 @@
     {
       "id": "p9418",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9418.jpg",
@@ -6844,7 +6844,7 @@
     {
       "id": "p9419",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9419.jpg",
@@ -6857,7 +6857,7 @@
     {
       "id": "p9420",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9420.jpg",
@@ -6870,7 +6870,7 @@
     {
       "id": "p9421",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9421.jpg",
@@ -6883,7 +6883,7 @@
     {
       "id": "p9422",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9422.jpg",
@@ -6896,7 +6896,7 @@
     {
       "id": "p9423",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9423.jpg",
@@ -6909,7 +6909,7 @@
     {
       "id": "p9424",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9424.jpg",
@@ -6922,7 +6922,7 @@
     {
       "id": "p9425",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9425.jpg",
@@ -6935,7 +6935,7 @@
     {
       "id": "p9426",
       "title": "Натюрморт с риба",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9426.jpg",
@@ -6948,7 +6948,7 @@
     {
       "id": "p9427",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9427.jpg",
@@ -6961,7 +6961,7 @@
     {
       "id": "p9428",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9428.jpg",
@@ -6974,7 +6974,7 @@
     {
       "id": "p9429",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9429.jpg",
@@ -6987,7 +6987,7 @@
     {
       "id": "p9430",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9430.jpg",
@@ -7000,7 +7000,7 @@
     {
       "id": "p9431",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9431.jpg",
@@ -7013,7 +7013,7 @@
     {
       "id": "p9432",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9432.jpg",
@@ -7026,7 +7026,7 @@
     {
       "id": "p9433",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9433.jpg",
@@ -7039,7 +7039,7 @@
     {
       "id": "p9434",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9434.jpg",
@@ -7052,7 +7052,7 @@
     {
       "id": "p9435",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9435.jpg",
@@ -7065,7 +7065,7 @@
     {
       "id": "p9436",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9436.jpg",
@@ -7078,7 +7078,7 @@
     {
       "id": "p9437",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9437.jpg",
@@ -7091,7 +7091,7 @@
     {
       "id": "p9438",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9438.jpg",
@@ -7104,7 +7104,7 @@
     {
       "id": "p9439",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9439.jpg",
@@ -7117,7 +7117,7 @@
     {
       "id": "p9440",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9440.jpg",
@@ -7130,7 +7130,7 @@
     {
       "id": "p9441",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9441.jpg",
@@ -7143,7 +7143,7 @@
     {
       "id": "p9442",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9442.jpg",
@@ -7156,7 +7156,7 @@
     {
       "id": "p9443",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9443.jpg",
@@ -7169,7 +7169,7 @@
     {
       "id": "p9444",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9444.jpg",
@@ -7182,7 +7182,7 @@
     {
       "id": "p9445",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9445.jpg",
@@ -7195,7 +7195,7 @@
     {
       "id": "p9446",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9446.jpg",
@@ -7208,7 +7208,7 @@
     {
       "id": "p9447",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9447.jpg",
@@ -7221,7 +7221,7 @@
     {
       "id": "p9448",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9448.jpg",
@@ -7234,7 +7234,7 @@
     {
       "id": "p9449",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9449.jpg",
@@ -7247,7 +7247,7 @@
     {
       "id": "p9450",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9450.jpg",
@@ -7260,7 +7260,7 @@
     {
       "id": "p9451",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9451.jpg",
@@ -7273,7 +7273,7 @@
     {
       "id": "p9452",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9452.jpg",
@@ -7286,7 +7286,7 @@
     {
       "id": "p9453",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9453.jpg",
@@ -7299,7 +7299,7 @@
     {
       "id": "p9454",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9454.jpg",
@@ -7312,7 +7312,7 @@
     {
       "id": "p9455",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9455.jpg",
@@ -7325,7 +7325,7 @@
     {
       "id": "p9456",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9456.jpg",
@@ -7338,7 +7338,7 @@
     {
       "id": "p9457",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9457.jpg",
@@ -7351,7 +7351,7 @@
     {
       "id": "p9458",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9458.jpg",
@@ -7364,7 +7364,7 @@
     {
       "id": "p9459",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9459.jpg",
@@ -7377,7 +7377,7 @@
     {
       "id": "p9460",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9460.jpg",
@@ -7390,7 +7390,7 @@
     {
       "id": "p9461",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9461.jpg",
@@ -7403,7 +7403,7 @@
     {
       "id": "p9462",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9462.jpg",
@@ -7416,7 +7416,7 @@
     {
       "id": "p9463",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9463.jpg",
@@ -7429,7 +7429,7 @@
     {
       "id": "p9464",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9464.jpg",
@@ -7442,7 +7442,7 @@
     {
       "id": "p9465",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9465.jpg",
@@ -7455,7 +7455,7 @@
     {
       "id": "p9466",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9466.jpg",
@@ -7468,7 +7468,7 @@
     {
       "id": "p9467",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9467.jpg",
@@ -7481,7 +7481,7 @@
     {
       "id": "p9468",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9468.jpg",
@@ -7494,7 +7494,7 @@
     {
       "id": "p9469",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9469.jpg",
@@ -7507,7 +7507,7 @@
     {
       "id": "p9470",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9470.jpg",
@@ -7520,7 +7520,7 @@
     {
       "id": "p9471",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9471.jpg",
@@ -7533,7 +7533,7 @@
     {
       "id": "p9472",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9472.jpg",
@@ -7546,7 +7546,7 @@
     {
       "id": "p9473",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9473.jpg",
@@ -7559,7 +7559,7 @@
     {
       "id": "p9474",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9474.jpg",
@@ -7572,7 +7572,7 @@
     {
       "id": "p9475",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9475.jpg",
@@ -7585,7 +7585,7 @@
     {
       "id": "p9476",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9476.jpg",
@@ -7598,7 +7598,7 @@
     {
       "id": "p9477",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9477.jpg",
@@ -7611,7 +7611,7 @@
     {
       "id": "p9478",
       "title": "Натюрморт с плодове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9478.jpg",
@@ -7624,7 +7624,7 @@
     {
       "id": "p9479",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9479.jpg",
@@ -7637,7 +7637,7 @@
     {
       "id": "p9480",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9480.jpg",
@@ -7650,7 +7650,7 @@
     {
       "id": "p9481",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9481.jpg",
@@ -7663,7 +7663,7 @@
     {
       "id": "p9482",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9482.jpg",
@@ -7676,7 +7676,7 @@
     {
       "id": "p9483",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9483.jpg",
@@ -7689,7 +7689,7 @@
     {
       "id": "p9484",
       "title": "Гайдар",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9484.jpg",
@@ -7702,7 +7702,7 @@
     {
       "id": "p9485",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9485.jpg",
@@ -7715,7 +7715,7 @@
     {
       "id": "p9486",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9486.jpg",
@@ -7728,7 +7728,7 @@
     {
       "id": "p9487",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9487.jpg",
@@ -7741,7 +7741,7 @@
     {
       "id": "p9488",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9488.jpg",
@@ -7754,7 +7754,7 @@
     {
       "id": "p9489",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9489.jpg",
@@ -7767,7 +7767,7 @@
     {
       "id": "p9490",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9490.jpg",
@@ -7780,7 +7780,7 @@
     {
       "id": "p9491",
       "title": "Портрет на момиче",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9491.jpg",
@@ -7793,7 +7793,7 @@
     {
       "id": "p9492",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9492.jpg",
@@ -7806,7 +7806,7 @@
     {
       "id": "p9493",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9493.jpg",
@@ -7819,7 +7819,7 @@
     {
       "id": "p9494",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9494.jpg",
@@ -7832,7 +7832,7 @@
     {
       "id": "p9495",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9495.jpg",
@@ -7845,7 +7845,7 @@
     {
       "id": "p9496",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9496.jpg",
@@ -7858,7 +7858,7 @@
     {
       "id": "p9497",
       "title": "Портрет на момче",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9497.jpg",
@@ -7871,7 +7871,7 @@
     {
       "id": "p9498",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9498.jpg",
@@ -7884,7 +7884,7 @@
     {
       "id": "p9499",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9499.jpg",
@@ -7897,7 +7897,7 @@
     {
       "id": "p9500",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9500.jpg",
@@ -7910,7 +7910,7 @@
     {
       "id": "p9501",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9501.jpg",
@@ -7923,7 +7923,7 @@
     {
       "id": "p9502",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9502.jpg",
@@ -7936,7 +7936,7 @@
     {
       "id": "p9503",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9503.jpg",
@@ -7949,7 +7949,7 @@
     {
       "id": "p9504",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9504.jpg",
@@ -7962,7 +7962,7 @@
     {
       "id": "p9505",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9505.jpg",
@@ -7975,7 +7975,7 @@
     {
       "id": "p9506",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9506.jpg",
@@ -7988,7 +7988,7 @@
     {
       "id": "p9507",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9507.jpg",
@@ -8001,7 +8001,7 @@
     {
       "id": "p9508",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9508.jpg",
@@ -8014,7 +8014,7 @@
     {
       "id": "p9509",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9509.jpg",
@@ -8027,7 +8027,7 @@
     {
       "id": "p9510",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9510.jpg",
@@ -8040,7 +8040,7 @@
     {
       "id": "p9511",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9511.jpg",
@@ -8053,7 +8053,7 @@
     {
       "id": "p9512",
       "title": "Нощни къщи",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9512.jpg",
@@ -8066,7 +8066,7 @@
     {
       "id": "p9513",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9513.jpg",
@@ -8079,7 +8079,7 @@
     {
       "id": "p9514",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9514.jpg",
@@ -8092,7 +8092,7 @@
     {
       "id": "p9515",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9515.jpg",
@@ -8105,7 +8105,7 @@
     {
       "id": "p9516",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9516.jpg",
@@ -8118,7 +8118,7 @@
     {
       "id": "p9517",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9517.jpg",
@@ -8131,7 +8131,7 @@
     {
       "id": "p9518",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9518.jpg",
@@ -8144,7 +8144,7 @@
     {
       "id": "p9519",
       "title": "Мъжки портрет",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9519.jpg",
@@ -8157,7 +8157,7 @@
     {
       "id": "p9520",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9520.jpg",
@@ -8170,7 +8170,7 @@
     {
       "id": "p9521",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9521.jpg",
@@ -8183,7 +8183,7 @@
     {
       "id": "p9522",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9522.jpg",
@@ -8196,7 +8196,7 @@
     {
       "id": "p9523",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9523.jpg",
@@ -8209,7 +8209,7 @@
     {
       "id": "p9524",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9524.jpg",
@@ -8222,7 +8222,7 @@
     {
       "id": "p9525",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9525.jpg",
@@ -8235,7 +8235,7 @@
     {
       "id": "p9527",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9527.jpg",
@@ -8248,7 +8248,7 @@
     {
       "id": "p9528",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9528.jpg",
@@ -8261,7 +8261,7 @@
     {
       "id": "p9529",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9529.jpg",
@@ -8274,7 +8274,7 @@
     {
       "id": "p9530",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9530.jpg",
@@ -8287,7 +8287,7 @@
     {
       "id": "p9531",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9531.jpg",
@@ -8300,7 +8300,7 @@
     {
       "id": "p9532",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9532.jpg",
@@ -8313,7 +8313,7 @@
     {
       "id": "p9533",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9533.jpg",
@@ -8326,7 +8326,7 @@
     {
       "id": "p9534",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9534.jpg",
@@ -8339,7 +8339,7 @@
     {
       "id": "p9535",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9535.jpg",
@@ -8352,7 +8352,7 @@
     {
       "id": "p9536",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9536.jpg",
@@ -8365,7 +8365,7 @@
     {
       "id": "p9537",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9537.jpg",
@@ -8378,7 +8378,7 @@
     {
       "id": "p9538",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9538.jpg",
@@ -8391,7 +8391,7 @@
     {
       "id": "p9540",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9540.jpg",
@@ -8404,7 +8404,7 @@
     {
       "id": "p9542",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9542.jpg",
@@ -8417,7 +8417,7 @@
     {
       "id": "p9544",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9544.jpg",
@@ -8430,7 +8430,7 @@
     {
       "id": "p9545",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9545.jpg",
@@ -8443,7 +8443,7 @@
     {
       "id": "p9546",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9546.jpg",
@@ -8456,7 +8456,7 @@
     {
       "id": "p9547",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9547.jpg",
@@ -8469,7 +8469,7 @@
     {
       "id": "p9548",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9548.jpg",
@@ -8482,7 +8482,7 @@
     {
       "id": "p9549",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9549.jpg",
@@ -8495,7 +8495,7 @@
     {
       "id": "p9550",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9550.jpg",
@@ -8508,7 +8508,7 @@
     {
       "id": "p9551",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9551.jpg",
@@ -8521,7 +8521,7 @@
     {
       "id": "p9552",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9552.jpg",
@@ -8534,7 +8534,7 @@
     {
       "id": "p9553",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9553.jpg",
@@ -8547,7 +8547,7 @@
     {
       "id": "p9554",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9554.jpg",
@@ -8560,7 +8560,7 @@
     {
       "id": "p9555",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9555.jpg",
@@ -8573,7 +8573,7 @@
     {
       "id": "p9556",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9556.jpg",
@@ -8586,7 +8586,7 @@
     {
       "id": "p9557",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9557.jpg",
@@ -8599,7 +8599,7 @@
     {
       "id": "p9558",
       "title": "Момче със стол",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9558.jpg",
@@ -8612,7 +8612,7 @@
     {
       "id": "p9559",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9559.jpg",
@@ -8625,7 +8625,7 @@
     {
       "id": "p9560",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9560.jpg",
@@ -8638,7 +8638,7 @@
     {
       "id": "p9562",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9562.jpg",
@@ -8651,7 +8651,7 @@
     {
       "id": "p9563",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9563.jpg",
@@ -8664,7 +8664,7 @@
     {
       "id": "p9564",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9564.jpg",
@@ -8677,7 +8677,7 @@
     {
       "id": "p9565",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9565.jpg",
@@ -8690,7 +8690,7 @@
     {
       "id": "p9566",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9566.jpg",
@@ -8703,7 +8703,7 @@
     {
       "id": "p9567",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9567.jpg",
@@ -8716,7 +8716,7 @@
     {
       "id": "p9568",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9568.jpg",
@@ -8729,7 +8729,7 @@
     {
       "id": "p9569",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9569.jpg",
@@ -8742,7 +8742,7 @@
     {
       "id": "p9570",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9570.jpg",
@@ -8755,7 +8755,7 @@
     {
       "id": "p9571",
       "title": "Портрет на жена",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9571.jpg",
@@ -8768,7 +8768,7 @@
     {
       "id": "p9572",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9572.jpg",
@@ -8781,7 +8781,7 @@
     {
       "id": "p9573",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9573.jpg",
@@ -8794,7 +8794,7 @@
     {
       "id": "p9574",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9574.jpg",
@@ -8807,7 +8807,7 @@
     {
       "id": "p9575",
       "title": "Полски цветя",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9575.jpg",
@@ -8820,7 +8820,7 @@
     {
       "id": "p9576",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9576.jpg",
@@ -8833,7 +8833,7 @@
     {
       "id": "p9577",
       "title": "Натюрморт с фазани",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9577.jpg",
@@ -8846,7 +8846,7 @@
     {
       "id": "p9578",
       "title": "Момче в червено",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9578.jpg",
@@ -8859,7 +8859,7 @@
     {
       "id": "p9579",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9579.jpg",
@@ -8872,7 +8872,7 @@
     {
       "id": "p9580",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9580.jpg",
@@ -8885,7 +8885,7 @@
     {
       "id": "p9581",
       "title": "Интериор с фигура",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9581.jpg",
@@ -8898,7 +8898,7 @@
     {
       "id": "p9582",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9582.jpg",
@@ -8911,7 +8911,7 @@
     {
       "id": "p9583",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9583.jpg",
@@ -8924,7 +8924,7 @@
     {
       "id": "p9584",
       "title": "Фигурална композиция",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9584.jpg",
@@ -8937,7 +8937,7 @@
     {
       "id": "p9585",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9585.jpg",
@@ -8950,7 +8950,7 @@
     {
       "id": "p9586",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9586.jpg",
@@ -8963,7 +8963,7 @@
     {
       "id": "p9588",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9588.jpg",
@@ -8976,7 +8976,7 @@
     {
       "id": "p9589",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9589.jpg",
@@ -8989,7 +8989,7 @@
     {
       "id": "p9590",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9590.jpg",
@@ -9002,7 +9002,7 @@
     {
       "id": "p9591",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9591.jpg",
@@ -9015,7 +9015,7 @@
     {
       "id": "p9592",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9592.jpg",
@@ -9028,7 +9028,7 @@
     {
       "id": "p9593",
       "title": "Интериор с печка",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9593.jpg",
@@ -9041,7 +9041,7 @@
     {
       "id": "p9594",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9594.jpg",
@@ -9054,7 +9054,7 @@
     {
       "id": "p9595",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9595.jpg",
@@ -9067,7 +9067,7 @@
     {
       "id": "p9596",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9596.jpg",
@@ -9080,7 +9080,7 @@
     {
       "id": "p9597",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9597.jpg",
@@ -9093,7 +9093,7 @@
     {
       "id": "p9598",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9598.jpg",
@@ -9106,7 +9106,7 @@
     {
       "id": "p9599",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9599.jpg",
@@ -9119,7 +9119,7 @@
     {
       "id": "p9601",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9601.jpg",
@@ -9132,7 +9132,7 @@
     {
       "id": "p9602",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9602.jpg",
@@ -9145,7 +9145,7 @@
     {
       "id": "p9604",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9604.jpg",
@@ -9158,7 +9158,7 @@
     {
       "id": "p9605",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9605.jpg",
@@ -9171,7 +9171,7 @@
     {
       "id": "p9606",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9606.jpg",
@@ -9184,7 +9184,7 @@
     {
       "id": "p9607",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9607.jpg",
@@ -9197,7 +9197,7 @@
     {
       "id": "p9608",
       "title": "Зимен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9608.jpg",
@@ -9210,7 +9210,7 @@
     {
       "id": "p9609",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9609.jpg",
@@ -9223,7 +9223,7 @@
     {
       "id": "p9610",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9610.jpg",
@@ -9236,7 +9236,7 @@
     {
       "id": "p9611",
       "title": "Натюрморт с праскови",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9611.jpg",
@@ -9249,7 +9249,7 @@
     {
       "id": "p9612",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9612.jpg",
@@ -9262,7 +9262,7 @@
     {
       "id": "p9613",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9613.jpg",
@@ -9275,7 +9275,7 @@
     {
       "id": "p9614",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9614.jpg",
@@ -9288,7 +9288,7 @@
     {
       "id": "p9615",
       "title": "Цветя",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9615.jpg",
@@ -9301,7 +9301,7 @@
     {
       "id": "p9616",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9616.jpg",
@@ -9314,7 +9314,7 @@
     {
       "id": "p9617",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9617.jpg",
@@ -9327,7 +9327,7 @@
     {
       "id": "p9618",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9618.jpg",
@@ -9340,7 +9340,7 @@
     {
       "id": "p9619",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9619.jpg",
@@ -9354,7 +9354,7 @@
     {
       "id": "p9620",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9620.jpg",
@@ -9367,7 +9367,7 @@
     {
       "id": "p9621",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9621.jpg",
@@ -9380,7 +9380,7 @@
     {
       "id": "p9622",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9622.jpg",
@@ -9393,7 +9393,7 @@
     {
       "id": "p9623",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9623.jpg",
@@ -9406,7 +9406,7 @@
     {
       "id": "p9624",
       "title": "Портрет в профил",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9624.jpg",
@@ -9419,7 +9419,7 @@
     {
       "id": "p9625",
       "title": "Вертикален пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9625.jpg",
@@ -9432,7 +9432,7 @@
     {
       "id": "p9626",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9626.jpg",
@@ -9445,7 +9445,7 @@
     {
       "id": "p9627",
       "title": "Портрет на момче",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9627.jpg",
@@ -9458,7 +9458,7 @@
     {
       "id": "p9628",
       "title": "Цветя във ваза",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9628.jpg",
@@ -9471,7 +9471,7 @@
     {
       "id": "p9629",
       "title": "Гайдар",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9629.jpg",
@@ -9484,7 +9484,7 @@
     {
       "id": "p9630",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9630.jpg",
@@ -9497,7 +9497,7 @@
     {
       "id": "p9631",
       "title": "Созопол",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "потвърдено",
       "img": "art/9631.jpg",
@@ -9511,7 +9511,7 @@
     {
       "id": "p9632",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9632.jpg",
@@ -9524,7 +9524,7 @@
     {
       "id": "p9633",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9633.jpg",
@@ -9537,7 +9537,7 @@
     {
       "id": "p9634",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9634.jpg",
@@ -9550,7 +9550,7 @@
     {
       "id": "p9635",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9635.jpg",
@@ -9563,7 +9563,7 @@
     {
       "id": "p9636",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": 2009,
       "title_status": "работно",
       "img": "art/9636.jpg",
@@ -9577,7 +9577,7 @@
     {
       "id": "p9637",
       "title": "Морски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": 2009,
       "title_status": "работно",
       "img": "art/9637.jpg",
@@ -9591,7 +9591,7 @@
     {
       "id": "p9638",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9638.jpg",
@@ -9605,7 +9605,7 @@
     {
       "id": "p9639",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9639.jpg",
@@ -9618,7 +9618,7 @@
     {
       "id": "p9640",
       "title": "Портрет на Гошко",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "потвърдено",
       "img": "art/9640.jpg",
@@ -9632,7 +9632,7 @@
     {
       "id": "p9641",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9641.jpg",
@@ -9645,7 +9645,7 @@
     {
       "id": "p9642",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9642.jpg",
@@ -9658,7 +9658,7 @@
     {
       "id": "p9643",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9643.jpg",
@@ -9671,7 +9671,7 @@
     {
       "id": "p9644",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9644.jpg",
@@ -9697,7 +9697,7 @@
     {
       "id": "p9646",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9646.jpg",
@@ -9710,7 +9710,7 @@
     {
       "id": "p9647",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9647.jpg",
@@ -9723,7 +9723,7 @@
     {
       "id": "p9648",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9648.jpg",
@@ -9736,7 +9736,7 @@
     {
       "id": "p9649",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9649.jpg",
@@ -9749,7 +9749,7 @@
     {
       "id": "p9650",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9650.jpg",
@@ -9762,7 +9762,7 @@
     {
       "id": "p9651",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9651.jpg",
@@ -9775,7 +9775,7 @@
     {
       "id": "p9652",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9652.jpg",
@@ -9788,7 +9788,7 @@
     {
       "id": "p9653",
       "title": "Родопски пейзаж",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9653.jpg",
@@ -9801,7 +9801,7 @@
     {
       "id": "p9654",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9654.jpg",
@@ -9814,7 +9814,7 @@
     {
       "id": "p9655",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9655.jpg",
@@ -9827,7 +9827,7 @@
     {
       "id": "p9656",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9656.jpg",
@@ -9840,7 +9840,7 @@
     {
       "id": "p9657",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9657.jpg",
@@ -9853,7 +9853,7 @@
     {
       "id": "p9658",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9658.jpg",
@@ -9866,7 +9866,7 @@
     {
       "id": "p9659",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9659.jpg",
@@ -9879,7 +9879,7 @@
     {
       "id": "p9660",
       "title": "Пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9660.jpg",
@@ -9892,7 +9892,7 @@
     {
       "id": "p9662",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9662.jpg",
@@ -9905,7 +9905,7 @@
     {
       "id": "p9663",
       "title": "Равнинен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9663.jpg",
@@ -9918,7 +9918,7 @@
     {
       "id": "p9664",
       "title": "Есенен пейзаж",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9664.jpg",
@@ -9931,7 +9931,7 @@
     {
       "id": "p9665",
       "title": "Планински върхове",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9665.jpg",
@@ -9944,7 +9944,7 @@
     {
       "id": "p9666",
       "title": "Портрет на Ганчо",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "потвърдено",
       "img": "art/9666.jpg",
@@ -9958,7 +9958,7 @@
     {
       "id": "p9667",
       "title": "Охрени хълмове",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9667.jpg",
@@ -9971,7 +9971,7 @@
     {
       "id": "p9668",
       "title": "Планински склон",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9668.jpg",
@@ -9984,7 +9984,7 @@
     {
       "id": "p9669",
       "title": "Сив пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9669.jpg",
@@ -9997,7 +9997,7 @@
     {
       "id": "p9670",
       "title": "Планински пейзаж",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9670.jpg",
@@ -10010,7 +10010,7 @@
     {
       "id": "p9671",
       "title": "Къщи в планината",
-      "technique": "",
+      "technique": "акварел",
       "year": null,
       "title_status": "работно",
       "img": "art/9671.jpg",
@@ -10023,7 +10023,7 @@
     {
       "id": "p9672",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9672.jpg",
@@ -10036,7 +10036,7 @@
     {
       "id": "p9673",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9673.jpg",
@@ -10049,7 +10049,7 @@
     {
       "id": "p9674",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9674.jpg",
@@ -10062,7 +10062,7 @@
     {
       "id": "p9675",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9675.jpg",
@@ -10075,7 +10075,7 @@
     {
       "id": "p9676",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9676.jpg",
@@ -10088,7 +10088,7 @@
     {
       "id": "p9677",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9677.jpg",
@@ -10101,7 +10101,7 @@
     {
       "id": "p9678",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9678.jpg",
@@ -10114,7 +10114,7 @@
     {
       "id": "p9679",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9679.jpg",
@@ -10127,7 +10127,7 @@
     {
       "id": "p9680",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9680.jpg",
@@ -10140,7 +10140,7 @@
     {
       "id": "p9681",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9681.jpg",
@@ -10153,7 +10153,7 @@
     {
       "id": "p9682",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9682.jpg",
@@ -10166,7 +10166,7 @@
     {
       "id": "p9683",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9683.jpg",
@@ -10179,7 +10179,7 @@
     {
       "id": "p9684",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9684.jpg",
@@ -10192,7 +10192,7 @@
     {
       "id": "p9685",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9685.jpg",
@@ -10205,7 +10205,7 @@
     {
       "id": "p9686",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9686.jpg",
@@ -10218,7 +10218,7 @@
     {
       "id": "p9687",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9687.jpg",
@@ -10231,7 +10231,7 @@
     {
       "id": "p9688",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9688.jpg",
@@ -10244,7 +10244,7 @@
     {
       "id": "p9689",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9689.jpg",
@@ -10257,7 +10257,7 @@
     {
       "id": "p9690",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9690.jpg",
@@ -10270,7 +10270,7 @@
     {
       "id": "p9691",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9691.jpg",
@@ -10283,7 +10283,7 @@
     {
       "id": "p9692",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9692.jpg",
@@ -10296,7 +10296,7 @@
     {
       "id": "p9693",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9693.jpg",
@@ -10309,7 +10309,7 @@
     {
       "id": "p9694",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9694.jpg",
@@ -10322,7 +10322,7 @@
     {
       "id": "p9695",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9695.jpg",
@@ -10335,7 +10335,7 @@
     {
       "id": "p9696",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9696.jpg",
@@ -10348,7 +10348,7 @@
     {
       "id": "p9697",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9697.jpg",
@@ -10361,7 +10361,7 @@
     {
       "id": "p9698",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9698.jpg",
@@ -10374,7 +10374,7 @@
     {
       "id": "p9699",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9699.jpg",
@@ -10387,7 +10387,7 @@
     {
       "id": "p9700",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9700.jpg",
@@ -10400,7 +10400,7 @@
     {
       "id": "p9701",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9701.jpg",
@@ -10413,7 +10413,7 @@
     {
       "id": "p9702",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9702.jpg",
@@ -10426,7 +10426,7 @@
     {
       "id": "p9703",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9703.jpg",
@@ -10439,7 +10439,7 @@
     {
       "id": "p9704",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9704.jpg",
@@ -10452,7 +10452,7 @@
     {
       "id": "p9705",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9705.jpg",
@@ -10465,7 +10465,7 @@
     {
       "id": "p9706",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9706.jpg",
@@ -10478,7 +10478,7 @@
     {
       "id": "p9707",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9707.jpg",
@@ -10491,7 +10491,7 @@
     {
       "id": "p9708",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9708.jpg",
@@ -10504,7 +10504,7 @@
     {
       "id": "p9709",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9709.jpg",
@@ -10517,7 +10517,7 @@
     {
       "id": "p9710",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9710.jpg",
@@ -10530,7 +10530,7 @@
     {
       "id": "p9711",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9711.jpg",
@@ -10543,7 +10543,7 @@
     {
       "id": "p9712",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9712.jpg",
@@ -10556,7 +10556,7 @@
     {
       "id": "p9713",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9713.jpg",
@@ -10569,7 +10569,7 @@
     {
       "id": "p9714",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9714.jpg",
@@ -10582,7 +10582,7 @@
     {
       "id": "p9715",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9715.jpg",
@@ -10595,7 +10595,7 @@
     {
       "id": "p9716",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9716.jpg",
@@ -10608,7 +10608,7 @@
     {
       "id": "p9717",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9717.jpg",
@@ -10621,7 +10621,7 @@
     {
       "id": "p9718",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9718.jpg",
@@ -10634,7 +10634,7 @@
     {
       "id": "p9719",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9719.jpg",
@@ -10647,7 +10647,7 @@
     {
       "id": "p9720",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9720.jpg",
@@ -10660,7 +10660,7 @@
     {
       "id": "p9721",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9721.jpg",
@@ -10673,7 +10673,7 @@
     {
       "id": "p9722",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9722.jpg",
@@ -10686,7 +10686,7 @@
     {
       "id": "p9723",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9723.jpg",
@@ -10699,7 +10699,7 @@
     {
       "id": "p9724",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9724.jpg",
@@ -10712,7 +10712,7 @@
     {
       "id": "p9725",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9725.jpg",
@@ -10725,7 +10725,7 @@
     {
       "id": "p9726",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9726.jpg",
@@ -10738,7 +10738,7 @@
     {
       "id": "p9728",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9728.jpg",
@@ -10751,7 +10751,7 @@
     {
       "id": "p9729",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9729.jpg",
@@ -10764,7 +10764,7 @@
     {
       "id": "p9730",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9730.jpg",
@@ -10777,7 +10777,7 @@
     {
       "id": "p9731",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9731.jpg",
@@ -10790,7 +10790,7 @@
     {
       "id": "p9732",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9732.jpg",
@@ -10803,7 +10803,7 @@
     {
       "id": "p9734",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9734.jpg",
@@ -10816,7 +10816,7 @@
     {
       "id": "p9735",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9735.jpg",
@@ -10829,7 +10829,7 @@
     {
       "id": "p9736",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9736.jpg",
@@ -10842,7 +10842,7 @@
     {
       "id": "p9737",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9737.jpg",
@@ -10855,7 +10855,7 @@
     {
       "id": "p9738",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9738.jpg",
@@ -10868,7 +10868,7 @@
     {
       "id": "p9739",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9739.jpg",
@@ -10881,7 +10881,7 @@
     {
       "id": "p9740",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9740.jpg",
@@ -10894,7 +10894,7 @@
     {
       "id": "p9741",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9741.jpg",
@@ -10907,7 +10907,7 @@
     {
       "id": "p9742",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9742.jpg",
@@ -10920,7 +10920,7 @@
     {
       "id": "p9743",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9743.jpg",
@@ -10933,7 +10933,7 @@
     {
       "id": "p9744",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9744.jpg",
@@ -10946,7 +10946,7 @@
     {
       "id": "p9745",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9745.jpg",
@@ -10959,7 +10959,7 @@
     {
       "id": "p9746",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9746.jpg",
@@ -10972,7 +10972,7 @@
     {
       "id": "p9747",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9747.jpg",
@@ -10985,7 +10985,7 @@
     {
       "id": "p9748",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9748.jpg",
@@ -10998,7 +10998,7 @@
     {
       "id": "p9749",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9749.jpg",
@@ -11011,7 +11011,7 @@
     {
       "id": "p9750",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9750.jpg",
@@ -11024,7 +11024,7 @@
     {
       "id": "p9751",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9751.jpg",
@@ -11037,7 +11037,7 @@
     {
       "id": "p9752",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9752.jpg",
@@ -11050,7 +11050,7 @@
     {
       "id": "p9753",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9753.jpg",
@@ -11076,7 +11076,7 @@
     {
       "id": "p9755",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9755.jpg",
@@ -11089,7 +11089,7 @@
     {
       "id": "p9756",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9756.jpg",
@@ -11102,7 +11102,7 @@
     {
       "id": "p9757",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9757.jpg",
@@ -11128,7 +11128,7 @@
     {
       "id": "p9759",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9759.jpg",
@@ -11141,7 +11141,7 @@
     {
       "id": "p9760",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9760.jpg",
@@ -11167,7 +11167,7 @@
     {
       "id": "p9762",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9762.jpg",
@@ -11180,7 +11180,7 @@
     {
       "id": "p9763",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9763.jpg",
@@ -11193,7 +11193,7 @@
     {
       "id": "p9764",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9764.jpg",
@@ -11206,7 +11206,7 @@
     {
       "id": "p9765",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9765.jpg",
@@ -11219,7 +11219,7 @@
     {
       "id": "p9766",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9766.jpg",
@@ -11245,7 +11245,7 @@
     {
       "id": "p9768",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9768.jpg",
@@ -11258,7 +11258,7 @@
     {
       "id": "p9769",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9769.jpg",
@@ -11271,7 +11271,7 @@
     {
       "id": "p9770",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9770.jpg",
@@ -11284,7 +11284,7 @@
     {
       "id": "p9771",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9771.jpg",
@@ -11297,7 +11297,7 @@
     {
       "id": "p9772",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9772.jpg",
@@ -11310,7 +11310,7 @@
     {
       "id": "p9773",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9773.jpg",
@@ -11323,7 +11323,7 @@
     {
       "id": "p9774",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9774.jpg",
@@ -11336,7 +11336,7 @@
     {
       "id": "p9775",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9775.jpg",
@@ -11349,7 +11349,7 @@
     {
       "id": "p9776",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9776.jpg",
@@ -11362,7 +11362,7 @@
     {
       "id": "p9777",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9777.jpg",
@@ -11375,7 +11375,7 @@
     {
       "id": "p9778",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9778.jpg",
@@ -11388,7 +11388,7 @@
     {
       "id": "p9779",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9779.jpg",
@@ -11401,7 +11401,7 @@
     {
       "id": "p9780",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9780.jpg",
@@ -11414,7 +11414,7 @@
     {
       "id": "p9781",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9781.jpg",
@@ -11427,7 +11427,7 @@
     {
       "id": "p9782",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9782.jpg",
@@ -11440,7 +11440,7 @@
     {
       "id": "p9783",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9783.jpg",
@@ -11453,7 +11453,7 @@
     {
       "id": "p9784",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9784.jpg",
@@ -11466,7 +11466,7 @@
     {
       "id": "p9785",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9785.jpg",
@@ -11479,7 +11479,7 @@
     {
       "id": "p9786",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9786.jpg",
@@ -11492,7 +11492,7 @@
     {
       "id": "p9787",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9787.jpg",
@@ -11505,7 +11505,7 @@
     {
       "id": "p9788",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9788.jpg",
@@ -11518,7 +11518,7 @@
     {
       "id": "p9789",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9789.jpg",
@@ -11531,7 +11531,7 @@
     {
       "id": "p9790",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9790.jpg",
@@ -11544,7 +11544,7 @@
     {
       "id": "p9791",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9791.jpg",
@@ -11557,7 +11557,7 @@
     {
       "id": "p9792",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9792.jpg",
@@ -11570,7 +11570,7 @@
     {
       "id": "p9793",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9793.jpg",
@@ -11583,7 +11583,7 @@
     {
       "id": "p9794",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9794.jpg",
@@ -11596,7 +11596,7 @@
     {
       "id": "p9795",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9795.jpg",
@@ -11609,7 +11609,7 @@
     {
       "id": "p9796",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9796.jpg",
@@ -11622,7 +11622,7 @@
     {
       "id": "p9797",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9797.jpg",
@@ -11635,7 +11635,7 @@
     {
       "id": "p9798",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9798.jpg",
@@ -11648,7 +11648,7 @@
     {
       "id": "p9799",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9799.jpg",
@@ -11661,7 +11661,7 @@
     {
       "id": "p9800",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9800.jpg",
@@ -11674,7 +11674,7 @@
     {
       "id": "p9801",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9801.jpg",
@@ -11687,7 +11687,7 @@
     {
       "id": "p9802",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9802.jpg",
@@ -11700,7 +11700,7 @@
     {
       "id": "p9803",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9803.jpg",
@@ -11713,7 +11713,7 @@
     {
       "id": "p9804",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9804.jpg",
@@ -11726,7 +11726,7 @@
     {
       "id": "p9805",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9805.jpg",
@@ -11739,7 +11739,7 @@
     {
       "id": "p9806",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9806.jpg",
@@ -11752,7 +11752,7 @@
     {
       "id": "p9807",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9807.jpg",
@@ -11765,7 +11765,7 @@
     {
       "id": "p9808",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9808.jpg",
@@ -11778,7 +11778,7 @@
     {
       "id": "p9809",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9809.jpg",
@@ -11791,7 +11791,7 @@
     {
       "id": "p9810",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9810.jpg",
@@ -11804,7 +11804,7 @@
     {
       "id": "p9811",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9811.jpg",
@@ -11817,7 +11817,7 @@
     {
       "id": "p9812",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9812.jpg",
@@ -11830,7 +11830,7 @@
     {
       "id": "p9813",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9813.jpg",
@@ -11843,7 +11843,7 @@
     {
       "id": "p9814",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9814.jpg",
@@ -11856,7 +11856,7 @@
     {
       "id": "p9815",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9815.jpg",
@@ -11869,7 +11869,7 @@
     {
       "id": "p9816",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9816.jpg",
@@ -11882,7 +11882,7 @@
     {
       "id": "p9817",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9817.jpg",
@@ -11895,7 +11895,7 @@
     {
       "id": "p9818",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9818.jpg",
@@ -11908,7 +11908,7 @@
     {
       "id": "p9819",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9819.jpg",
@@ -11921,7 +11921,7 @@
     {
       "id": "p9820",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9820.jpg",
@@ -11934,7 +11934,7 @@
     {
       "id": "p9821",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9821.jpg",
@@ -11947,7 +11947,7 @@
     {
       "id": "p9822",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9822.jpg",
@@ -11960,7 +11960,7 @@
     {
       "id": "p9823",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9823.jpg",
@@ -11973,7 +11973,7 @@
     {
       "id": "p9824",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9824.jpg",
@@ -11986,7 +11986,7 @@
     {
       "id": "p9825",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9825.jpg",
@@ -11999,7 +11999,7 @@
     {
       "id": "p9826",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9826.jpg",
@@ -12012,7 +12012,7 @@
     {
       "id": "p9827",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9827.jpg",
@@ -12025,7 +12025,7 @@
     {
       "id": "p9828",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9828.jpg",
@@ -12038,7 +12038,7 @@
     {
       "id": "p9829",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9829.jpg",
@@ -12051,7 +12051,7 @@
     {
       "id": "p9830",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9830.jpg",
@@ -12064,7 +12064,7 @@
     {
       "id": "p9831",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9831.jpg",
@@ -12077,7 +12077,7 @@
     {
       "id": "p9832",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9832.jpg",
@@ -12103,7 +12103,7 @@
     {
       "id": "p9834",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9834.jpg",
@@ -12116,7 +12116,7 @@
     {
       "id": "p9835",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9835.jpg",
@@ -12129,7 +12129,7 @@
     {
       "id": "p9836",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9836.jpg",
@@ -12142,7 +12142,7 @@
     {
       "id": "p9837",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9837.jpg",
@@ -12155,7 +12155,7 @@
     {
       "id": "p9838",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9838.jpg",
@@ -12168,7 +12168,7 @@
     {
       "id": "p9839",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9839.jpg",
@@ -12181,7 +12181,7 @@
     {
       "id": "p9840",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9840.jpg",
@@ -12194,7 +12194,7 @@
     {
       "id": "p9841",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9841.jpg",
@@ -12207,7 +12207,7 @@
     {
       "id": "p9842",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9842.jpg",
@@ -12220,7 +12220,7 @@
     {
       "id": "p9843",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9843.jpg",
@@ -12233,7 +12233,7 @@
     {
       "id": "p9844",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9844.jpg",
@@ -12246,7 +12246,7 @@
     {
       "id": "p9845",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9845.jpg",
@@ -12259,7 +12259,7 @@
     {
       "id": "p9846",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9846.jpg",
@@ -12272,7 +12272,7 @@
     {
       "id": "p9847",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9847.jpg",
@@ -12285,7 +12285,7 @@
     {
       "id": "p9848",
       "title": "Созопол",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": 1961,
       "title_status": "потвърдено",
       "img": "art/9848.jpg",
@@ -12299,7 +12299,7 @@
     {
       "id": "p9849",
       "title": "Широка лъка",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "потвърдено",
       "img": "art/9849.jpg",
@@ -12313,7 +12313,7 @@
     {
       "id": "p9850",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9850.jpg",
@@ -12327,7 +12327,7 @@
     {
       "id": "p9851",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9851.jpg",
@@ -12340,7 +12340,7 @@
     {
       "id": "p9852",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9852.jpg",
@@ -12353,7 +12353,7 @@
     {
       "id": "p9853",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9853.jpg",
@@ -12366,7 +12366,7 @@
     {
       "id": "p9854",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9854.jpg",
@@ -12379,7 +12379,7 @@
     {
       "id": "p9855",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9855.jpg",
@@ -12392,7 +12392,7 @@
     {
       "id": "p9856",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9856.jpg",
@@ -12405,7 +12405,7 @@
     {
       "id": "p9857",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9857.jpg",
@@ -12418,7 +12418,7 @@
     {
       "id": "p9858",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9858.jpg",
@@ -12431,7 +12431,7 @@
     {
       "id": "p9859",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9859.jpg",
@@ -12444,7 +12444,7 @@
     {
       "id": "p9860",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9860.jpg",
@@ -12457,7 +12457,7 @@
     {
       "id": "p9861",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9861.jpg",
@@ -12470,7 +12470,7 @@
     {
       "id": "p9862",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9862.jpg",
@@ -12483,7 +12483,7 @@
     {
       "id": "p9863",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9863.jpg",
@@ -12496,7 +12496,7 @@
     {
       "id": "p9864",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9864.jpg",
@@ -12509,7 +12509,7 @@
     {
       "id": "p9865",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9865.jpg",
@@ -12522,7 +12522,7 @@
     {
       "id": "p9866",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9866.jpg",
@@ -12535,7 +12535,7 @@
     {
       "id": "p9867",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9867.jpg",
@@ -12548,7 +12548,7 @@
     {
       "id": "p9868",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9868.jpg",
@@ -12561,7 +12561,7 @@
     {
       "id": "p9869",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9869.jpg",
@@ -12574,7 +12574,7 @@
     {
       "id": "p9870",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9870.jpg",
@@ -12587,7 +12587,7 @@
     {
       "id": "p9871",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9871.jpg",
@@ -12600,7 +12600,7 @@
     {
       "id": "p9872",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9872.jpg",
@@ -12613,7 +12613,7 @@
     {
       "id": "p9873",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9873.jpg",
@@ -12626,7 +12626,7 @@
     {
       "id": "p9874",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9874.jpg",
@@ -12639,7 +12639,7 @@
     {
       "id": "p9875",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9875.jpg",
@@ -12652,7 +12652,7 @@
     {
       "id": "p9876",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9876.jpg",
@@ -12665,7 +12665,7 @@
     {
       "id": "p9877",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9877.jpg",
@@ -12678,7 +12678,7 @@
     {
       "id": "p9878",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9878.jpg",
@@ -12691,7 +12691,7 @@
     {
       "id": "p9879",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9879.jpg",
@@ -12704,7 +12704,7 @@
     {
       "id": "p9880",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-молив",
       "year": null,
       "title_status": "работно",
       "img": "art/9880.jpg",
@@ -12717,7 +12717,7 @@
     {
       "id": "p9881",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-туш",
       "year": null,
       "title_status": "работно",
       "img": "art/9881.jpg",
@@ -12730,7 +12730,7 @@
     {
       "id": "p9882",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9882.jpg",
@@ -12743,7 +12743,7 @@
     {
       "id": "p9883",
       "title": "Скица – пейзаж",
-      "technique": "",
+      "technique": "рисунка-въглен",
       "year": null,
       "title_status": "работно",
       "img": "art/9883.jpg",
@@ -12756,7 +12756,7 @@
     {
       "id": "p9884",
       "title": "Скица – портрет",
-      "technique": "",
+      "technique": "смесена",
       "year": null,
       "title_status": "работно",
       "img": "art/9884.jpg",
@@ -12849,7 +12849,7 @@
     {
       "id": "p9890",
       "title": "Есенен пейзаж с къща на хълма",
-      "technique": "",
+      "technique": "акрил",
       "year": 2007,
       "title_status": "работно",
       "img": "art/9890.jpg",
@@ -12862,7 +12862,7 @@
     {
       "id": "p9891",
       "title": "Есенен пейзаж под лилаво небе",
-      "technique": "",
+      "technique": "акрил",
       "year": 2008,
       "title_status": "работно",
       "img": "art/9891.jpg",
@@ -12875,7 +12875,7 @@
     {
       "id": "p9892",
       "title": "Зелени хълмове с къщи",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9892.jpg",
@@ -12888,7 +12888,7 @@
     {
       "id": "p9893",
       "title": "Улица с червени покриви",
-      "technique": "",
+      "technique": "акрил",
       "year": null,
       "title_status": "работно",
       "img": "art/9893.jpg",
@@ -12901,7 +12901,7 @@
     {
       "id": "p9894",
       "title": "Мъгливо поле с дървета",
-      "technique": "",
+      "technique": "масло",
       "year": null,
       "title_status": "работно",
       "img": "art/9894.jpg",

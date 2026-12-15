@@ -26,7 +26,7 @@ TITLES={
 'Улица с хотел и палма':'Street with Hotel and Palm Tree','Борове над морето':'Pines above the Sea','Лятно поле с къщи':'Summer Field with Houses','Зелен пейзаж с река':'Green Landscape with River',
 'Златни поля и планини':'Golden Fields and Mountains','Есенни хълмове и облаци':'Autumn Hills and Clouds','Есенни хълмове':'Autumn Hills','Късна есен с брези':'Late Autumn with Birches',
 }
-TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','масло, картон':'oil on cardboard','масло, фазер':'oil on hardboard','акварел':'watercolor','акварел, картон':'watercolor on cardboard','снимка':'photograph'}
+TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','масло, картон':'oil on cardboard','масло, фазер':'oil on hardboard','акварел':'watercolor','акварел, картон':'watercolor on cardboard','снимка':'photograph','масло':'oil','акрил':'acrylic','рисунка':'drawing','рисунка-туш':'ink drawing','рисунка-молив':'pencil drawing','рисунка-въглен':'charcoal drawing','смесена':'mixed media'}
 NOTES={
 'На гърба, с ръката на художника: „Мелнишки скали / В. Гайдаров — на Тончо!“. Подпис долу вдясно на лицевата страна: „В. Гайдаров“.':
  'On the back, in the artist’s hand: <span lang="bg">„Мелнишки скали / В. Гайдаров — на Тончо!“</span> (“Melnik Rocks / V. Gaydarov — to Toncho!”). Signature lower right on the front: <span lang="bg">„В. Гайдаров“</span>.',

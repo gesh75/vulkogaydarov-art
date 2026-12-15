@@ -370,7 +370,11 @@ def tech_known(a):
     t=(a.get('technique') or '').strip()
     return bool(t) and t!='снимка'
 def tech_bucket(a):
-    return a['technique'] if tech_known(a) else 'unspecified'
+    if not tech_known(a):return 'unspecified'
+    t=a['technique'].strip()
+    for b in ('масло','акрил','акварел','рисунка','смесена'):
+        if t.startswith(b):return b
+    return t
 def art_genre(a):
     t=a['title'].lower()
     if t.startswith(('рисунка','скица')):return 'drawing'
@@ -658,14 +662,14 @@ ld=[PERSON,{"@context":"https://schema.org","@type":"WebSite","name":"Архив
 write('/',shell('/','Вълко Гайдаров (1937–2009) – дигитален архив на картини и публикации','Дигитален архив на художника Вълко Гайдаров от Девин и Смолян: картини, публикации във вестници и списания от '+RANGE_TO+' г., биография и филми.',body,og=FEAT_OG,ld=ld,hero=hero,active='/x',extra='<link rel="alternate" hreflang="bg" href="'+SITE+'/"><link rel="alternate" hreflang="en" href="'+SITE+'/en/"><link rel="alternate" hreflang="x-default" href="'+SITE+'/">'),[SITE+ai(f,'full')],lastmod=src_lastmod('build.py','data/paintings.json','data/items.json','data/featured.json'))
 
 # ---------- gallery ----------
-techs=sorted({a['technique'] for a in PAINTINGS if tech_known(a)})
+techs=sorted({tech_bucket(a) for a in PAINTINGS if tech_known(a)})
 Npriv=sum(1 for a in PAINTINGS if a.get('origin')=='private')
 Nnew=sum(1 for a in PAINTINGS if a.get('origin')=='added-2026-11')
 unspec_cnt=sum(1 for a in PAINTINGS if not tech_known(a))
 genre_labels=[('landscape','Пейзажи'),('drawing','Рисунки'),('portrait','Портрети'),('still-life','Натюрморти')]
 g_counts={gk:sum(1 for a in PAINTINGS if art_genre(a)==gk) for gk,_ in genre_labels}
 gallery_sub=f'{NP} картини и рисунки на Вълко Гайдаров от семейния архив и частни колекции. Натиснете творба за голям мащаб и каталожни данни.'
-tech_opts=''.join(f'<option value="{E(t)}">{E(t)} ({sum(1 for a in PAINTINGS if a["technique"]==t)})</option>' for t in techs)+(f'<option value="unspecified">Неуточнена техника ({unspec_cnt})</option>' if unspec_cnt else '')
+tech_opts=''.join(f'<option value="{E(t)}">{E(t)} ({sum(1 for a in PAINTINGS if tech_bucket(a)==t)})</option>' for t in techs)+(f'<option value="unspecified">Неуточнена техника ({unspec_cnt})</option>' if unspec_cnt else '')
 gb=(f'<h1>Картини</h1><p class="sub">{gallery_sub}</p><div class="filter-bar gf">'
     f'<div class="filters" role="group" aria-label="Филтър по жанр"><button class="on" data-gg="">Всички ({NP})</button>'
     +''.join(f'<button data-gg="{gk}">{gl} ({g_counts[gk]})</button>' for gk,gl in genre_labels if g_counts[gk])+'</div>'

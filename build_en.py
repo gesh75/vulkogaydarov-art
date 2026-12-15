@@ -218,7 +218,7 @@ write('/en/',en_shell('/en/','Vulko Gaydarov (1937–2009) – digital archive o
 genre_labels_en=[('landscape','Landscapes'),('drawing','Drawings'),('portrait','Portraits'),('still-life','Still Lifes')]
 theme_labels_en=[('hg-smolyan','Smolyan Gallery'),('rhodope','The Rhodopes'),('autumn','Autumn'),('winter','Winter'),('sea','Sea & Coast'),('houses','Houses & Villages')]
 gsub=f'{NP} paintings and drawings by Vulko Gaydarov from the family archive and private collections. Click any work for full view and catalogue notes.'
-tech_opts_en=''.join(f'<option value="{E(t)}">{E(EN.TECH.get(t,t))} ({sum(1 for a in PAINTINGS if a["technique"]==t)})</option>' for t in techs)+(f'<option value="unspecified">Technique unrecorded ({unspec_cnt})</option>' if unspec_cnt else '')
+tech_opts_en=''.join(f'<option value="{E(t)}">{E(EN.TECH.get(t,t))} ({sum(1 for a in PAINTINGS if tech_bucket(a)==t)})</option>' for t in techs)+(f'<option value="unspecified">Technique unrecorded ({unspec_cnt})</option>' if unspec_cnt else '')
 gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     f'<div class="filters" role="group" aria-label="Filter by genre"><button class="on" data-gg="">All ({NP})</button>'
     +''.join(f'<button data-gg="{gk}">{gl} ({g_counts[gk]})</button>' for gk,gl in genre_labels_en if g_counts[gk])+'</div>'
