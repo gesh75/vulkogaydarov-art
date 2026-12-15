@@ -98,6 +98,7 @@ if(gfBar&&ggrid){
   const st={g:"",th:"",t:"",q:"",sort:"cat",limit:48};
   const cnt=$("#gcount"),moreBox=$("#gmore"),moreBtn=$("#gmore-btn"),allBtn=$("#gall-btn");
   const gq=$("#gq"),gsort=$("#gsort"),gtech=$("#gtech");
+  if(gsort&&ggrid.dataset.sortDefault&&!new URLSearchParams(location.search).get("sort")){gsort.value=ggrid.dataset.sortDefault;st.sort=ggrid.dataset.sortDefault}
   let gData=null,gProm=null;
   const ensureData=()=>{
     if(gData)return Promise.resolve(gData);
@@ -139,7 +140,8 @@ if(gfBar&&ggrid){
         }
         return true;
       });
-      if(st.sort==="conf")rows.sort((a,b)=>(b.it.st-a.it.st)||(a.idx-b.idx));
+      if(st.sort==="year")rows.sort((a,b)=>(((+a.it.yr)||9999)-((+b.it.yr)||9999))||(a.idx-b.idx));
+      else if(st.sort==="conf")rows.sort((a,b)=>(b.it.st-a.it.st)||(a.idx-b.idx));
       else if(st.sort==="az")rows.sort((a,b)=>(EN?a.it.te:a.it.t).localeCompare(EN?b.it.te:b.it.t,EN?"en":"bg"));
       if(st.g==="landscape"&&st.sort==="cat")rows.sort((a,b)=>(b.it.feat-a.it.feat)||(a.idx-b.idx));
       const total=rows.length,shown=Math.min(total,st.limit);
@@ -283,6 +285,7 @@ if(sres){
     sres.innerHTML=`<div class="nores"><p>${L("Въведете име, издание или дума от текста. Търсенето обхваща картините, статиите в пресата и хронологията.","Enter a title, publication, or keyword. Search covers paintings, press headlines, and the timeline.")}</p>${help}</div>`;
   }else{
     info.innerHTML='<span class="spin" aria-hidden="true"></span>'+L("Зареждане на търсенето…","Loading search index…");
+    let hitsAll=[],renderHitsNow=null,curType=new URLSearchParams(location.search).get("type")||"";
     const runSearch=ix=>{
       const q=q0.trim().toLowerCase(),qAlt=/[a-z]/i.test(q)?lat2cyr(q):"";
       let terms=[q];if(qAlt&&qAlt!==q)terms.push(qAlt);
@@ -296,7 +299,8 @@ if(sres){
         }
         return s;
       };
-      let hits=ix.map(d=>({d,s:Math.max(score(d,[q],true),qAlt?score(d,[qAlt],true):0)})).filter(h=>h.s);
+      const qn=q.replace(/^vg[-\s]?/,""),numHit=/^\d{3,4}$/.test(qn)?qn:null;
+      let hits=ix.map(d=>({d,s:Math.max(score(d,[q],true),qAlt?score(d,[qAlt],true):0,numHit&&(d.u||"").includes("/"+numHit+"/")?6:0)})).filter(h=>h.s);
       if(!hits.length&&q.includes(" ")){
         const words=q.split(/\s+/).filter(w=>w.length>1);
         const wordsAlt=qAlt?qAlt.split(/\s+/).filter(w=>w.length>1):[];
@@ -310,17 +314,32 @@ if(sres){
         return 0;
       }
       const hi=makeHi(terms);
-      info.textContent=EN?`${hits.length} results for “${q0}”`:`${hits.length} резултата за „${q0}“`;
-      sres.innerHTML=hits.map(({d})=>{
-        const url=(EN&&d.ue)?d.ue:d.u,title=(EN&&d.te)?d.te:d.t,pub=(EN&&d.pe)?d.pe:d.p;
-        const body=(EN&&d.xe)?d.xe:(d.x||"");
-        const lx=body.toLowerCase();
-        const k=body?Math.min(...terms.map(w=>lx.indexOf(w)).filter(v=>v>=0).concat([1e9])):-1;
-        const sn=body&&k<1e9?`<p class="meta">…${hi(body.slice(Math.max(0,k-80),k+140))}…</p>`:"";
-        return `<a class="card" href="${url}">${d.i?`<img src="${d.i}" alt="" loading="lazy">`:""}<div><span class="meta">${esc(d.y)} ${esc(pub)}</span><h3>${hi(title)}</h3>${sn}</div></a>`;
-      }).join("");
+      hitsAll=hits;
+      const renderHits=()=>{
+        const byT={a:0,p:0,c:0};hitsAll.forEach(h=>{byT[h.d.k]=(byT[h.d.k]||0)+1});
+        $$("#stype button").forEach(b=>{const tk=b.dataset.tk;b.classList.toggle("on",tk===curType);b.textContent=b.dataset.label+(hitsAll.length?` (${tk?(byT[tk]||0):hitsAll.length})`:"")});
+        const vis=curType?hitsAll.filter(h=>h.d.k===curType):hitsAll;
+        info.textContent=EN?`${vis.length} of ${hitsAll.length} results for “${q0}”`:`${vis.length} от ${hitsAll.length} резултата за „${q0}“`;
+        sres.innerHTML=vis.length?vis.map(({d})=>{
+          const url=(EN&&d.ue)?d.ue:d.u,title=(EN&&d.te)?d.te:d.t,pub=(EN&&d.pe)?d.pe:d.p;
+          const body=(EN&&d.xe)?d.xe:(d.x||"");
+          const lx=body.toLowerCase();
+          const k=body?Math.min(...terms.map(w=>lx.indexOf(w)).filter(v=>v>=0).concat([1e9])):-1;
+          const sn=body&&k<1e9?`<p class="meta">…${hi(body.slice(Math.max(0,k-80),k+140))}…</p>`:"";
+          return `<a class="card" href="${url}">${d.i?`<img src="${d.i}" alt="" loading="lazy">`:""}<div><span class="meta">${esc(d.y)} ${esc(pub)}</span><h3>${hi(title)}</h3>${sn}</div></a>`;
+        }).join(""):`<div class="nores"><p>${EN?`No results in this section for “${esc(q0)}”.`:`Няма резултати в този раздел за „${esc(q0)}“.`}</p></div>`;
+      };
+      renderHitsNow=renderHits;
+      renderHits();
       return hits.length;
     };
+    document.addEventListener("click",e=>{
+      const b=e.target.closest("#stype button");if(!b)return;
+      curType=b.dataset.tk;$$("#stype button").forEach(x=>x.classList.toggle("on",x===b));
+      const sp=new URLSearchParams(location.search);if(curType)sp.set("type",curType);else sp.delete("type");
+      const qs=sp.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:""));
+      if(renderHitsNow)renderHitsNow();
+    });
     fetch("/search-index.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(ix=>{
       runSearch(ix);
       /* hydrate full OCR press text asynchronously for deep full-text matches */
