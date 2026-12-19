@@ -24,11 +24,17 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
     if(reduced)return;
     kbAnim=driveEl(slides[i].querySelector(".feat-zoom"),TOUR,36000);
   }
+  function preloadSlide(idx){
+    const s=slides[(idx+slides.length)%slides.length];
+    const im=s&&s.querySelector("img");
+    if(im&&im.loading==="lazy")im.loading="eager";
+  }
   function show(i){
     cur=(i+slides.length)%slides.length;
     slides.forEach((s,j)=>s.classList.toggle("on",j===cur));
     dots.forEach((d,j)=>{d.classList.toggle("on",j===cur);d.setAttribute("aria-current",j===cur?"true":"false");});
     if(cnt)cnt.textContent=(cur+1)+" / "+slides.length;
+    preloadSlide(cur);preloadSlide(cur+1);preloadSlide(cur-1);
     startKB(cur);
     if(timer)clearTimeout(timer);
     if(!reduced&&slides.length>1)timer=setTimeout(()=>show(cur+1),18000);
@@ -135,8 +141,9 @@ if(gfBar&&ggrid){
         if(st.th&&!(it.th||[]).includes(st.th))return false;
         if(st.t&&it.tb!==st.t)return false;
         if(q){
-          const hay=(it.n+" "+it.t+" "+it.te+" "+it.tc+" "+it.tce).toLowerCase();
-          if(!hay.includes(q)&&(!qAlt||!hay.includes(qAlt)))return false;
+          const qn=q.replace(/^(?:vg[-\s]?|№\s*)/,"");
+          const hay=(it.n+" vg-"+it.n+" "+it.t+" "+it.te+" "+(it.at||"")+" "+it.tc+" "+it.tce).toLowerCase();
+          if(!hay.includes(q)&&(!qn||!hay.includes(qn))&&(!qAlt||!hay.includes(qAlt)))return false;
         }
         return true;
       });
@@ -299,7 +306,7 @@ if(sres){
         }
         return s;
       };
-      const qn=q.replace(/^vg[-\s]?/,""),numHit=/^\d{3,4}$/.test(qn)?qn:null;
+      const qn=q.replace(/^(?:vg[-\s]?|p(?=\d{4}$)|№\s*)/,""),numHit=/^\d{3,4}$/.test(qn)?qn:null;
       let hits=ix.map(d=>({d,s:Math.max(score(d,[q],true),qAlt?score(d,[qAlt],true):0,numHit&&(d.u||"").includes("/"+numHit+"/")?6:0)})).filter(h=>h.s);
       if(!hits.length&&q.includes(" ")){
         const words=q.split(/\s+/).filter(w=>w.length>1);
@@ -492,8 +499,8 @@ function showConsentBanner(force){
   if($(".cb"))return;
   const b=document.createElement("div");b.className="cb";b.setAttribute("role","region");b.setAttribute("aria-label",L("Съгласие за бисквитки","Cookie consent"));
   const txt=L(
-    'Използваме бисквитки за статистика (Google Analytics 4) и измерване на кампании (Meta), само с Вашето съгласие. <a href="/poveritelnost/">Политика за поверителност</a>.',
-    'We use cookies for analytics (Google Analytics 4) and campaign measurement (Meta) only with your consent. <a href="/en/privacy/">Privacy Policy</a>.'
+    'Използваме бисквитки за статистика (GA4) и кампании (Meta) само с Ваше съгласие. <a href="/poveritelnost/">Поверителност</a>.',
+    'We use analytics (GA4) and campaign (Meta) cookies only with your consent. <a href="/en/privacy/">Privacy</a>.'
   );
   b.innerHTML=`<p>${txt}</p><div class="cb-acts"><button type="button" class="cb-ok">${L("Приемам","Accept")}</button><button type="button" class="cb-no">${L("Отказвам","Decline")}</button></div>`;
   const decide=allow=>{
@@ -503,11 +510,13 @@ function showConsentBanner(force){
         if(allow&&typeof window.zaraz.consent.sendQueuedEvents==="function")window.zaraz.consent.sendQueuedEvents();
       }
     }catch(_){}
+    document.body.classList.remove("has-cb");
     b.remove();
   };
   $(".cb-ok",b).addEventListener("click",()=>decide(true));
   $(".cb-no",b).addEventListener("click",()=>decide(false));
   document.body.appendChild(b);
+  document.body.classList.add("has-cb");
 }
 const initConsent=()=>{if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function")showConsentBanner(false)};
 if(window.zaraz&&window.zaraz.consent&&typeof window.zaraz.consent.setAll==="function")initConsent();
