@@ -14,9 +14,9 @@ import en_data  # noqa: E402
 
 SITE = 'https://vulkogaydarov.art'
 
-# Load canonical paintings (same roman/number disambiguation as build.py)
+# Load canonical paintings (same roman/no-number rule as build.py)
 raw = json.load(open(os.path.join(ROOT, 'data', 'paintings.json'), encoding='utf-8'))
-art = [a for a in raw['items'] if not a.get('portrait')]
+art = [a for a in raw['items'] if not a.get('portrait') and not a.get('hidden')]
 
 def roman(n):
     o = ''
@@ -27,23 +27,20 @@ def roman(n):
 
 groups = {}
 for a in art:
+    if a.get('title_batch') == '2026-12-18':
+        continue
     groups.setdefault(re.sub(r'\s+', ' ', a['title']).strip().lower(), []).append(a)
 
-display_bg = {}
+display_bg = {a['id']: a['title'] for a in art}
 for g in groups.values():
     if len(g) > 1:
         techs = [(a.get('technique') or '').strip() for a in g]
         if len(set(techs)) == len(g) and all(techs):
-            for a in g:
-                display_bg[a['id']] = a['title']
+            continue
         elif len(g) <= 5:
             for k, a in enumerate(sorted(g, key=lambda x: x['id'])):
                 display_bg[a['id']] = f"{a['title']} ({roman(k + 1)})"
-        else:
-            for a in g:
-                display_bg[a['id']] = f"{a['title']} (№ {a['id'][1:]})"
-    else:
-        display_bg[g[0]['id']] = g[0]['title']
+        # Groups > 5: do NOT append (№ XXXX) to displayed titles/descriptions (per Georgi 2026-12-18)
 
 def translate_title(bg_base, bg_disp, pid):
     en_base = en_data.TITLES.get(bg_base, bg_base)

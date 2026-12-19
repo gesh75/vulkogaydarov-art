@@ -29,7 +29,10 @@ def src_lastmod(*rels):
             return datetime.date.fromtimestamp(os.path.getmtime(fp)).isoformat()
     return TODAY
 
-items=json.load(open(S+'data/items.json'))['items'];art=json.load(open(S+'data/paintings.json'))['items']
+items=json.load(open(S+'data/items.json'))['items']
+_ALL_ART=json.load(open(S+'data/paintings.json'))['items']
+art=[a for a in _ALL_ART if not a.get('hidden')]
+_HIDDEN_ART=[a for a in _ALL_ART if a.get('hidden')]
 for i in items:
     v=i['images'];i['images']=ast.literal_eval(v) if isinstance(v,str) else v
 yr=lambda i:(re.search(r'\d{4}',i.get('date') or '') or [''])[0] if re.search(r'\d{4}',i.get('date') or '') else ''
@@ -45,7 +48,10 @@ def roman(n):
         while n>=v:o+=r;n-=v
     return o
 _g={}
-for a_ in art:_g.setdefault(re.sub(r'\s+',' ',a_['title']).strip().lower(),[]).append(a_)
+for a_ in art:
+    if a_.get('title_batch')=='2026-12-18':
+        continue
+    _g.setdefault(re.sub(r'\s+',' ',a_['title']).strip().lower(),[]).append(a_)
 for g_ in _g.values():
     if len(g_)>1:
         # same title + distinct techniques: keep titles plain (technique already shown)
@@ -54,8 +60,7 @@ for g_ in _g.values():
             continue
         if len(g_)<=5:
             for k_,a_ in enumerate(sorted(g_,key=lambda x:x['id'])):a_['title']=f"{a_['title']} ({roman(k_+1)})"
-        else:
-            for a_ in g_:a_['title']=f"{a_['title']} (№ {a_['id'][1:]})"
+        # Groups > 5: do NOT append (№ XXXX) to displayed titles/descriptions (per Georgi 2026-12-18)
 
 LQF=S+'data/lqip-cache.json';LQC=json.load(open(LQF)) if os.path.exists(LQF) else {};_LQC_INIT=len(LQC)
 _IMGVER={}
@@ -1446,6 +1451,13 @@ open(D+'_redirects','w').write(
 '/kartini/9074 /kartini/9013/ 301\n'
 '/en/paintings/9074/ /en/paintings/9013/ 301\n'
 '/en/paintings/9074 /en/paintings/9013/ 301\n'
++(''.join(
+    f'/kartini/{h["id"][1:]}/ /kartini/{h["redirect_to"][1:]}/ 301\n'
+    f'/kartini/{h["id"][1:]} /kartini/{h["redirect_to"][1:]}/ 301\n'
+    f'/en/paintings/{h["id"][1:]}/ /en/paintings/{h["redirect_to"][1:]}/ 301\n'
+    f'/en/paintings/{h["id"][1:]} /en/paintings/{h["redirect_to"][1:]}/ 301\n'
+    for h in _HIDDEN_ART if h.get('redirect_to')
+))
 )
 if len(LQC)!=_LQC_INIT:json.dump(LQC,open(LQF,'w'))
 print('pages',len(pages),'indexable in sitemap; total files',sum(len(f) for _,_,f in os.walk(D)))
