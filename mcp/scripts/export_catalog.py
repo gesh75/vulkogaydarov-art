@@ -27,7 +27,7 @@ def roman(n):
 
 groups = {}
 for a in art:
-    if a.get('title_batch') == '2026-12-18':
+    if a.get('title_batch') in ('2026-12-18', '2026-12-15'):
         continue
     groups.setdefault(re.sub(r'\s+', ' ', a['title']).strip().lower(), []).append(a)
 
