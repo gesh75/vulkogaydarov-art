@@ -1,0 +1,32 @@
+{
+  "note": "Каноничен географски индекс на местата в заглавията на картините на Вълко Гайдаров (2026-12-18). Координатите (lat, lon) са ориентировъчни за статичната SVG карта.",
+  "places": [
+    {"slug": "devin", "bg": "Девин", "en": "Devin", "region": "bg", "lat": 41.743, "lon": 24.400, "pattern": "девин"},
+    {"slug": "smolyan", "bg": "Смолян", "en": "Smolyan", "region": "bg", "lat": 41.577, "lon": 24.701, "pattern": "смолян"},
+    {"slug": "raikovo", "bg": "Райково", "en": "Raykovo", "region": "bg", "lat": 41.563, "lon": 24.731, "pattern": "райково"},
+    {"slug": "shiroka-laka", "bg": "Широка лъка", "en": "Shiroka Laka", "region": "bg", "lat": 41.678, "lon": 24.581, "pattern": "широка лъка"},
+    {"slug": "nevyastata", "bg": "Невястата", "en": "Nevyastata", "region": "bg", "lat": 41.591, "lon": 24.677, "pattern": "невястат"},
+    {"slug": "grebenets", "bg": "Гребенец", "en": "Grebenets", "region": "bg", "lat": 41.770, "lon": 24.420, "pattern": "гребенец"},
+    {"slug": "dolen", "bg": "Долен", "en": "Dolen", "region": "bg", "lat": 41.622, "lon": 23.937, "pattern": "долен"},
+    {"slug": "solishta", "bg": "Солища", "en": "Solishta", "region": "bg", "lat": 41.653, "lon": 24.614, "pattern": "солища"},
+    {"slug": "zabardo", "bg": "Забърдо", "en": "Zabardo", "region": "bg", "lat": 41.787, "lon": 24.651, "pattern": "забърдо"},
+    {"slug": "kosovo", "bg": "Косово", "en": "Kosovo (Rhodopes)", "region": "bg", "lat": 41.883, "lon": 24.721, "pattern": "косово"},
+    {"slug": "trigrad", "bg": "Триград", "en": "Trigrad", "region": "bg", "lat": 41.595, "lon": 24.382, "pattern": "триград"},
+    {"slug": "batak", "bg": "Батак", "en": "Batak", "region": "bg", "lat": 41.943, "lon": 24.217, "pattern": "батак"},
+    {"slug": "vacha", "bg": "Въча", "en": "Vacha", "region": "bg", "lat": 41.910, "lon": 24.442, "pattern": "въча"},
+    {"slug": "zlatograd", "bg": "Златоград", "en": "Zlatograd", "region": "bg", "lat": 41.379, "lon": 25.095, "pattern": "златоград"},
+    {"slug": "srednogortsi", "bg": "Средногорци", "en": "Srednogortsi", "region": "bg", "lat": 41.519, "lon": 24.855, "pattern": "средногорци"},
+    {"slug": "melnik", "bg": "Мелник", "en": "Melnik", "region": "bg", "lat": 41.522, "lon": 23.393, "pattern": "мелник"},
+    {"slug": "sozopol", "bg": "Созопол", "en": "Sozopol", "region": "bg", "lat": 42.418, "lon": 27.696, "pattern": "созопол"},
+    {"slug": "cornwall", "bg": "Корнуол", "en": "Cornwall", "region": "abroad", "lat": 50.266, "lon": -5.053, "pattern": "корнуол"},
+    {"slug": "england", "bg": "Англия (други)", "en": "England (other)", "region": "abroad", "lat": 51.800, "lon": -0.800, "pattern": "английски|англия", "exclude": "корнуол"},
+    {"slug": "toledo", "bg": "Толедо", "en": "Toledo", "region": "abroad", "lat": 39.863, "lon": -4.027, "pattern": "толедо"},
+    {"slug": "prague", "bg": "Прага", "en": "Prague", "region": "abroad", "lat": 50.075, "lon": 14.438, "pattern": "прага"},
+    {"slug": "amsterdam", "bg": "Амстердам", "en": "Amsterdam", "region": "abroad", "lat": 52.368, "lon": 4.904, "pattern": "амстердам"},
+    {"slug": "belgrade", "bg": "Белград", "en": "Belgrade", "region": "abroad", "lat": 44.787, "lon": 20.449, "pattern": "белград"},
+    {"slug": "cairo", "bg": "Кайро", "en": "Cairo", "region": "abroad", "lat": 30.044, "lon": 31.236, "pattern": "кайро"},
+    {"slug": "greece", "bg": "Гърция", "en": "Greece", "region": "abroad", "lat": 39.074, "lon": 21.824, "pattern": "гърция"},
+    {"slug": "cyprus", "bg": "Кипър", "en": "Cyprus", "region": "abroad", "lat": 35.126, "lon": 33.429, "pattern": "кипър"},
+    {"slug": "suzdal", "bg": "Суздал", "en": "Suzdal", "region": "abroad", "lat": 56.422, "lon": 40.449, "pattern": "суздал"}
+  ]
+}

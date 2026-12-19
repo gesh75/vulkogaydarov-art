@@ -73,7 +73,9 @@ PAIR={
     '/kartini/risunki/':'/en/paintings/drawings/',
     '/kartini/portreti/':'/en/paintings/portraits/',
     '/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/',
+    '/mesta/':'/en/places/',
     '/yubiley-2027/':'/en/90th-anniversary/',
+    '/yubiley-2027/press-kit/':'/en/90th-anniversary/press-kit/',
     '/biografiya/':'/en/biography/',
     '/galeriya-smolyan/':'/en/smolyan-gallery/',
     '/izlozhbi/':'/en/exhibitions/',
@@ -95,9 +97,9 @@ for a in art:PAIR[f'/kartini/{a["id"][1:]}/']=f'/en/paintings/{a["id"][1:]}/'
 EN2BG={v:k for k,v in PAIR.items()}
 
 NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact'),('/domino/','Domino Art Galleries')]
+ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact'),('/domino/','Domino Art Galleries')]
 ARCH_GROUPS_EN=[
-    ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
+    ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
     ('Prints & Partners',[('/en/prints/','Museum Prints')]),
     ('Support & Contact',[('/en/support/','Support the Archive'),('/en/about/','About & Contact')]),
 ]
@@ -185,7 +187,7 @@ def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o"
 def card_en(i,aid=None):
     b=badge_en(i)
     ida=f' id="{aid}"' if aid else ''
-    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><h3>{E(press_title_en(i))}</h3><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
+    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><p class="card-h">{E(press_title_en(i))}</p><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
 
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
@@ -234,7 +236,7 @@ gb=(f'<h1>Paintings</h1><p class="sub">{gsub}</p><div class="filter-bar gf">'
     +f'<div class="grid" id="ggrid" data-src="/assets/gallery-data.json?v={GDV}" data-total="{NP}">'+''.join(fig_en(a,lazy=(k>7)) for k,a in enumerate(PAINTINGS[:48]))+'</div>'
     +f'<div class="gmore" id="gmore"><button type="button" class="btn" id="gmore-btn">Load 48 more</button><button type="button" class="btn alt" id="gall-btn">Show all ({NP})</button></div>'
     +f'<p class="meta" style="text-align:center;margin-top:8px"><a href="/en/paintings/catalogue/">Complete HTML index of all {NP} works (no JavaScript required) →</a></p>'
-    +'<p class="more">Curated pages: <a href="/en/paintings/smolyan-gallery/">Art Gallery – Smolyan Collection</a> · <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/winter/">Winter</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a></p>'
+    +'<p class="more">Curated pages: <a href="/en/paintings/smolyan-gallery/">Art Gallery – Smolyan Collection</a> · <a href="/en/paintings/rhodopes/">The Rhodopes</a> · <a href="/en/paintings/autumn/">Autumn</a> · <a href="/en/paintings/winter/">Winter</a> · <a href="/en/paintings/sea/">Sea &amp; Coast</a> · <a href="/en/paintings/drawings/">Drawings</a> · <a href="/en/paintings/portraits/">Portraits</a> · <a href="/en/places/">Places Map</a></p>'
     +'<p class="more">More in the archive: <a href="/en/archive-photos/">Archive photographs</a> – works preserved only in photographs · <a href="/en/collection/">From Vulko’s Collection</a> – works by other artists</p>')
 _kat_en=''.join(f'<li><a href="/en/paintings/{a["id"][1:]}/"><b>{E(title_en(a))}</b></a> <span class="meta">No. {a["id"][1:]}{(" · "+E(tech_en(a))) if tech_known(a) and tech_en(a) else ""}{(" · "+str(a["year"])) if a.get("year") else ""}</span></li>' for a in PAINTINGS)
 write('/en/paintings/catalogue/',en_shell('/en/paintings/catalogue/',f'Complete Catalogue of Paintings ({NP}) – Vulko Gaydarov',f'Complete static HTML list with direct links to all {NP} paintings and drawings by Vulko Gaydarov.',f'<nav class="crumb" aria-label="Breadcrumb"><a href="/en/paintings/">← Paintings</a></nav><h1>Complete Catalogue ({NP} works)</h1><p class="sub">Direct links to all {NP} works in the archive.</p><ol class="prose">{_kat_en}</ol>',og='/img/og/a-0001.jpg',ld=[crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),('Complete Catalogue','/en/paintings/catalogue/'))],active='/en/paintings/'),[],lastmod=src_lastmod('data/paintings.json','build_en.py','en_data.py'))
@@ -787,7 +789,7 @@ def _print_card_en(pid):
     sub=urllib.parse.quote(f'Museum print inquiry VG-{n} – {te}')
     return (f'<article class="print-card" id="vg-{n}">'
             f'<a class="lq" href="/en/paintings/{n}/" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" srcset="{ai(a,480)} 480w,{ai(a,1000)} 1000w" sizes="(max-width:640px) 92vw,(max-width:1040px) 46vw,380px" width="{a["w"]}" height="{a["h"]}" alt="{E(en_alt(a))}" draggable="false" loading="lazy" decoding="async"></a>'
-            f'<div class="print-body"><span class="catno">Cat. No. VG-{n}</span><h3><a href="/en/paintings/{n}/">{E(te)}</a></h3>'
+            f'<div class="print-body"><span class="catno">Cat. No. VG-{n}</span><p class="card-h"><a href="/en/paintings/{n}/">{E(te)}</a></p>'
             f'<p class="meta">{E(" · ".join(meta_bits))}</p>'
             f'<p class="print-act"><a class="btn" href="mailto:{EMAIL}?subject={sub}">Reserve print</a> <a class="btn alt" href="/en/paintings/{n}/">View artwork</a></p></div></article>')
 
@@ -810,10 +812,10 @@ _jub_en=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">← Home</
 <h1>90th Birth Anniversary of Vulko Gaydarov</h1>
 <p class="sub">On 27 January 2027 we mark 90 years since the birth of the Bulgarian painter Vulko Gaydarov (Devin, 1937 – Sofia, 2009). This digital archive preserves and organizes his paintings, drawings, and press record ahead of the anniversary.</p>
 <div class="jub-grid">
-  <div class="jub-card"><span class="kick">Digital Catalogue</span><h3>{NP} works</h3><p>Oils, watercolours, acrylics, and drawings from the family archive and Art Gallery – Smolyan, in Bulgarian and English.</p></div>
-  <div class="jub-card"><span class="kick">Press &amp; Documents</span><h3>{len(items)} items</h3><p>Articles, catalogues, and archival records ({RANGE}) from Regional Library “Nikolay Vranchev” – Smolyan and State Archives – Smolyan.</p></div>
-  <div class="jub-card"><span class="kick">Smolyan Gallery</span><h3>41 works</h3><p>Paintings and watercolours (1965–1991) held in the permanent collection of the Art Gallery – Smolyan with inventory numbers.</p></div>
-  <div class="jub-card"><span class="kick">Films &amp; AI Access</span><h3>2 films · MCP</h3><p>Documentary films on YouTube and an open read-only MCP server for researchers and AI assistants.</p></div>
+  <div class="jub-card"><span class="kick">Digital Catalogue</span><p class="jub-val">{NP} works</p><p>Oils, watercolours, acrylics, and drawings from the family archive and Art Gallery – Smolyan, in Bulgarian and English.</p></div>
+  <div class="jub-card"><span class="kick">Press &amp; Documents</span><p class="jub-val">{len(items)} items</p><p>Articles, catalogues, and archival records ({RANGE}) from Regional Library “Nikolay Vranchev” – Smolyan and State Archives – Smolyan.</p></div>
+  <div class="jub-card"><span class="kick">Smolyan Gallery</span><p class="jub-val">41 works</p><p>Paintings and watercolours (1965–1991) held in the permanent collection of the Art Gallery – Smolyan with inventory numbers.</p></div>
+  <div class="jub-card"><span class="kick">Films &amp; AI Access</span><p class="jub-val">2 films · MCP</p><p>Documentary films on YouTube and an open read-only MCP server for researchers and AI assistants.</p></div>
 </div>
 <div class="text prose">
   <h2>Curated highlights</h2>
@@ -828,9 +830,57 @@ _jub_en=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">← Home</
   <h2>Own a painting or archival document?</h2>
   <p>Ahead of the anniversary we are documenting works in private collections (dimensions, year, inscriptions on the back) and personal memories. Write to <a href="mailto:{EMAIL}?subject={urllib.parse.quote("Work or memory for 2027 Anniversary – Vulko Gaydarov")}">{EMAIL}</a> (anonymity respected).</p>
 </div>
-<p class="share"><a class="btn" href="/en/paintings/">Browse catalogue ({NP}) →</a> <a class="btn alt" href="/en/exhibitions/">Exhibitions</a> <a class="btn alt" href="/en/support/">Support the Archive</a></p>'''
+<p class="share"><a class="btn" href="/en/paintings/">Browse catalogue ({NP}) →</a> <a class="btn alt" href="/en/90th-anniversary/press-kit/">Press Kit (PDF)</a> <a class="btn alt" href="/en/places/">Places Map</a> <a class="btn alt" href="/en/exhibitions/">Exhibitions</a> <a class="btn alt" href="/en/support/">Support the Archive</a></p>'''
 _jub_ld_en={"@context":"https://schema.org","@type":"Event","name":"90th Birth Anniversary of Vulko Gaydarov (1937–2027)","startDate":"2027-01-27","eventStatus":"https://schema.org/EventScheduled","about":{"@id":PERSON_ID},"description":"90th birth anniversary of the Bulgarian painter Vulko Gaydarov (27 Jan 1937 – 7 Feb 2009).","location":{"@type":"VirtualLocation","url":SITE+"/en/90th-anniversary/"},"organizer":{"@type":"Organization","name":"Vulko Gaydarov Archive","url":SITE+"/"}}
 write('/en/90th-anniversary/',en_shell('/en/90th-anniversary/','90th Birth Anniversary of Vulko Gaydarov (27 Jan 2027)','Dedicated hub for the 90th birth anniversary of Vulko Gaydarov (27 Jan 1937 – 27 Jan 2027): digital catalogue, exhibitions, films, press archive, and media inquiries.',_jub_en,og='/img/og/a-0356.jpg',ld=[_jub_ld_en,crumbs_en(('Home','/en/'),('90th Anniversary 2027','/en/90th-anniversary/'))],active='/en/90th-anniversary/'),[SITE+ai(art_by_id['p0356'],'full')],lastmod=src_lastmod('build_en.py','data/paintings.json'))
+
+# ---------- EN Printable Press Kit (27.01.2027) ----------
+_pk_figs_en=''.join(f'<figure><img src="{ai(art_by_id[_pid],480)}" width="{art_by_id[_pid]["w"]}" height="{art_by_id[_pid]["h"]}" alt="{E(en_alt(art_by_id[_pid]))}" loading="lazy"><figcaption><b>{E(title_en(art_by_id[_pid]))}</b><br>VG-{_pid[1:]}{(" · "+E(tech_en(art_by_id[_pid]))) if tech_known(art_by_id[_pid]) and tech_en(art_by_id[_pid]) else ""}{(" · "+str(art_by_id[_pid]["year"])) if art_by_id[_pid].get("year") else ""}</figcaption></figure>' for _pid in _PK_IDS if _pid in art_by_id)
+_pk_en=f'''<nav class="crumb noprint" aria-label="Breadcrumb"><a href="/en/90th-anniversary/">← 90th Anniversary 2027</a></nav>
+<span class="kick">Press Kit · 90th Birth Anniversary (27 Jan 2027)</span>
+<h1>Media &amp; Institutional Press Kit</h1>
+<p class="sub">Verified facts, ready-to-publish biographies, and curated artworks by Vulko Gaydarov (1937–2009). <span class="noprint">To save as PDF, use <b>Print → Save as PDF</b> (<code>Ctrl/⌘+P</code>).</span></p>
+<div class="pk-box">
+  <h2>Short bio (50 words)</h2>
+  <p>Vulko Gaydarov (27 January 1937, Devin – 7 February 2009, Sofia) was a Bulgarian painter celebrated for his Rhodope landscapes and watercolours. Trained under Prof. Nenko Balkanski at the National Academy of Art (1964), he led the Art Gallery – Smolyan until 2003. January 27, 2027 marks his 90th birth anniversary.</p>
+</div>
+<div class="pk-box">
+  <h2>Extended biography</h2>
+  <p>Born in Devin on 27 January 1937, Vulko Gaydarov graduated in Painting at the Academy of Fine Arts in Sofia in 1964 under Prof. Nenko Balkanski. Associated with the Art Gallery – Smolyan from its founding in 1964, he served as curator and longtime director until 2003, leading 18 editions of the international plein-airs (1981–1998, 180 artists from 26 countries). His oeuvre spans oils, acrylics, watercolours, portraits, and drawings of the Rhodopes, the Black Sea coast, and journeys across England, Spain, Czechia, the Netherlands, Serbia, Egypt, Greece, and Cyprus.</p>
+  <p>Ahead of his 90th anniversary (27 January 2027), the digital archive <b>vulkogaydarov.art</b> brings together <b>{NP} artworks</b>, <b>{len(items)} press items and archival documents ({RANGE})</b>, two documentary films, and a read-only MCP server.</p>
+</div>
+<div class="pk-box">
+  <h2>Key facts &amp; mandatory credits</h2>
+  <ul>
+    <li><b>Born / died:</b> 27 Jan 1937 (Devin) – 7 Feb 2009 (Sofia); buried 9 Feb 2009 (Devin).</li>
+    <li><b>Anniversary:</b> <b>90th Birth Anniversary</b> on 27 January 2027.</li>
+    <li><b>Credits:</b> library press scans — <b>Regional Library “Nikolay Vranchev” – Smolyan</b>; archival records — <b>State Archives – Smolyan</b>; gallery collection — <b>Art Gallery – Smolyan</b>; paintings — <b>Vulko Gaydarov Archive</b> with catalogue number <code>VG-XXXX</code>.</li>
+    <li><b>Status:</b> non-commercial digital archive. Original paintings are not for sale.</li>
+    <li><b>Press &amp; high-res requests:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    <li><b>Official links:</b> {SITE}/en/ · {YT_URL} · {FB_URL} · {IG_URL} · Wikidata <code>Q141796012</code></li>
+  </ul>
+</div>
+<h2>Selected press images (high-res upon request)</h2>
+<div class="pk-grid">{_pk_figs_en}</div>'''
+write('/en/90th-anniversary/press-kit/',en_shell('/en/90th-anniversary/press-kit/','Press Kit – 90th Anniversary of Vulko Gaydarov (27 Jan 2027)','Official press kit for the 90th birth anniversary of Vulko Gaydarov: verified facts, ready-to-publish biographies, mandatory credits, and selected artworks.',_pk_en,og='/img/og/a-0356.jpg',ld=[crumbs_en(('Home','/en/'),('90th Anniversary 2027','/en/90th-anniversary/'),('Press Kit','/en/90th-anniversary/press-kit/'))],active='/en/90th-anniversary/'),[],lastmod=src_lastmod('build_en.py','data/paintings.json'))
+
+# ---------- EN Places Map ----------
+_bg_svg_en=_svg_map(_pl_bg,22.8,28.1,41.2,42.7,520,280,'en')
+_ab_svg_en=_svg_map(_pl_ab,-8.0,43.0,28.5,58.5,520,280,'en')
+_pl_chips_en='<div class="place-chips">'+''.join(f'<a href="#{pl["slug"]}">{E(pl["en"])} <span>({len(ws)})</span></a>' for pl,ws in _pl_with if ws)+'</div>'
+_pl_secs_en=''.join(
+    f'<section class="place-sec" id="{pl["slug"]}"><h2>{E(pl["en"])} <span>{len(ws)} {"work" if len(ws)==1 else "works"}</span></h2><div class="grid">'+''.join(fig_en(a,lazy=True) for a in ws)+'</div></section>'
+    for pl,ws in _pl_with if ws
+)
+_mesta_en=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/paintings/">← Paintings</a></nav>
+<h1>Places of Vulko Gaydarov</h1>
+<p class="sub">Geographic index of <b>{_total_mapped} works</b> across {len(_pl_bg)+len(_pl_ab)} named locations — from the Rhodopes and Sozopol to England, Spain, Czechia, the Netherlands, Serbia, Egypt, Greece, Cyprus, and Suzdal. Counts update automatically as new titles are confirmed.</p>
+<div class="place-maps">
+  <div class="place-map-box"><h2>The Rhodopes &amp; Bulgaria</h2>{_bg_svg_en}</div>
+  <div class="place-map-box"><h2>Travels Abroad</h2>{_ab_svg_en}</div>
+</div>
+{_pl_chips_en}{_pl_secs_en}'''
+write('/en/places/',en_shell('/en/places/','Places of Vulko Gaydarov – Map of Painted Locations','Geographic index of the Rhodope Mountains, Bulgaria, and Europe in Vulko Gaydarov’s paintings: Devin, Smolyan, Shiroka Laka, Sozopol, Cornwall, Toledo, Cairo, and more.',_mesta_en,og='/img/og/a-0001.jpg',ld=[{"@context":"https://schema.org","@type":"CollectionPage","name":"Places of Vulko Gaydarov","url":SITE+"/en/places/","inLanguage":"en","about":{"@id":PERSON_ID},"numberOfItems":_total_mapped},crumbs_en(('Home','/en/'),('Paintings','/en/paintings/'),('Places Map','/en/places/'))],active='/en/places/'),[],lastmod=src_lastmod('data/places.json','data/paintings.json','build_en.py'))
 
 # ---------- EN search ----------
 sbe='<h1>Search the Archive</h1><form class="sform" action="/en/search/" method="get"><input id="sq" name="q" type="search" placeholder="Title, publication, keyword…" aria-label="Search" autofocus><button class="btn" type="submit">Search</button></form><div class="filters" id="stype" role="group" aria-label="Result type"><button class="on" data-tk="" data-label="All">All</button><button data-tk="a" data-label="Paintings">Paintings</button><button data-tk="p" data-label="Press">Press</button><button data-tk="c" data-label="Pages">Pages</button></div><p class="meta" id="sinfo" role="status" aria-live="polite"></p><div id="sres" class="cards"></div><noscript><p>JavaScript is required for search.</p></noscript>'
