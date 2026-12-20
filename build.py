@@ -791,6 +791,7 @@ for a in art:
     cite_str=f'Вълко Гайдаров, „{a["title"]}“, Кат. № VG-{n}, Архив „Вълко Гайдаров“, {SITE}/kartini/{n}/'
     arch_box=f'''<details class="arch-meta"><summary>Каталожни и архивни данни (№ VG-{n})</summary>{"".join(f"<p>{E(x)}</p>" for x in arch_notes)}<p>Притежавате ли информация за година, размер, техника или местонахождение на тази творба? <a href="/za-arhiva/#kontakt">Свържете се с архива →</a></p></details>'''
     artnote=(f'<p class="artnote">{E(a["note"])}</p>' if a.get('note') else '')
+    if a['id']=='p0396':artnote+='<p class="artnote">Автопортрет със самоснимачка от Вълко Гайдаров. Свободен лиценз за тази фотография: CC BY-SA 4.0. / Self-timer portrait by Valko Gaydarov. Released under CC BY-SA 4.0.</p>'
     insc=''
     if a.get('inscription_img'):
         iw,ih=a.get('inscription_w') or '',a.get('inscription_h') or ''
