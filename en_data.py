@@ -650,3 +650,123 @@ TITLES.update({
     'Лято – Гърция': 'Summer – Greece',
     'Вечер – Смолян': 'Evening – Smolyan',
 })
+
+QN_EN={
+ "fam-1980-belezhka-ruski-6": "Handwritten note.",
+ "fam-1980-kurdov-cvyat": "Clipping; the left edge of the column is cut off.",
+ "fam-1980-ralcheva-zhivopisen-svyat": "Clipping; the name of the newspaper is not visible.",
+ "fam-1985-harakteristika": "Photograph of the typescript sheet with blue typewriter ribbon; the signatures and stamp are partially visible.",
+ "fam-1986-akvarel-dobrev": "Two pages of typescript; the right-hand edge of the first page is slightly cut off in the photograph.",
+ "fam-1986-bagri-narodna-kultura": "Clipping; the name of the newspaper is a handwritten note, the issue and date are from a pasted printed strip.",
+ "fam-1988-bozhkov-slovo-pazardzhik": "Printed text on 2 pages with a handwritten note.",
+ "fam-1997-diplyana-zhivopis": "Photographs of both sides of the leaflet; the address and telephone numbers are covered over.",
+ "fam-1999-galeriya-35-godini": "Clipping; the newspaper name “Otzvuk” is a handwritten note on it.",
+ "rb-smolyan-10": "Above the article there is a reproduction with the caption “Late Autumn” (Vulko Gaydarov). The page number is not legible from the clipping.",
+ "rb-smolyan-12": "The upper right end of the title is cut off in the scanning. The library reported (20.11.2026) that it cannot scan the page again: the newspapers are bound without a white margin and the edge cannot be gripped.",
+ "rb-smolyan-13": "Clear, complete",
+ "rb-smolyan-14": "The right strip of the scanning is slightly cut off; the obvious line endings have been completed. The library reported (20.11.2026) that it cannot scan the page again: the newspapers are bound without a white margin and the edge cannot be gripped.",
+ "rb-smolyan-15": "The page also contains other material (a review of amateur activities in Devin; the editorial address), which has not been transcribed. The top edge is cut off.",
+ "rb-smolyan-16": "The whole text is an interview; Gaydarov speaks as director.",
+ "rb-smolyan-17": "Clear, complete",
+ "rb-smolyan-19": "Clear, complete, high resolution",
+ "rb-smolyan-20": "Includes a second inset “Awarded Creators” on the same page.",
+ "rb-smolyan-21": "Signature (RU) – probably from the editorial office.",
+ "rb-smolyan-23": "In places the print has faded; one word is [illegible].",
+ "rb-smolyan-25": "“Winter in Smolyan” is also mentioned as part of the third exhibition (No. 22).",
+ "rb-smolyan-27": "The scan was replaced on 20.11.2026 with a more legible repeat scan from the library and the text was checked anew. In the lower part of the column the print has faded; one illegible letter has been supplied in square brackets. The original scan is narrow (1230 pixels).",
+ "rb-smolyan-28": "Also contains a second poem, “At the Window”.",
+ "rb-smolyan-29": "Signature (RU). The opening is scheduled, not reported as having taken place.",
+ "rb-smolyan-30": "The page also has reproductions captioned hon. artist Milka Peykova and “Stefana Bakalova” — they are not part of the interview text.",
+ "rb-smolyan-32": "The original scan is small (1340×2290 pixels). For reading here an enlarged image is given; the original unprocessed scan is accessible via the link below it.",
+ "rb-smolyan-34": "Clear, complete",
+ "rb-smolyan-35": "The reference also indicates parallel publication in “Rodopski Ustrem”; in this shipment only the publication in “Zdravets”, p. 2, was sent.",
+ "rb-smolyan-36": "Excellent, colour, complete. The most valuable file",
+ "rb-smolyan-37": "Clear, complete",
+ "rb-smolyan-38": "Clear, complete",
+ "rb-smolyan-39": "Clear. Page 1 is only the article banner, page 2 is the continuation",
+ "rb-smolyan-40": "At the top in the frame there is a reproduction “Rhodope Girl” (Vulko Gaydarov). The page number is not visible from the clipping.",
+ "rb-smolyan-41": "The scan also includes the neighbouring article “Children Draw Peace” by Georgi Krumov and a photo-study by Sasho Sarandaliev — they are not part of the text of No. 41.",
+ "rb-smolyan-42": "Photo: Vasil Peltekov (reproduction of a landscape above the headline).",
+ "rb-smolyan-44": "The original scan is small (1308×3240 pixels). For reading an enlarged image is given here; the original unprocessed scan is available via the link below it.",
+ "rb-smolyan-44_1": "The scan is a whole page of “Zdravets” (no. 8, p. 6) with reproductions, including “Self-Portrait”. SBH membership is stated explicitly as 1973 — matches the website.",
+ "rb-smolyan-45": "The page is according to the library's inventory (p. 3). The text prints “The exhibition will be opened by the middle of March” (probably “open”).",
+ "rb-smolyan-46": "The main source under bibliographic reference 37/2026, No. 46. The library corrected the source: the newspaper is “Otechestven Glas” (Plovdiv), no. 54, 17.03.1988, and not “Otechestven Front”, as in the reference. The clipping does not show the newspaper masthead. A shorter version of the same text was published in “Rodopski Ustrem” on 6 May 1988 (see No. 46.1).",
+ "rb-smolyan-46_1": "This is a “see also” to inventory No. 46. The main source – Prof. Atanas Bozhkov's article “With Emotional Colouring” in “Otechestven Glas” (Plovdiv), no. 54, 17 March 1988 – is published as No. 46. In the reference it is given as “Otechestven Front”; the correction is the library's (20.11.2026). The text here is a shorter version of the same article.",
+ "rb-smolyan-47": "Reproduction accompanying the article: “From Raikovo”, reproduction by Vasil Frenkev.",
+ "rb-smolyan-50": "Above the headline is a reproduction: “Plum Pickers”, by the artist Bencho Obreshkov — it is not a work by Gaydarov.",
+ "rb-smolyan-51": "The headline “Green Tenderness” is in the second part of the page; “Everyday Dialogue” is the interview’s column heading. The page number is not legible from the clipping. The columns are read in order: top frame, left column, “Green Tenderness”, right column.",
+ "rb-smolyan-52": "Good, but the top edge of the heading is slightly cut off",
+ "rb-smolyan-53": "In reference 37/2026 the publication is given as “Rodopski Ustrem” (Smolyan), no. 46, 12.12.1990. The library sent the file as “Rodopska Pobeda”, no. 46, 12 Dec. 1990. The clipping does not show the newspaper's masthead; the signature “(RP)” at the end and the word “Devin-born” correspond to the Devin newspaper “Rodopska Pobeda”. Moreover, on 19.12.1990 “Rodopski Ustrem” is no. 92 (see No. 54), so no. 46 does not correspond to “Rodopski Ustrem”. Here “Rodopska Pobeda” is written following the library's file.",
+ "rb-smolyan-54": "Page 3 of the issue. The text also contains more general reflections on totalitarianism and genre dynamics after 1989, using the exhibition as an occasion.",
+ "rb-smolyan-58": "The page number is not discernible from the clipping.",
+ "rb-smolyan-59": "Issue number: the library's file name is “no. 80”, while in the inventory of reference 37/2026 it stands as “No. 90”; the number is not discernible on the clipping. We publish “no. 80” (from the file) and note the discrepancy. Date — 4 October 1991 (in both sources).",
+ "rb-smolyan-60": "Clear, complete.",
+ "rb-smolyan-61": "The library file name ends in “_002” (probably a second frame of the same page). The page number is not legible.",
+ "rb-smolyan-62": "Per reference 37/2026, No. 62. On the scan the author is Stefan DOCHEV (the bibliographic description in the reference also gives “Donchev”). Rubric “ART”.",
+ "rb-smolyan-64": "The article has a photograph of the artist (text and photographs Dani Tomova). Page 12 is per reference 37/2026.",
+ "rb-smolyan-66": "The page (p. 8) and issue no. “177” are per the library inventory and file name. The clipping contains a drawn portrait and a reproduced drawing “Devin 29.08.8?” (signed “V. Gaydarov”). The numbering of the solo exhibitions differs from No. 68 (“eleventh”, May 1995) and No. 70 (“15th”, May 1995) — see those articles.",
+ "rb-smolyan-67": "Rubric “Smolyan Painters”, page “Region” (p. 2). The article is illustrated with two drawings by Gaydarov (the captions under them are not reproduced as text). The quotation from Prof. Atanas Bozhkov coincides with his text in “Otechestven Glas” of 1988 (see No. 46). “standing style” is a misprint in the original (probably “his own”); rendered as printed.",
+ "rb-smolyan-68": "The photograph has no caption. The page (p. 8) is per the library inventory. The numbering “eleventh” differs from No. 66 and No. 70.",
+ "rb-smolyan-69": "The page (p. 2) is per the library inventory. The text in the clipping is short and ends with the artist’s words.",
+ "rb-smolyan-7": "Excellent, two-page spread",
+ "rb-smolyan-70": "OCR reads the headline as “19th”; on the clipping “15th” is clearly legible (headline and sub-headline). The numbering differs from No. 66 and No. 68. The page (p. 8) is per the library inventory.",
+ "rb-smolyan-76": "The clipping is only a short note; the last line is partly cut off. The page number (p. 4) is per the library inventory.",
+ "rb-smolyan-77": "Per bibliographic reference 37/2026, No. 77, category books/albums/leaflets. Library copy; the family copy fam-1997-diplyana-zhivopis is already on the site.",
+ "rb-smolyan-78": "Clear, complete",
+ "rb-smolyan-79": "The library confirmed (20.11.2026) that the article was sent in full: the text ends with an ellipsis (“…as much as the Rhodope ones…”) and has no continuation. The headline carries the line “The Painter Vulko Gaydarov Has Turned 60”. The photograph is without a caption. The page is not visible from the clipping.",
+ "rb-smolyan-8": "The right and lower parts of the page are cut off in the original scan; the obvious endings of the cut-off words have been supplied in square brackets. The library reported (20.11.2026) that it cannot scan the page again: the newspapers are bound without a white margin and the edge cannot be gripped.",
+ "rb-smolyan-80_1": "This is a “see also” to inventory No. 80. The main source per reference 37/2026 – “Pari”, no. 267, 17 November 1997, p. 2 (“Jubilee Exhibition Painting: Vulko Gaydarov at 60”) – has not yet been received from the library. No. 80 is reserved for it. The third listed source (“Char”, no. 17, 30 November 1997) was likewise not sent.",
+ "rb-smolyan-81": "Section “Culture”, p. 4 (per reference 37/2026; the issue is for 24–30 November 1997). The article is illustrated with reproductions of two paintings without captions. The article speaks of solo exhibitions in Madrid, Cyprus and London; per No. 57 (1991) in London ten canvases were shown by the John Campbell Gallery at the international “Art’91” exhibition, without the artist being present. “Hoko Say” and “whose” are given as printed.",
+ "rb-smolyan-82": "Section “The Name Makes the News”, p. 3. The article carries a photograph of the artist captioned “Vulko Gaydarov”.",
+ "rb-smolyan-82_1": "This is a “see also” to inventory No. 82. The top line of the clipping (probably a section heading) is cut off in the scan.",
+ "rb-smolyan-84": "In reference 37/2026 the publication is “Maritsa Dnes” (Plovdiv), p. 7; in the library file – “Maritsa”. The clipping does not show the newspaper masthead. The article calls Gaydarov the “founder” of the gallery; the artist himself in No. 137 says that before him the curators were Nikola Gelov and Petar Staykov. Both versions are given; the archive does not choose.",
+ "rb-smolyan-86": "Short item on p. 1 (per reference 37/2026). The year 1998 is per the reference; in the library file name there is only “no. 3, 5–12 June”. The top line of the clipping is cut off.",
+ "rb-smolyan-87": "Per reference 37/2026, No. 87. The reference describes the whole 56-page album; the library sent only the foreword and one painting, as agreed. It is not the complete edition.",
+ "rb-smolyan-9": "Clear, whole column (narrow, 1354 px wide)"
+}
+AN_EN={
+ "fam-1980-kurdov-cvyat": [
+  "The publication is not indicated on the clipping. In the margin of the photograph a line “issue 7 (475) 13 February 1980” is visible, but it is not certain that it is from the same newspaper – therefore the date is given only as 1980 (from the text the article is from the time of his first exhibition in Sofia, opened on 14 January 1980). The initial letters of the lines in the left column are cut off; the letters reconstructed from the sense are in square brackets."
+ ],
+ "fam-1980-ralcheva-zhivopisen-svyat": [
+  "The name of the newspaper is not visible; from the text (“in our city”, “the landscape near Targovishte, Popovo”) it is probably from Targovishte. The date “Thursday, 25 December 1980” is printed in the margin.",
+  "In this article it is said that Vulko Gaydarov was born “in Smolyan” and there finished secondary school. According to the family and the other sources in the archive (e.g. “Colour, a Symbol of Light” by Nikifor Kurdov: “Born in Devin”) he was born on <b>27 January 1937 in Devin</b>. The archive transmits the text as printed.",
+  "The quoted review is from Delka Dimitrova's article “The Exhibition of Vulko Gaydarov”, “Rodopi” magazine, vol. 3, 1980 – <a href=\"/presa/rb-smolyan-7/\">No. 7 in the archive</a>. The printed errors “karsota” and “izlzhba” are preserved [sic]."
+ ],
+ "fam-1985-harakteristika": [
+  "the document is undated; it presents Vulko Gaydarov as director of the District Art Gallery – Smolyan. The archive presents his directorship as 1971–2003, and his curatorship from 1 July 1964.",
+  "the line for the Order “Cyril and Methodius” I class (1984) is typed in between the lines, probably as an addition.",
+  "the medals and plaques preserved in the family archive are shown on the <a href=\"/otlichiya/\">“Honours” page</a>."
+ ],
+ "fam-1986-akvarel-dobrev": [
+  "the typescript does not state the place and date of the exhibition. In 1986 the archive documents a watercolour exhibition in Madan (opened on 18 June) and the exhibition “Watercolour” in the District Art Gallery – Smolyan (10 July – 10 August) – see the <a href=\"/hronologia/#y1986\">chronology</a>."
+ ],
+ "fam-1986-bagri-narodna-kultura": [
+  "the name of the newspaper (“Narodna Kultura”) is written by hand on the clipping; “Issue 33, 15 August 1986” is printed on a pasted strip. An article with the same title and by the same author was also published in <a href=\"/presa/rb-smolyan-34/\">Rodopski Ustrem, no. 93, 1986 (No. 34)</a>. The two texts are not identical: here the text is shorter and edited (without the introduction about the Smolyan hill and without part of the enumerated pictures), and under the reproduction is “Trees and Boats”, while in “Rodopski Ustrem” – “Rhodope Village”. Therefore they are given as two separate publications."
+ ],
+ "fam-1988-bozhkov-slovo-pazardzhik": [
+  "the handwritten note below the text reads: “Address at the opening of the solo exhibition – 1988 in Pazardzhik”. Parts of the address were published in <a href=\"/presa/rb-smolyan-46/\">Otechestven Glas, no. 54, 17 March 1988 (“With Emotional Colouring”)</a> and in <a href=\"/presa/rb-smolyan-46_1/\">Rodopski Ustrem, no. 18, 6 May 1988 (“Reasoned Rapture”)</a>. Here is the whole text with the beginning and end of the address; in the publications there are small differences in the words (e.g. “soulful” / “spiritual disposition”, “more important” / “more truthful”)."
+ ],
+ "fam-1997-diplyana-zhivopis": [
+  "In reference No. 37/2026 of the Regional Library “Nikolay Vranchev” – Smolyan, under No. 77 “Vulko Gaydarov: Painting. – Smolyan, 1997 (leaflet)” is described. Probably this is the same edition, but it is not confirmed."
+ ],
+ "fam-1999-galeriya-35-godini": [
+  "the newspaper name (“Otzvuk”) and the page are handwritten additions on the clipping; the date “Monday, 13 December 1999” is printed. The word “generations” is given as printed [sic]."
+ ],
+ "rb-smolyan-34": [
+  "an article with the same title by Prof. Vera Dinova-Ruseva is also published in <a href=\"/presa/fam-1986-bagri-narodna-kultura/\">Narodna Kultura, no. 33, 15 August 1986</a> (clipping from the family archive) – in a shorter and edited version, with reproduction “Trees and Boats”."
+ ],
+ "rb-smolyan-46": [
+  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/presa/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
+ ],
+ "rb-smolyan-46_1": [
+  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/presa/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
+ ],
+ "rb-smolyan-78": [
+  "on the clipping from the family archive, page 2 and the section “Region” are visible; no exact date is printed on it."
+ ]
+}
+PRESS['rb-smolyan-156']='Third Smolyan Cultural Festivals'
+QN_EN['rb-smolyan-156']="Clipping from a family notebook; the newspaper masthead is pasted on separately. The text ends mid-word (“Georgi Chi-”); the surname and the continuation are missing from the clipping and have not been supplied. Author, page and issue number are not visible in the frame."
+AN_EN['rb-smolyan-156']=["The clipping is pasted in a family notebook together with the newspaper masthead (“Narodna Kultura”, Slaveykov Square 11, tel. 87-91-11, 7 June 1969). The full text can be completed from a wider scan or from the Regional Library “Nikolay Vranchev” – Smolyan."]
+PUB_OVR['rb-smolyan-156']='Narodna Kultura (Sofia)'

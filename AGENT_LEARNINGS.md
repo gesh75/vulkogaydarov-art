@@ -27,12 +27,12 @@
 - **Canonical Biographical & Archive Facts**:
   - Born **27.01.1937** (Devin) → **90th Anniversary / 90 години on 27.01.2027** (NEVER "Centennial").
   - Died **7.02.2009** in Sofia; buried **9.02.2009** in Devin.
-  - Smolyan Art Gallery: founding **1964**, curator **4.06.1967**, director **1971–2003**, international plein-airs **1981–1998** (18 editions, 180 artists, 26 countries).
+  - Smolyan Art Gallery: founding **1964**, curator **from 1 July 1964**, director **1971–2003** (unified per Georgi decision 22.12.2026: SBH 1973, curator from 1964, director 1971–2003, BG+EN authored pages; variants no longer presented there), international plein-airs **1981–1998** (18 editions, 180 artists, 26 countries).
   - All library press scans credited to **РБ „Николай Вранчев“ – Смолян**.
   - Vl. Rilski painting (`738ffb3a`) is NOT by Vulko — belongs in `/kolekciya/`.
   - YouTube channel `UCYi4FE1b-arrIQo_4w691Nw`: „Родопа планина и художникът“ (2006, `https://youtu.be/43bSoKUvy8g`) and TV Evrocom studio episode (2.08.2008, `https://youtu.be/CXpR4arbDiI`).
 - **Frozen / Deferred Boundaries**:
-  - Frozen until 2027: life chronology edits, SBH membership `1971 vs 1973` (site keeps 1973 with note), chronology document reminders.
+  - Frozen until 2027: life chronology edits, SBH membership unified at **1973** per Georgi decision 22.12.2026 (authored BG+EN pages present no variants; primary press texts remain translated as written), chronology document reminders.
   - Deferred: item **№109** (do not raise).
 - **Operations Boundaries**:
   - Gmail tracking (RB Smolyan & State Archive): **read-only + drafts only** — never send or delete without Georgi's explicit "да".

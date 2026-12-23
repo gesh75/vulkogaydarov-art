@@ -94,10 +94,14 @@ PAIR={
     '/mcp/':'/en/mcp/'
 }
 for a in art:PAIR[f'/kartini/{a["id"][1:]}/']=f'/en/paintings/{a["id"][1:]}/'
+EN_PRESS_IDS=set()
+for _i in items:
+    if _i.get('text_file') and os.path.exists(S+'texts-en/'+os.path.basename(_i['text_file'])):
+        PAIR[f"/presa/{_i['id']}/"]=f"/en/press/{_i['id']}/";EN_PRESS_IDS.add(_i['id'])
 EN2BG={v:k for k,v in PAIR.items()}
 
 NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact'),('/domino/','Domino Art Galleries')]
+ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About & Contact')]
 ARCH_GROUPS_EN=[
     ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
     ('Prints & Partners',[('/en/prints/','Museum Prints')]),
@@ -108,7 +112,7 @@ ARCH_PATHS_EN={h for h,_ in ARCH_NAV_EN}
 PERSON_EN={
     "@context":"https://schema.org","@type":"Person","@id":PERSON_ID,
     "name":"Vulko Gaydarov","alternateName":["Вълко Гайдаров","Vulko Gaidarov","Vulko Dimitrov Gaydarov"],
-    "description":"Bulgarian painter from the Rhodope Mountains (Devin, 1937 – Sofia, 2009). Worked at the Art Gallery in Smolyan from its founding in 1964 — appointed curator on 1 July 1964 and longtime director until 2003. Member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website).",
+    "description":"Bulgarian painter from the Rhodope Mountains (Devin, 1937 – Sofia, 2009). Worked at the Art Gallery in Smolyan from its founding in 1964 — appointed curator on 1 July 1964 and director from 1971 to 2003. Member of the Union of Bulgarian Artists from 1973 (per the 1987 SBH catalogue and the SBH website).",
     "birthDate":"1937-01-27","birthPlace":{"@type":"Place","name":"Devin, Bulgaria"},
     "deathDate":"2009-02-07","deathPlace":{"@type":"Place","name":"Sofia, Bulgaria"},
     "jobTitle":"Painter",
@@ -145,8 +149,6 @@ def flE(i,lbl='family archive'):return f'<a href="/presa/{i}/" hreflang="bg">{lb
 ARHE='<a href="/en/archive-photos/">Archive photographs</a>'
 def slE(n):return f'<a href="/presa/rb-smolyan-{n}/" hreflang="bg">No.&nbsp;{str(n).replace("_",".")}</a>'
 GALE=f'<a href="{GALU}" target="_blank" rel="noopener">Smolyan Art Gallery, “History” ↗</a>'
-DOMAE=f'<a href="{DOMAU}" target="_blank" rel="noopener">Domino, artist page ↗</a>'
-DOMGE=f'<a href="{DOMGU}" target="_blank" rel="noopener">Domino, gallery page ↗</a>'
 def NTE(t):
     plain_t=re.sub(r'<[^>]+>','',t).strip()
     if len(plain_t)>160:return f'<details class="tl-note"><summary>Sources &amp; versions</summary><p>{t}</p></details>'
@@ -187,7 +189,7 @@ def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o"
 def card_en(i,aid=None):
     b=badge_en(i)
     ida=f' id="{aid}"' if aid else ''
-    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="/presa/{i["id"]}/" hreflang="bg"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><p class="card-h">{E(press_title_en(i))}</p><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">· full text in Bulgarian</span></div></a>'
+    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="{('/en/press/'+i["id"]+'/') if i["id"] in EN_PRESS_IDS else ('/presa/'+i["id"]+'/')}"{'' if i["id"] in EN_PRESS_IDS else ' hreflang="bg"'}"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><p class="card-h">{E(press_title_en(i))}</p><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">{'' if i["id"] in EN_PRESS_IDS else '· full text in Bulgarian'}</span></div></a>'
 
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
@@ -398,45 +400,113 @@ for _i in ITEMS:
     if _y:_seen_en.add(_y)
 _pjumps_en='<nav class="jumps" aria-label="Publications by year">'+''.join(f'<a href="#py{_y}">{_y}</a>' for _y in sorted(_seen_en,key=lambda v:int(v) if str(v).isdigit() else 9999))+'</nav>' if _seen_en else ''
 pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. All {len(items)} texts are transcribed and checked against the large-format scans.</p>'
- f'<p class="edit"><b>The full texts are in Bulgarian.</b> Each item links to its Bulgarian page with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
-write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines with links to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
+ f'<p class="edit">{len(EN_PRESS_IDS)} of {len(items)} items are translated into English and link to their English pages. The rest link to their Bulgarian pages, marked “(in Bulgarian)”, with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
+write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines; translated items link to their English pages, the rest to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
+
+# ---------- EN press details (Batch 1: texts-en/) ----------
+def parse_text_en(i):
+    fn=S+'texts-en/'+os.path.basename(i['text_file'])
+    md=open(fn,encoding='utf-8').read()
+    meta={};body=md
+    m=re.match(r'\s*#[^\n]*\n+((?:\|[^\n]*\n)+)\s*(?:---\s*\n)?(.*)',md,re.S)
+    if m:
+        for r in m.group(1).strip().split('\n'):
+            c=[x.strip() for x in r.strip().strip('|').split('|')]
+            if len(c)==2 and c[0] and not set(c[0])<=set('-'):meta[c[0]]=c[1]
+        body=m.group(2)
+    out=[]
+    for p in re.split(r'\n\s*\n',body.strip()):
+        p=p.strip()
+        if not p or p=='---':continue
+        if p.startswith('|'):
+            rows=[r for r in p.split('\n') if not re.match(r'^\|[-\s|]+\|$',r)]
+            out.append('<table>'+''.join('<tr>'+''.join(f'<td>{inline(c.strip())}</td>' for c in r.strip().strip('|').split('|'))+'</tr>' for r in rows)+'</table>')
+        elif p.startswith('#'):
+            lvl=2 if len(p)-len(p.lstrip('#'))<=2 else 3;out.append(f'<h{lvl}>{inline(p.lstrip("# "))}</h{lvl}>')
+        elif p.startswith('::'):out.append('<p class="verse">'+inline(re.sub(r'^::','',p,flags=re.M))+'</p>')
+        elif p.startswith('>'):out.append('<blockquote>'+inline(re.sub(r'^>\s?','',p,flags=re.M))+'</blockquote>')
+        else:out.append(f'<p>{inline(p)}</p>')
+    return meta,'\n'.join(out),re.sub(r'\s+',' ',re.sub(r'(?m)^::|[#*>|]','',body)).strip()
+def credit_en(i,meta):
+    if i.get('collection')=='family':return '<p class="credit">Source of the material: <b>Family archive</b>.</p>'
+    src=meta.get('Source') or LIB_EN
+    s2=f' Additional scan: <b>Family archive</b> (photograph of the clipping).' if i.get('source2') else ''
+    return f'<p class="credit">Source of the material: <b>{E(src)}</b>.{s2} The archive is created with the assistance of {LIB_EN}.</p>'
+def pn_en(k):
+    parts=['<div class="pn">']
+    if k>0:
+        nb=ITEMS[k-1];t=press_title_en(nb)
+        if nb['id'] in EN_PRESS_IDS:parts.append(f'<a href="/en/press/{nb["id"]}/" rel="prev">← {E(t)}</a>')
+        else:parts.append(f'<a href="/presa/{nb["id"]}/" rel="prev" hreflang="bg">← {E(t)} (in Bulgarian)</a>')
+    else:parts.append('<span></span>')
+    if k<len(ITEMS)-1:
+        nb=ITEMS[k+1];t=press_title_en(nb)
+        if nb['id'] in EN_PRESS_IDS:parts.append(f'<a href="/en/press/{nb["id"]}/" rel="next">{E(t)} →</a>')
+        else:parts.append(f'<a href="/presa/{nb["id"]}/" rel="next" hreflang="bg">{E(t)} → (in Bulgarian)</a>')
+    else:parts.append('<span></span>')
+    return ''.join(parts)+'</div>'
+for _k,_i in enumerate(ITEMS):
+    if _i['id'] not in EN_PRESS_IDS:continue
+    meta,html_body,plain=parse_text_en(_i)
+    n=len(_i['images']);Y=yr(_i)
+    sc=''.join(f'<a class="pg lq" {pglq(_i["id"],j)} href="{imgv("/img/s/"+_i["id"]+"-"+str(j)+"-full.webp")}" data-vz data-grp="{_i["id"]}" data-full="{imgv("/img/s/"+_i["id"]+"-"+str(j)+"-full.webp")}" data-cap="{E(pub_en(_i)+" · page "+str(j)+" of "+str(n))}"><img {pgwh(_i["id"],j)} src="{imgv("/img/s/"+_i["id"]+"-"+str(j)+"-1400.webp")}" srcset="{imgv("/img/s/"+_i["id"]+"-"+str(j)+"-700.webp")} 700w,{imgv("/img/s/"+_i["id"]+"-"+str(j)+"-1400.webp")} 1400w" sizes="(max-width:1100px) 96vw,1100px" alt="{E("Scan of “"+press_title_en(_i)+"”, "+pub_en(_i)+", page "+str(j)+" of "+str(n))}" {"fetchpriority=high" if j==1 else "loading=lazy"} decoding="async"><span class="hint">⤢ {j}/{n}</span></a>' for j in range(1,n+1))
+    ocr=_i['status']!='verified'
+    note='<p class="warn">This text was obtained by machine reading (OCR) and has not yet been fully checked against the scan – errors are possible. The scan above is the authoritative source.</p>' if ocr else ''
+    ed=''.join(f'<p class="edit">Archive note: {_an}</p>' for _an in (EN.AN_EN.get(_i['id'],[]) if hasattr(EN,'AN_EN') else []))
+    mt=''.join(f'<tr><th>{E(a)}</th><td>{E(b)}</td></tr>' for a,b in meta.items() if a not in ('Status',))
+    metah=f'<details class="src"><summary>Source details</summary><table>{mt}</table></details>' if mt else ''
+    qn=EN.QN_EN.get(_i['id'],'') if hasattr(EN,'QN_EN') else ''
+    qnote=f'<details class="src qnote-box"><summary>Technical note on the scan</summary><p>{E(qn)}</p></details>' if qn else ''
+    line=' · '.join(x for x in [E(pub_en(_i)),(('date: '+E(date_en(_i['date']))) if _i['date'] else ''),(('p. '+E(_i['page'])) if _i.get('page') else ''),'author: '+E(auth_en(_i['author']))] if x)
+    orig_rel=f'img/s/{_i["id"]}-1-original.jpg'
+    orig_l=f'<a class="btn alt" href="{imgv("/"+orig_rel)}" target="_blank" rel="noopener">Original scan (unprocessed)</a>' if os.path.exists(D+orig_rel) else ''
+    full_l=f'<a class="btn alt" href="{imgv("/img/s/"+_i["id"]+"-1-full.webp")}" target="_blank" rel="noopener">Full size (processed)</a>'
+    pdf_l=f' <a class="btn alt" href="/docs/{E(_i["pdf"])}" target="_blank" rel="noopener">Download PDF</a>' if _i.get('pdf') and os.path.exists(D+'docs/'+_i['pdf']) else ''
+    scanlinks=f'<p class="scanlinks">{full_l} {orig_l}{pdf_l}</p>'
+    origb=f'<details class="orig" lang="bg"><summary><span lang="en">Bulgarian original</span></summary><p>„{E(_i["title"])}“ — <a href="/presa/{_i["id"]}/" hreflang="bg">the full text and the scan on the Bulgarian page</a>.</p></details>'
+    body_en=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/press/">← Press</a></nav><h1 class="doc">{E(press_title_en(_i))}</h1><p class="meta">{line}</p>
+<p class="tools2"><a class="btn" href="#text">To the text ↓</a> <span class="hintline">Click a page for large size; in the viewer – wheel/pinch to zoom, drag to move.</span></p>
+<div class="scans">{sc}</div>{scanlinks}{credit_en(_i,meta)}{origb}<article class="text" id="text"><div class="tbar"><b>Text</b><span><button type="button" data-fs="-1" aria-label="A−, smaller font">A−</button><button type="button" data-fs="1" aria-label="A+, larger font">A+</button></span></div>{note}{ed}{html_body}{metah}{qnote}</article>
+<p class="share"><a class="btn alt" rel="noopener" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={SITE}/en/press/{_i["id"]}/">Share on Facebook</a> <button class="btn alt" type="button" data-copy="{SITE}/en/press/{_i["id"]}/">Copy link</button></p>{pn_en(_k)}'''
+    desc=f'{pub_en(_i)}: {re.sub(r"\\s+"," ",plain)[:190]}'[:300]
+    ldx={"@context":"https://schema.org","@type":"CreativeWork","name":press_title_en(_i),"inLanguage":"en","about":{"@type":"Person","@id":PERSON_ID,"name":NAME},"isPartOf":{"@type":"CreativeWork","name":pub_en(_i)},"image":[SITE+imgv(f'/img/s/{_i["id"]}-{j}-full.webp') for j in range(1,n+1)][:5],"url":SITE+f'/en/press/{_i["id"]}/',"provider":{"@type":"Organization","name":LIB_EN if _i.get('collection')!='family' else 'Family archive'}}
+    if Y:ldx['datePublished']=Y
+    if _i['author'] and 'без подпис' not in _i['author']:ldx['author']={"@type":"Person","name":auth_en(_i['author'])}
+    robots='noindex,follow' if ocr else None
+    _tf='texts-en/'+os.path.basename(_i['text_file'])
+    write(f'/en/press/{_i["id"]}/',en_shell(f'/en/press/{_i["id"]}/',f'{press_title_en(_i)} – {pub_en(_i)} | Vulko Gaydarov',desc,body_en,og=f'/img/og/s-{_i["id"]}-1.jpg',ld=[ldx,crumbs_en(('Home','/en/'),('Press','/en/press/'),(press_title_en(_i),f'/en/press/{_i["id"]}/'))],robots=robots,active='/en/press/',bodyclass='doc-page'),[SITE+imgv(f'/img/s/{_i["id"]}-1-full.webp')] if not ocr else [],index=not ocr,lastmod=src_lastmod(_tf,'data/items.json','build_en.py','en_data.py'))
+    for _se in search:
+        if _se.get('u')==f'/presa/{_i["id"]}/':_se['ue']=f'/en/press/{_i["id"]}/';_se['x']=(_se.get('x','')+' '+plain[:30000]).strip();break
 
 # ---------- EN timeline ----------
-V64E=('Versions of his position from 1964, with the sources: '
- '(1) '+slE("71")+' (1995): “In 1964 he returned to his native region and joined the Smolyan Art Gallery as curator, and in 1971 he also became its director”; '
- 'in '+slE("137")+' the artist himself recounts that in 1964 he began at the gallery as curator. '
- '(2) '+slE("112")+' (2007): “Founder and director of the Art Gallery in Smolyan for nearly 40 years – from 1964 to 2003”; '+slE("128")+' (2012): “from 1964 to September 2003 he was director of the gallery”. '
- '(3) '+DOMGE+': a text for the gallery’s 35th anniversary (around 1999), signed “Vulko Gaydarov, director of the Art Gallery – Smolyan, from 1964 to 2003” – the signature with the end year 2003 was added or updated after 2003. '
- '(4) '+DOMAE+': “He graduated in 1964. In the same year he became director of the newly founded Art Gallery – Smolyan.” '
- '(5) '+GALE+': 1964 is the year the “Permanent Art Gallery” was established; at the opening of the District Art Gallery on 4 June 1967, “Its curator – the painter Vulko Gaydarov”; in the list of directors – “Vulko Gaydarov – 1971 – 2003.” The verified documents from the family archive give the same (curator from 1967, director 1971–2003). '
- 'The archive follows the gallery’s history and the documents: 1964 is the year of the founding, in which he took part from the very beginning; from 1967 he is documented as curator; he was director from 1971 to 2003.')
+V64E='The archive presents Vulko Gaydarov as curator of the gallery from 1 July 1964 and director from 1971 to 2003.'
 N83=' For the numbering, see the note at 1983.'
 LIFE_EN={
-'Роден на 27 януари в Девин':('Born on 27 January in Devin',slE("120")+", "+DOMAE),
-'Завършва Художествената академия':('Graduates from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski',", ".join(slE(x) for x in("36","71","96","44_1","46_1"))+", "+DOMAE),
-'По решение на Окръжния комитет':('By decision of the District Committee in Smolyan a “Permanent Art Gallery” is established – part of the exhibition of the History Museum, in the new building of the “Hristo Botev” community centre. Vulko Gaydarov works at the gallery from its founding',GALE+", "+DOMAE+NTE('Domino, artist page: “He graduated in 1964. In the same year he became director of the newly founded Art Gallery – Smolyan.” See the versions below.')+NTE(V64E)),
+'Роден на 27 януари в Девин':('Born on 27 January in Devin',slE("120")),
+'Завършва Художествената академия':('Graduates from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski',", ".join(slE(x) for x in("36","71","96","44_1","46_1"))),
+'По решение на Окръжния комитет':('By decision of the District Committee in Smolyan a “Permanent Art Gallery” is established – part of the exhibition of the History Museum, in the new building of the “Hristo Botev” community centre. Vulko Gaydarov works at the gallery from its founding',GALE+NTE('Curator from 1 July 1964, director from 1971 to 2003 (gallery history).')+NTE(V64E)),
 'Първа изложба на смолянската':('First exhibition of the Smolyan gallery, May 1964, at the “Hristo Botev” community centre',slE("30")+", "+slE("50")+NTE('According to '+slE("30")+' (Gaydarov, 1986) the exhibition began with 25 canvases in the foyer of the “Hristo Botev” theatre and community centre. According to '+slE("50")+' (Gaydarov, 1989) the first exhibition was in May 1964 at the “Hristo Botev” community centre, with about 35 works – painting, graphic art and sculpture, some of them from the National Art Gallery. The archive does not choose between the two versions.')),
 'След 1964 г. започват':('After 1964 the general “Rodopa” art exhibitions begin, held every five years',slE("31")),
-'Първа самостоятелна изложба – Смолян':('First solo exhibition – Smolyan','reference 37/2026 '+slE("2")+"; "+slE("120")+", "+DOMAE+NTE('According to Domino: “1969 Smolyan, Art Gallery”.')),
+'Първа самостоятелна изложба – Смолян':('First solo exhibition – Smolyan. On 25 May 1969 the exhibition was visited by Zlatyo Boyadzhiev — autograph in the guest book.','reference 37/2026 '+slE("2")+"; "+slE("120")),
 'Открита на 24 май 1969':('Opened on 24 May 1969 in the hall of the art gallery in Smolyan by Todor Guginski, chairman of the District Council for Art and Culture; a congratulatory telegram from Prof. Nenko Balkanski is read out',slE("2")+"; "+flE("fam-1969-telegrama-balkanski","telegram, family archive")+NTE("A congratulatory telegram from Nenko Balkanski is kept in the family archive; it bears no legible date, and it is not certain that it is the same one.")),
 'Композиция „Хайдути“':('“Haiduks” – a figure composition, preserved only in a black-and-white photograph inscribed on the back “Composition ‘Haiduks’ V. Gaydarov 1969”',ARHE+" (family archive)"),
 'Участва в първата голяма обща изложба „Родопа“':('Takes part in the first large general exhibition “Rodopa” in Smolyan, 27 November – 12 December 1965, in the halls of the Trade Unions’ House of Culture (over 250 works)',slE('104')),
-'Сред учредителите на групата на художниците':('Among the founders of the artists’ group (Union of Bulgarian Artists) in Smolyan – first organisational meeting on 23 December 1965; Petar Staykov is elected creative secretary',slE('104')+NTE('According to '+slE('104')+' he is listed in the group as curator of the District Art Gallery. For the year from which he was curator, see the notes under 1964 and 1967.')),
+'Сред учредителите на групата на художниците':('Among the founders of the artists’ group (Union of Bulgarian Artists) in Smolyan – first organisational meeting on 23 December 1965; Petar Staykov is elected creative secretary',slE('104')+NTE('According to '+slE('104')+' he is listed in the group as curator of the District Art Gallery. He was curator from 1 July 1964.')),
 'Списание „Изкуство“, бр. 3, 1966':('The magazine “Izkustvo”, no. 3, 1966, notes Vulko Gaydarov’s “labour still lifes”, his thematic painting “Builders” and “Rhodope Landscape”',slE('104')+NTE('As retold in '+slE('104')+'; the magazine itself is not in the archive.')),
 'На 4 юни тържествено':('On 4 June the District Art Gallery in Smolyan is ceremonially opened – 35 paintings and 2 sculptures are shown in its single hall for the time being; the address is given by Ivan Teofilov, chairman of the District People’s Council. The curator of the gallery is Vulko Gaydarov',GALE+'; verified documents from the family archive'+NTE('The gallery’s history: “Its curator – the painter Vulko Gaydarov – gives information about it.” He states then that a more suitable building is needed, as the remaining 124 works in the collection cannot be exhibited.')),
-'Става директор на Художествената':('Becomes director of the Art Gallery – Smolyan (until 2003); the same year the gallery becomes an independent institution',", ".join(slE(x) for x in("71","137","16","20"))+", "+GALE+NTE('List of directors in the gallery’s history: “Vulko Gaydarov – 1971 – 2003.” For the versions with 1964, see 1964.')),
-'Участва в представителна изложба на българско изкуство в Чехословакия':('Takes part in a representative exhibition of Bulgarian art in Czechoslovakia',DOMAE),
-'Участва в представителна изложба на българско изкуство в Полша':('Takes part in a representative exhibition of Bulgarian art in Poland',DOMAE),
+'Става директор на Художествената':('Becomes director of the Art Gallery – Smolyan (until 2003); the same year the gallery becomes an independent institution',", ".join(slE(x) for x in("71","137","16","20"))+", "+GALE+NTE('List of directors in the gallery’s history: “Vulko Gaydarov – 1971 – 2003.” He was curator from 1 July 1964.')),
+'Участва в представителна изложба на българско изкуство в Чехословакия':('Takes part in a representative exhibition of Bulgarian art in Czechoslovakia',slE("120")),
+'Участва в представителна изложба на българско изкуство в Полша':('Takes part in a representative exhibition of Bulgarian art in Poland',slE("120")),
 'Окръжната художествена галерия издава':('The District Art Gallery publishes a catalogue in an edition of 5,000 – 23 colour and 95 black-and-white reproductions, with a text by Vulko Gaydarov, director of the gallery, in Bulgarian, Russian and English',GALE),
 'Приет за член на Съюза':('Admitted as a member of the Union of Bulgarian Artists',slE("36")+", "+slE("44_1")+' <span class="note">'+SBH_EN+'</span>'),
 'Награден с орден „Кирил и Методий“ III':('Awarded the Order of Saints Cyril and Methodius, 3rd class',slE("36")+", "+slE("44_1")+", "+flE("fam-1985-harakteristika","service reference, family archive")),
 'Отличник на Комитета за култура':('“Distinguished Worker” of the Committee for Culture',flE("fam-1985-harakteristika","service reference, family archive")),
-'Самостоятелна изложба в София, бул. „Руски“':('Solo exhibition in Sofia, 6 Ruski Blvd, opened on 14 January 1980 by People’s Artist Prof. Nayden Petkov; more than 30 landscapes. According to Anton Kafezchiev this is the first solo exhibition of a Smolyan artist in the capital (January–February 1980)',", ".join(slE(x) for x in("8","15","42"))+", "+DOMAE+", "+flE("fam-1980-belezhka-ruski-6","note, family archive")+", "+flE("fam-1980-ralcheva-zhivopisen-svyat","Ana Ralcheva, 1980")+", "+flE("fam-1980-kurdov-cvyat","Nikifor Kurdov, 1980")),
+'Самостоятелна изложба в София, бул. „Руски“':('Solo exhibition in Sofia, 6 Ruski Blvd, opened on 14 January 1980 by People’s Artist Prof. Nayden Petkov; more than 30 landscapes. According to Anton Kafezchiev this is the first solo exhibition of a Smolyan artist in the capital (January–February 1980)',", ".join(slE(x) for x in("8","15","42"))+", "+flE("fam-1980-belezhka-ruski-6","note, family archive")+", "+flE("fam-1980-ralcheva-zhivopisen-svyat","Ana Ralcheva, 1980")+", "+flE("fam-1980-kurdov-cvyat","Nikifor Kurdov, 1980")),
 'Участва в международния пленер за акварел':('Takes part in the “Nikola Marinov” international watercolour plein-air in Targovishte and in the exhibition that followed it',flE("fam-1980-ralcheva-zhivopisen-svyat","Ana Ralcheva, 25 December 1980")),
 'Изложба в Девин на 28 март':('Exhibition in Devin on 28 March 1980, in the hall of “Hidrostroy”, about thirty landscapes; opened by Stefan Ashikov',slE("14")),
 '„Втора самостоятелна изложба“':('“Second solo exhibition” at the District Art Gallery in Smolyan, opened before 4 March 1980',slE("12")+NTE('The 1983 articles call the 1983 Smolyan exhibition the “third”, those of 1987 call the 1987 exhibition the “fifth”, and in 1990 an “eighth” is mentioned. The archive gives each source’s numbering and does not standardise it.')),
-'От 1981 г. Художествената':('From 1981 the Art Gallery – Smolyan organises traditional autumn international painting plein-airs. In 1981–1998, 18 plein-airs were held with 180 participants from 26 countries; each participant leaves at least two works in the gallery’s collection',GALE+", "+slE("50")+", "+slE("30")+NTE('The year 1981 follows the gallery’s history and '+slE("50")+' (Gaydarov, 1989). In Vulko Gaydarov’s text on '+DOMGE+' the plein-air “has been held since 1980”; in '+slE("30")+' (1986) the artist says the plein-airs have been held for 5–6 years. The archive gives all three sources.')),
-'Трета самостоятелна изложба-живопис':('Third solo painting exhibition, opened on the eve of 24 May 1983 in the hall of the Club of Cultural Workers in Smolyan; more than 30 canvases from the last two years',", ".join(slE(x) for x in("21","22","23"))+NTE('Later articles call the 1987 exhibition the “fifth” and the 1990 one the “eighth”. The archive does not standardise the numbering.')+", "+DOMAE+NTE('According to Domino: “1983 Smolyan, Art Gallery”; according to the 1983 articles the exhibition is in the hall of the Club of Cultural Workers.')),
+'От 1981 г. Художествената':('From 1981 the Art Gallery – Smolyan organises traditional autumn international painting plein-airs. In 1981–1998, 18 plein-airs were held with 180 participants from 26 countries; each participant leaves at least two works in the gallery’s collection',GALE+", "+slE("50")+", "+slE("30")+NTE('The year 1981 follows the gallery’s history and '+slE("50")+' (Gaydarov, 1989). In '+slE("30")+' (1986) the artist says the plein-airs have been held for 5–6 years. The archive gives both sources.')),
+'Трета самостоятелна изложба-живопис':('Third solo painting exhibition, opened on the eve of 24 May 1983 in the hall of the Club of Cultural Workers in Smolyan; more than 30 canvases from the last two years',", ".join(slE(x) for x in("21","22","23"))+NTE('Later articles call the 1987 exhibition the “fifth” and the 1990 one the “eighth”. The archive does not standardise the numbering.')),
 'Награда на Окръжния съвет':('Award of the District Council for Culture for fine art for the period 1982–1983 (together with Aleksandar Haytov); announced in connection with 24 May',slE("20")),
 'Нова сграда на Окръжната':('New building of the District Art Gallery in Smolyan: seven halls, about 1,000 sq m. General art exhibition “Rodopa ’83” – more than 600 works and 50,000 visitors',", ".join(slE(x) for x in("30","50","20"))+NTE('In '+slE("20")+' (24 May 1983) the move to the new cultural complex is still “forthcoming”; in '+slE("30")+' and '+slE("50")+' the new premises date from 1983.')+", "+GALE+NTE('According to the gallery’s history, in 1983 it moves into the new building (built 1978–1984) with seven exhibition halls with a total area of about 1,300 sq m; according to '+slE("30")+' and '+slE("50")+' – about 1,000 sq m. The archive gives both.')),
 'Първа самостоятелна изложба в Златоград':('First solo exhibition in Zlatograd; a Zlatograd cycle of nine paintings',slE("27")),
@@ -444,41 +514,42 @@ LIFE_EN={
 'Медал „40 години 9.IX.1944“':('Medal “40 Years, 9.IX.1944”',flE("fam-1985-harakteristika","service reference, family archive")+NTE('A medal inscribed “40 years” and “Socialist Bulgaria” is preserved in the family archive – see <a href="/en/awards/">Awards</a>.')),
 'Председател на Художествения съвет':('Chairman of the Art Council of the Smolyan group of the Union of Bulgarian Artists',flE("fam-1985-harakteristika","service reference, family archive")+NTE('According to the service reference, which is undated and was written no earlier than 1985; the year he took up the post is not given.')),
 'Изложба с избрани творби':('Exhibition of selected works from the collection of the District Art Gallery – Smolyan at the “Otechestvo” gallery, 18 Vitosha Blvd, Sofia, opened on 19 November 1984 at 5 p.m.',slE("29")),
-'Участва в представителна изложба на българско изкуство в Германия':('Takes part in a representative exhibition of Bulgarian art in Germany',DOMAE),
-'Самостоятелни изложби в Смолян (Худ':('Solo exhibitions in Smolyan (Art Gallery) and in Stara Zagora (Art Gallery)',DOMAE+NTE('According to the list of solo exhibitions on Domino; the library press material so far contains nothing about them.')),
+'Участва в представителна изложба на българско изкуство в Германия':('Takes part in a representative exhibition of Bulgarian art in Germany',slE("120")),
+'Самостоятелни изложби в Смолян (Худ':('Solo exhibitions in Smolyan (Art Gallery) and in Stara Zagora (Art Gallery)',slE("120")+NTE('According to the list of solo exhibitions in No. 120.')),
 'Първа самостоятелна акварелна':('First solo watercolour exhibition, opened on 18 June 1986 in Madan; about 40 works',", ".join(slE(x) for x in("32","33","35"))),
 'Изложба „Акварел“':('Exhibition “Watercolour” at the District Art Gallery – Smolyan, 10 July – 10 August 1986',flE("fam-1986-bagri-narodna-kultura","Narodna Kultura, 15 August 1986")+", "+slE("34")),
 'Награден с орден „Червено знаме':('Awarded the Order of the Red Banner of Labour',slE("44_1")),
-'Самостоятелна изложба в София, ул. „Раковски“':('Solo exhibition in Sofia, 125 Rakovski St, June 1987; according to the catalogue foreword by Elena Popova – 50 paintings',", ".join(slE(x) for x in("41","42","44","44_1"))+", "+DOMAE),
+'Самостоятелна изложба в София, ул. „Раковски“':('Solo exhibition in Sofia, 125 Rakovski St, June 1987; according to the catalogue foreword by Elena Popova – 50 paintings',", ".join(slE(x) for x in("41","42","44","44_1"))),
 'Пета самостоятелна живописна':('Fifth solo painting exhibition, opened on 31 July 1987 at the District Art Gallery in Smolyan, after the showing in Sofia',slE("44")+", "+slE("44_1")+NTE('According to '+slE("44")+' the exhibition has 50 oil paintings and 5 watercolours; according to '+slE("44_1")+' – 50 oil paintings and 12 watercolours. The archive does not choose between the two versions. For the numbering “fifth”, see the note at 1983.')),
-'Самостоятелна изложба в галерия „Киклос“':('Solo exhibition at the “Kyklos” gallery, Paphos, Cyprus',", ".join(slE(x) for x in("48","120","49"))+", "+DOMAE),
+'Самостоятелна изложба в галерия „Киклос“':('Solo exhibition at the “Kyklos” gallery, Paphos, Cyprus',", ".join(slE(x) for x in("48","120","49"))),
 'Първа самостоятелна изложба в Кипър':('First solo exhibition in Cyprus – Paphos, opened by the mayor Andreas Ataliotis at the invitation of the municipality, about 30 canvases; given the wording “at the end of last year” in the issue of 18 January 1989, this took place at the end of 1988',slE("49")+NTE('The gallery name “Kyklos” is from '+slE("48")+' and '+slE("120")+'; it is not given in '+slE("49")+'.')),
-'Самостоятелна изложба в Пазарджик':('Solo exhibition in Pazardzhik – oil paintings, watercolours and drawings, some of them painted in Amsterdam and Toledo; review by Prof. Dr Atanas Bozhkov (“Otechestven Glas”, 17 March 1988)',slE("46")+", "+slE("46_1")+", "+flE("fam-1988-bozhkov-slovo-pazardzhik","Bozhkov’s address, family archive")+", "+DOMAE+NTE('According to Domino: “1988 Pazardzhik, Art Gallery”.')),
+'Самостоятелна изложба в Пазарджик':('Solo exhibition in Pazardzhik – oil paintings, watercolours and drawings, some of them painted in Amsterdam and Toledo; review by Prof. Dr Atanas Bozhkov (“Otechestven Glas”, 17 March 1988)',slE("46")+", "+slE("46_1")+", "+flE("fam-1988-bozhkov-slovo-pazardzhik","Bozhkov’s address, family archive")),
 '25 години от първата изложба':('25 years since the first exhibition of the Smolyan gallery: a collection of more than 1,500 works; 90 donations from Bulgarian artists, 104 from foreign artists and 10 from private individuals; about 200,000 visitors in five years and 60 exhibitions in the new building (1983–1989)',slE("50")+", "+slE("30")+NTE('In May 1983 ('+slE("20")+') the collection is given as more than 800 works – the state at that earlier date, not a contradiction.')),
-'Осма поред изложба-живопис':('Eighth painting exhibition in the hall of the Club of Cultural Workers in Smolyan (the cycle “Insomnias” and others). The review mentions that some works will take part in an exhibition in Great Britain',slE("53")+", "+slE("54")+NTE('According to '+slE("53")+' the exhibition comprises 45 paintings from the last two or three years, including landscapes from a working trip to England, Greece and Cyprus. The numbering “eighth” is the source’s; see the note at 1983. The report about Great Britain is given as in the article, without other confirmation in this archive.')+", "+DOMAE+NTE('According to Domino, the 1990 solo exhibition in Smolyan is at the Art Gallery; according to '+slE("53")+' and '+slE("54")+' – in the hall of the Club of Cultural Workers. For 1990 Domino also lists participation in representative exhibitions in England and Greece.')),
-'Галерия „Джон Кембъл“':('The John Campbell gallery presents ten of Gaydarov’s canvases (English cycle) at the international contemporary art fair “Art ’91” at Olympia, London, 18–21 April 1991; the artist does not travel',slE("57")+NTE(slE("81")+' (1997) speaks of “solo” exhibitions in Madrid, Cyprus and London; according to '+slE("57")+', in London the works were shown by a gallery at an international fair. The archive gives both.')+", "+DOMAE+NTE('Domino: “1991 London, 6th International Art Fair”.')),
-'Изложби в Хетафе':('Exhibitions in Getafe (catalogue, October 1991) and Madrid, Spain',", ".join(slE(x) for x in("56","60","120"))+", "+DOMAE+NTE('Domino lists a solo exhibition “1991 Madrid – Spain, Getafe gallery”; according to catalogue '+slE("56")+', Getafe is a town near Madrid, not the name of a gallery. The archive gives both.')),
-'Участва в представителна изложба на българско изкуство в Испания':('Takes part in a representative exhibition of Bulgarian art in Spain',DOMAE),
+'Осма поред изложба-живопис':('Eighth painting exhibition in the hall of the Club of Cultural Workers in Smolyan (the cycle “Insomnias” and others). The review mentions that some works will take part in an exhibition in Great Britain',slE("53")+", "+slE("54")+NTE('According to '+slE("53")+' the exhibition comprises 45 paintings from the last two or three years, including landscapes from a working trip to England, Greece and Cyprus. The numbering “eighth” is the source’s; see the note at 1983. The report about Great Britain is given as in the article, without other confirmation in this archive.')),
+'Галерия „Джон Кембъл“':('The John Campbell gallery presents ten of Gaydarov’s canvases (English cycle) at the international contemporary art fair “Art ’91” at Olympia, London, 18–21 April 1991; the artist does not travel',slE("57")+NTE(slE("81")+' (1997) speaks of “solo” exhibitions in Madrid, Cyprus and London; according to '+slE("57")+', in London the works were shown by a gallery at an international fair. The archive gives both.')),
+'Изложби в Хетафе':('Exhibitions in Getafe (catalogue, October 1991) and Madrid, Spain',", ".join(slE(x) for x in("56","60","120"))+NTE('According to catalogue '+slE("56")+', Getafe is a town near Madrid, not the name of a gallery.')),
+'Участва в представителна изложба на българско изкуство в Испания':('Takes part in a representative exhibition of Bulgarian art in Spain',slE("120")),
+'Участва в представителна изложба на българско изкуство в Англия':('Takes part in a representative exhibition of Bulgarian art in England',slE("120")),
+'Участва в представителна изложба на българско изкуство в Гърция':('Takes part in a representative exhibition of Bulgarian art in Greece',slE("120")),
 'Изложба в сградата на ДНА':('Exhibition in the DNA building (House of the People’s Army) in Sofia, opened on 6 July 1993 by Prof. Dr Atanas Bozhkov – 18 oil paintings and 15 watercolours; representatives of the British Council and diplomats attend',slE("64")),
-'Самостоятелна изложба в София, галерия „М“':('Solo exhibition in Sofia, “M” gallery',DOMAE+NTE('According to the list on Domino. It is not clear whether this is the exhibition at the DNA from '+slE("64")+' or another one; the archive lists them separately.')),
-'Участва в изложбата „50 български':('Takes part in the exhibition “50 Bulgarian Artists” in Tokyo',DOMAE),
-'Самостоятелна изложба в Пловдив, Държавна':('Solo exhibition in Plovdiv, State Art Gallery',DOMAE),
-'Самостоятелна изложба в София, галерия „Леседра“':('Solo exhibition in Sofia, “Lessedra” gallery',DOMAE+", "+slE("68")+", "+slE("82")+NTE('According to '+slE("68")+' (May 1995) the exhibition is “in the Lessedra gallery – United Bulgarian Bank, Doverie branch” and is his eleventh solo exhibition; according to '+slE("82")+' it is “organised by the Lessedra gallery” and is in a bank hall.')),
-'Юбилейна изложба за 60-годишнината':('Jubilee exhibition for his 60th birthday in Smolyan, November – 7 December 1997: 31 canvases of the planned 50; opened with an address by Dr Marin Dobrev, director of the Art Gallery – Stara Zagora; a congratulatory address from the mayor of Smolyan, Kostadin Chatalbashev',slE("80_1")+", "+slE("81")+NTE('According to '+slE("81")+' the exhibition is in the exhibition hall of the Club of Cultural Workers (KDK) – Smolyan and is his “15th solo” exhibition; according to '+slE("80_1")+' it is in the “Petar Staykov” hall. The archive does not choose between the two.'+N83)+", "+DOMAE),
-'Юбилейна изложба в галерията на СБХ':('Jubilee exhibition at the gallery of the Union of Bulgarian Artists at 6 Shipka St in Sofia, opened the evening before the issue of “Duma” of 11 February 1998 (“last night”); according to No.&nbsp;84 it is presented by his friend Svetlin Rusev. Landscapes from the Rhodopes, from his travels abroad and from the sea',", ".join(slE(x) for x in("82","82_1","84"))+", "+DOMAE+NTE('Domino: “1998 Sofia, Shipka 6 gallery”; a speech by Svetlin Rusev at the opening is also quoted there.')),
-'Самостоятелна изложба в София, галерия „Татиарт“':('Solo exhibition in Sofia, “Tatiart” gallery',DOMAE),
+'Участва в изложбата „50 български':('Takes part in the exhibition “50 Bulgarian Artists” in Tokyo',slE("120")),
+'Самостоятелна изложба в Пловдив, Държавна':('Solo exhibition in Plovdiv, State Art Gallery',slE("66")),
+'Самостоятелна изложба в София, галерия „Леседра“':('Solo exhibition in Sofia, “Lessedra” gallery',slE("68")+", "+slE("82")+NTE('According to '+slE("68")+' (May 1995) the exhibition is “in the Lessedra gallery – United Bulgarian Bank, Doverie branch” and is his eleventh solo exhibition; according to '+slE("82")+' it is “organised by the Lessedra gallery” and is in a bank hall.')),
+'Юбилейна изложба за 60-годишнината':('Jubilee exhibition for his 60th birthday in Smolyan, November – 7 December 1997: 31 canvases of the planned 50; opened with an address by Dr Marin Dobrev, director of the Art Gallery – Stara Zagora; a congratulatory address from the mayor of Smolyan, Kostadin Chatalbashev',slE("80_1")+", "+slE("81")+NTE('According to '+slE("81")+' the exhibition is in the exhibition hall of the Club of Cultural Workers (KDK) – Smolyan and is his “15th solo” exhibition; according to '+slE("80_1")+' it is in the “Petar Staykov” hall. The archive does not choose between the two.'+N83)),
+'Юбилейна изложба в галерията на СБХ':('Jubilee exhibition at the gallery of the Union of Bulgarian Artists at 6 Shipka St in Sofia, opened the evening before the issue of “Duma” of 11 February 1998 (“last night”); according to No.&nbsp;84 it is presented by his friend Svetlin Rusev. Landscapes from the Rhodopes, from his travels abroad and from the sea',", ".join(slE(x) for x in("82","82_1","84"))),
+'Самостоятелна изложба в София, галерия „Татиарт“':('Solo exhibition in Sofia, “Tatiart” gallery',slE("120")),
 '22 платна в галерия „Дисонанс“':('22 canvases at the “Dissonance” gallery, 24 March 1998 – landscapes from the Rhodope region, Greece and England',slE("84")),
 'Участва в национален пленер':('Takes part in a national painting plein-air in Montana',slE("86")),
 'Последният, 18-и есенен':('The last, 18th autumn international painting plein-air of the gallery in the period 1981–1998',GALE),
-'Самостоятелни изложби в Кипър':('Solo exhibitions in Cyprus – Paphos, “Kyklos” gallery, and Larnaca, “Kypriaki Gonia” gallery',DOMAE),
-'35 години от създаването':('35 years since the founding of the Art Gallery – Smolyan',GALE+", "+DOMGE+", "+flE("fam-1999-galeriya-35-godini","Otzvuk, 13 December 1999")),
-'Втора самостоятелна изложба в Кипър':('Second solo exhibition in Cyprus – Paphos, “Kypriaki Gonia” gallery, 1–15 April 2000: 30 watercolours with landscapes of Cyprus',slE('88')+', '+slE('89')+NTE('According to '+slE('89')+' the “Kypriaki Gonia” gallery is in Paphos; according to Domino (see 1999) it is in Larnaca. '+slE('88')+' and '+slE('89')+' call it his second exhibition in Cyprus, after the one “last year”; according to '+slE('48')+', '+slE('49')+' and '+slE('120')+' he already exhibited in Paphos in 1988. The archive does not choose between the versions.')),
-'Самостоятелна изложба в Пловдив, галерия „Дяков“':('Solo exhibition in Plovdiv, “Dyakov” gallery',DOMAE+', '+slE('100')+NTE('According to '+slE('100')+' (21 November 2001), “in the past year” he had shown at the “Dyakov” art salon in Plovdiv.')),
+'Самостоятелна изложба в Кипър – Ларнака, галерия „Киприаки Гоня“':('Solo exhibition in Cyprus – Larnaca, “Kypriaki Gonia” gallery',slE("120")+", "+slE("88")),
+'35 години от създаването':('35 years since the founding of the Art Gallery – Smolyan',GALE+", "+flE("fam-1999-galeriya-35-godini","Otzvuk, 13 December 1999")),
+'Втора самостоятелна изложба в Кипър':('Second solo exhibition in Cyprus – Paphos, “Kypriaki Gonia” gallery, 1–15 April 2000: 30 watercolours with landscapes of Cyprus',slE('88')+', '+slE('89')+NTE('According to '+slE('89')+' the “Kypriaki Gonia” gallery is in Paphos. '+slE('88')+' and '+slE('89')+' call it his second exhibition in Cyprus, after the one “last year”; according to '+slE('48')+', '+slE('49')+' and '+slE('120')+' he already exhibited in Paphos in 1988. The archive does not choose between the versions.')),
+'Самостоятелна изложба в Пловдив, галерия „Дяков“':('Solo exhibition in Plovdiv, “Dyakov” gallery',slE('100')+NTE('According to '+slE('100')+' (21 November 2001), “in the past year” he had shown at the “Dyakov” art salon in Plovdiv.')),
 'Участва в коледната изложба „Малък формат“':('Takes part in the Christmas exhibition “Small Format” at the “Aleksandar” gallery, Sofia, 19 December 2000 – 14 January 2001',slE('90')+', '+slE('91')+NTE('According to '+slE('90')+' 38 artists take part; according to '+slE('91')+' 40 artists with more than 70 works.')),
 'Самостоятелна изложба в зала „Петър Стайков“ (КДК)':('Solo exhibition in the “Petar Staykov” hall (House of Culture), Smolyan, February 2001: 28 paintings – landscapes of England, Cyprus and other countries, and still lifes; address by the art critic Svetla Moskova',slE('92')+', '+slE('93')+', '+slE('94')+NTE('According to '+slE('94')+' there are “about thirty” canvases.')),
-'Самостоятелна изложба в София, галерия „Александър“':('Solo exhibition in Sofia, “Aleksandar” gallery',DOMAE+', '+slE('95')+', '+slE('97')+NTE('According to '+slE('95')+' it opened on 16 May 2001 with 40 canvases – oils and watercolours; according to '+slE('97')+' it was presented by Prof. Svetlin Rusev.')),
+'Самостоятелна изложба в София, галерия „Александър“':('Solo exhibition in Sofia, “Aleksandar” gallery',slE('95')+', '+slE('97')+NTE('According to '+slE('95')+' it opened on 16 May 2001 with 40 canvases – oils and watercolours; according to '+slE('97')+' it was presented by Prof. Svetlin Rusev.')),
 'Самостоятелна изложба в Градската художествена галерия – Пловдив':('Solo exhibition at the City Art Gallery – Plovdiv, November 2001',slE('100')+', '+slE('101')),
-'Самостоятелна изложба в София, галерия „Аполон и Меркурий“':('Solo exhibition in Sofia, “Apollo and Mercury” gallery',DOMAE),
+'Самостоятелна изложба в София, галерия „Аполон и Меркурий“':('Solo exhibition in Sofia, “Apollo and Mercury” gallery',slE("120")),
 'Оттегля се от ръководството':('Steps down from the management of the gallery',slE("120")+", "+slE("128")+", "+GALE+NTE('According to '+slE("128")+' he was director until September 2003; in the list of directors he is followed by Dicho Kapushev (2003–2005).')),
 'Самостоятелни изложби в Пловдив (галерия „Ромфея“)':('Solo exhibitions in Plovdiv (“Romfeya” gallery) and in Sofia (National Assembly)',flE("fam-2008-katalog-tekstove","catalogue “Vulko Gaydarov”, family archive")+", "+flE("fam-2005-katalog-orfey","“Orfey” catalogue, 2005")+', '+slE('103')+', '+slE('108')+NTE('The 2005 catalogue lists only the exhibition in the National Assembly. According to '+slE('103')+' it opened on 29 September 2005 with 30 works, for 15 days; according to '+slE('108')+' in 2005 he exhibited in the National Assembly, in Devin and in Plovdiv.')),
 'Колекция от негови картини в СПА хотел':('A collection of his paintings in the Orfey spa hotel in Devin; catalogue “Selected Works” with 10 reproductions',flE("fam-2005-katalog-orfey","catalogue, family archive")+', '+slE('103')+', '+slE('108')+NTE('According to '+slE('103')+' the exhibition of 55 works at the spa hotel in Devin was opened on 7 October 2005 by Assoc. Prof. Dr Marin Dobrev; in the interview '+slE('108')+' the artist says that one of the buildings is entirely hung with his works.')),
@@ -502,6 +573,9 @@ def adde(y,h,k):
 for y,b,s in LIFE:
     t=life_en(b)
     adde(y,(f'<b>{E(t[0])}</b> <span class="meta">{t[1]}</span>' if t else f'<b>Entry not yet translated</b> <span class="meta"><a href="/hronologia/#y{y}" hreflang="bg">see the Bulgarian timeline</a></span>'),'life')
+adde('1964',fotfig('vulko-mlad-shal','Young years. Family archive.','The young Vulko Gaydarov with a scarf – photograph from the family archive',1516,2400),'life')
+adde('1964',fotfig('vulko-mlada-ulica','Student years. Family archive.','The young Vulko Gaydarov in the street – photograph from the family archive',1642,2227),'life')
+adde('1969',fotfig('avtograf-boyadzhiev-1969','Autograph of Zlatyo Boyadzhiev, 25 May 1969. Guest book from the first solo exhibition.','Autograph of Zlatyo Boyadzhiev dated 25 May 1969 in the guest book',2400,1196),'life')
 for i in ITEMS:
     if yr(i):adde(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
 for y,b,u in FILMS:
@@ -510,9 +584,9 @@ for a in PAINTINGS:
     if a['year']:adde(str(a['year']),f'<img src="{ai(a,480)}" width="64" height="64" alt="Painting: {E(title_en(a))}" loading="lazy"><a href="/en/paintings/{a["id"][1:]}/">{E(title_en(a))}</a> <span class="meta">{E(tech_en(a) or "catalogue")}</span>','art')
 LBL_EN={'life':'Life','press':'Press','art':'Paintings','film':'Film'}
 _decnav_en='<nav class="jumps" aria-label="By decade">'+''.join(f'<a href="#y{min(y for y in eve if int(y)//10*10==_d)}">{_d}s</a>' for _d in sorted({int(y)//10*10 for y in eve}))+'</nav>'
-tbe=('<h1>Timeline 1937–2009</h1><p class="sub">Biographical milestones (with numbers from reference 37/2026), press publications and films. New facts from the scans of the '+LIB_EN+' have been added with a link to the corresponding press page. Where the articles disagree, both versions are given without the archive choosing between them. Orders and medals are collected on the <a href="/en/awards/">Awards</a> page.</p><p class="edit">Translated from the Bulgarian timeline. Quotations are translated from Bulgarian; the numbered source links (No.) lead to the Bulgarian press pages.</p>'
+tbe=('<h1>Timeline 1937–2009</h1><p class="sub">Biographical milestones (with numbers from reference 37/2026), press publications and films. New facts from the scans of the '+LIB_EN+' have been added with a link to the corresponding press page. For his SBH membership and gallery positions the archive follows the 1987 SBH catalogue and the gallery’s history (see 1964). Orders and medals are collected on the <a href="/en/awards/">Awards</a> page.</p><p class="edit">Translated from the Bulgarian timeline. Quotations are translated from Bulgarian; the numbered source links (No.) lead to the Bulgarian press pages.</p>'
  '<div class="filters tl-filters" role="group" aria-label="Filter"><button class="on" data-k="">All</button>'+''.join(f'<button data-k="{k}">{v}</button>' for k,v in LBL_EN.items())+'</div>'+_decnav_en+'<div class="tl">'+''.join(f'<div class="yr" id="y{y}"><em>{y}</em>'+''.join(f'<div class="ev" data-k="{k}"><span class="t">{LBL_EN[k]}</span><div>{h}</div></div>' for k,h in eve[y])+'</div>' for y in sorted(eve))+'</div>')
-write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937–2009','Chronology of Vulko Gaydarov (1937–2009): Devin, Academy of Fine Arts (1964), Art Gallery – Smolyan (curator 1967, director 1971–2003), exhibitions and press.',tbe,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Timeline','/en/timeline/'))],active='/en/timeline/'),[],lastmod=src_lastmod('build_en.py','data/items.json'))
+write('/en/timeline/',en_shell('/en/timeline/','Timeline of Vulko Gaydarov 1937–2009','Chronology of Vulko Gaydarov (1937–2009): Devin, Academy of Fine Arts (1964), Art Gallery – Smolyan (curator from 1964, director 1971–2003), exhibitions and press.',tbe,ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Timeline','/en/timeline/'))],active='/en/timeline/'),[],lastmod=src_lastmod('build_en.py','data/items.json'))
 
 # ---------- EN biography ----------
 FBA_='https://www.facebook.com/media/set/?set=a.3221739204587144&amp;type=3'
@@ -522,32 +596,32 @@ bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <h2>Devin &amp; Academy of Fine Arts (1937–1964)</h2>
 <p><b>Vulko Dimitrov Gaydarov</b> was born on 27 January 1937 in Devin. In 1964 he graduated from the Academy of Fine Arts in Sofia in the class of Prof. Nenko Balkanski ({slE("36")}, {slE("71")}, {slE("96")}).</p>
 <h2 id="smolyan-gallery">Art Gallery – Smolyan (1964–2003)</h2>
-<p>A painter from the Rhodope Mountains, he worked at the Art Gallery in Smolyan from its founding in 1964 — appointed curator on 1 July 1964 and serving as longtime director until 22 September 2003, organising 18 international autumn painting plein-airs (1981–1998) with 180 artists from 26 countries. <a href="/en/smolyan-gallery/">Read the full Smolyan Art Gallery history (1964–2003) →</a></p>
+<p>A painter from the Rhodope Mountains, he worked at the Art Gallery in Smolyan from its founding in 1964 — appointed curator on 1 July 1964 and director from 1971 until 22 September 2003, organising 18 international autumn painting plein-airs (1981–1998) with 180 artists from 26 countries. <a href="/en/smolyan-gallery/">Read the full Smolyan Art Gallery history (1964–2003) →</a></p>
 <p class="edit">{SBH_EN} For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
+{fotfig("vulko-s-kitarata","With the guitar. Family archive.","Vulko Gaydarov with a guitar – photograph from the family archive",1701,2381)}
 <h2>Where to See the Works in Person</h2><div class="visit"><p>Original paintings by Vulko Gaydarov are on view in two places:</p><ul><li><b>Art Gallery – Smolyan</b> — one work is exhibited, “Night Through the Window with a Guitar” (see <a href="/en/smolyan-gallery/">the gallery’s history</a> and <a href="/en/paintings/smolyan-gallery/">its holdings in the catalogue</a>); the gallery’s other works are in storage.</li><li><b>Spa Hotel Orfev</b>, Devin — around 30 works (the 2005 exhibition; <a href="/presa/fam-2005-katalog-orfey/" hreflang="bg">2005 catalogue</a>).</li></ul></div>
 <h2>Later Years &amp; Recognition</h2>
 <p>Recipient of the Order of Saints Cyril and Methodius 3rd and 1st class (1976, 1984), the Order of the Red Banner of Labour (1987), the Gold Plaque of the Municipality of Smolyan (2007), and posthumously named Honorary Citizen of Devin (2012) — see <a href="/en/awards/">Awards</a>. Vulko Gaydarov died on 7 February 2009 in Sofia and was buried on 9 February in Devin ({slE("120")}, {slE("121")}).</p>
-{feat_bio_en}<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
+<h2>External references</h2><p><a href="https://art.domino.bg/artists.php?artID=201&amp;lang=en" target="_blank" rel="noopener">Domino Art Galleries — artist page ↗</a></p>
+{fotfig("vulko-atelie-platno","In the studio, before the blank canvas. Family archive.","Vulko Gaydarov in his studio before the blank canvas – photograph from the family archive",2400,1800)}{feat_bio_en}<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
 </div>{p396_fig_en}</div>'''
-write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1967, director 1971–2003 – with sources.',bio,og='/img/og/a-0396.jpg',ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
+write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1964, director 1971–2003 – with sources.',bio,og='/img/og/a-0396.jpg',ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN Smolyan Art Gallery ----------
-sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which Vulko Gaydarov’s whole life was connected – from its founding in 1964 to 2003. The text follows the gallery’s history on its website and Vulko Gaydarov’s text on Domino Art Galleries; quotations are translated from Bulgarian.</p><div class="text prose">
-<h2>Founding – 1964</h2><p>According to the gallery’s history, in 1964 “by decision of the District Committee (the District Committee of the Party) a new cultural institute was opened in the district, which at that time was a ‘Permanent Art Gallery’ – part of the general exhibition of the History Museum”. The gallery was housed in the new building of the “Hristo Botev” community centre in Smolyan; the first exhibition took place the same year. Vulko Gaydarov, who graduated from the Academy of Fine Arts in 1964, worked at the gallery from its founding. <span class="meta">{GALE}, {DOMAE}</span></p>
+sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which Vulko Gaydarov’s whole life was connected – from its founding in 1964 to 2003. The text follows the gallery’s history on its website; quotations are translated from Bulgarian.</p><div class="text prose">
+<h2>Founding – 1964</h2><p>According to the gallery’s history, in 1964 “by decision of the District Committee (the District Committee of the Party) a new cultural institute was opened in the district, which at that time was a ‘Permanent Art Gallery’ – part of the general exhibition of the History Museum”. The gallery was housed in the new building of the “Hristo Botev” community centre in Smolyan; the first exhibition took place the same year. Vulko Gaydarov, who graduated from the Academy of Fine Arts in 1964, worked at the gallery from its founding. <span class="meta">{GALE}</span></p>
 <h2>District Art Gallery – 1967</h2><p>“A dream is now reality – on 4 June the District Art Gallery was ceremonially opened. Its curator – the painter Vulko Gaydarov – gives information about it.” 35 paintings and 2 sculptures were shown in its single hall. Even then the curator said that a more suitable building was needed, because the remaining 124 works in the collection could not be shown. <span class="meta">{GALE}</span></p>
 <h2>Director – 1971–2003</h2><p>In the gallery’s list of directors: “Vulko Gaydarov – 1971 – 2003”; he was followed by Dicho Kapushev (2003–2005), Zdravko Palazov (2005–2012) and Ivan Peev (from 2012). In 1971 the gallery became an independent institution. In 1975 it published a catalogue in an edition of 5,000 with a text by Vulko Gaydarov, director of the gallery. <span class="meta">{GALE}, {slE("71")}, {slE("137")}, {slE("16")}, {slE("20")}</span></p>
 <h2>New building – 1983</h2><p>The cultural complex in the new centre of Smolyan was built in 1978–1984 (architects Stoycho Velkovski and Antoaneta Brambarova). In 1983 the gallery moved into the new building – according to the gallery’s history, seven exhibition halls with a total area of about 1,300 sq m; according to {slE("30")} and {slE("50")}, about 1,000 sq m. <span class="meta">{GALE}, {slE("30")}, {slE("50")}, {slE("20")}</span></p>
-<h2>International plein-airs – 1981–1998</h2><p>“From 1981 the Art Gallery – Smolyan has organised traditional autumn international painting plein-airs. In the period 1981–1998, 18 plein-airs were held with 180 participants from 26 countries.” Each participant leaves at least two works in the collection. In Vulko Gaydarov’s text on Domino the plein-air “has been held since 1980”, and in {slE("30")} (1986) he says that the plein-airs have been held for 5–6 years. <span class="meta">{GALE}, {DOMGE}, {slE("50")}, {slE("30")}</span></p>
-<h2>35 years – 1999</h2><p>In his text about the gallery on Domino, signed as director, Vulko Gaydarov writes: “Imperceptibly, 35 years have passed since the first exhibition, organised with a few dozen canvases.” According to the same text, the gallery’s foreign department holds more than 250 works, mainly from the international plein-air. <span class="meta">{DOMGE}</span></p>
-<h2>His positions – the versions in the sources</h2><table><tr><th>Source</th><th>What it says</th></tr>
-<tr><td>{GALE}</td><td>1964 – founding of the gallery; 1967 – “Its curator – the painter Vulko Gaydarov”; director 1971–2003</td></tr>
-<tr><td>Documents from the family archive</td><td>curator from 1967; director 1971–2003</td></tr>
-<tr><td>{DOMAE}</td><td>“He graduated in 1964. In the same year he became director of the newly founded Art Gallery – Smolyan.”</td></tr>
-<tr><td>{DOMGE}</td><td>signature: “director of the Art Gallery – Smolyan, from 1964 to 2003” (a text from around 1999; the signature was updated after 2003)</td></tr>
+<h2>International plein-airs – 1981–1998</h2><p>“From 1981 the Art Gallery – Smolyan has organised traditional autumn international painting plein-airs. In the period 1981–1998, 18 plein-airs were held with 180 participants from 26 countries.” Each participant leaves at least two works in the collection. And in {slE("30")} (1986) he says that the plein-airs have been held for 5–6 years. <span class="meta">{GALE}, {slE("50")}, {slE("30")}</span></p>
+<h2>35 years – 1999</h2><p>In his anniversary text about the gallery ({slE("87")}), Vulko Gaydarov writes: “Imperceptibly, 35 years have passed since the first exhibition, organised with a few dozen canvases.” According to the same text, the gallery’s foreign department holds more than 250 works, mainly from the international plein-air.</p>
+<h2>The dates as presented by the archive</h2><table><tr><th>Source</th><th>What it confirms</th></tr>
+<tr><td>{GALE}</td><td>1964 – founding of the gallery; in the list of directors: “Vulko Gaydarov – 1971 – 2003”</td></tr>
+<tr><td>Personnel file excerpt (Municipality of Smolyan, provided by Art Gallery – Smolyan)</td><td><b>1 July 1964</b> – appointed curator, Fine Art Dept., Rhodope National Museum</td></tr>
 <tr><td>{slE("71")} (1995), {slE("137")}</td><td>curator from 1964; director from 1971</td></tr>
-<tr><td>{slE("112")} (2007), {slE("128")} (2012)</td><td>founder and director from 1964 to 2003</td></tr>
-<tr><td>Personnel file excerpt (Municipality of Smolyan HR dept., provided by Art Gallery – Smolyan)</td><td><b>1 July 1964</b> – curator, Fine Art Dept., Rhodope National Museum; <b>1972</b> – curator, District Art Gallery at the Rhodope Museum; <b>Aug. 1978</b> – Head of Art Gallery, Directorate of Cultural &amp; Historical Heritage – Smolyan; <b>1983</b> – Chief Curator, Art Gallery – Smolyan; <b>11 March 1985</b> – Director, Art Gallery – Smolyan; <b>1990 – 22 Sept. 2003</b> – Director, Art Gallery – Smolyan (Municipal Council order). Creative Secretary of the Smolyan Artists’ Group from 1990.</td></tr></table>
-<p>The archive presents both the gallery’s history and the official personnel-file excerpt side by side: 1964 marks the founding and his appointment as curator (1 July 1964), and he led the gallery through 22 September 2003.</p>
+<tr><td>SBH catalogue, 1987 ({slE("36")})</td><td>1973 – admitted as a member of the Union of Bulgarian Artists</td></tr>
+</table>
+<p>The archive presents Vulko Gaydarov as curator of the gallery from 1 July 1964 and director from 1971 to 2003; he has been a member of the Union of Bulgarian Artists since 1973.</p>
 <h2>Works in the Gallery Collection &amp; Visual Archive</h2><p>The Art Gallery – Smolyan holds an extensive permanent collection of oils and watercolours by Vulko Gaydarov (1965–1991). <a class="btn" href="/en/paintings/smolyan-gallery/">Browse 41 works in the Smolyan Gallery collection →</a></p><p>Historical photographs, exhibition invitations, catalogues, and posters are in <a href="/en/archive-photos/">Archive photographs</a> and the Facebook album <a href="{FBA_}" target="_blank" rel="noopener">“Art Gallery – Smolyan” ↗</a>.</p>
 <h2 id="da-smolyan">Documents from the State Archives – Smolyan (22 folios)</h2><p>Digital copies from the <b>State Archives – Smolyan, Fund 1489 (“Art Gallery – Smolyan”), Inventory 1</b>: official letters and anniversary speeches by Vulko Gaydarov (Archival Units 8 and 15). The pencil manuscript draft for the 35th anniversary (AU 8, fols. 18–27) is presented as images with brief legible notes rather than a full transcription. Click any folio to view it at large size.</p></div><div class="arhg">'''+''.join(arhfig(k,c,a,lazy=True,grp='da-gal') for k,c,a in [
 ('da-f1489-ae8-l1','<b>Letter to the State Commission for Fine and Applied Arts, 11 Jan. 1989</b> – commissioning Prof. Dimitar Serezliev for the gallery’s anniversary plaque, poster, and badges. Signed: V. Gaydarov. <i>State Archives – Smolyan, Fund 1489, Inv. 1, AU 8, fol. 1.</i>','Letter of 11 January 1989 signed V. Gaydarov – State Archives – Smolyan, f. 1489, inv. 1, AU 8, fol. 1'),
@@ -573,8 +647,8 @@ sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which 
 ('da-f1489-ae15-l6','<b>Speech for the Momchilovtsi art collection (p. 3, undated)</b> – collection of over 800 works, new building, featured artists (Mrkvička, Zlatyu Boyadzhiev, David Peretz, Vasil Barakov, Iliya Petrov, Bencho Obreshkov). <i>State Archives – Smolyan, Fund 1489, Inv. 1, AU 15, fol. 6.</i>','Typescript speech by Vulko Gaydarov for Momchilovtsi art collection, p. 3 – State Archives – Smolyan, f. 1489, inv. 1, AU 15, fol. 6'),
 ('da-f1489-ae15-l7','<b>Speech for the Momchilovtsi art collection (p. 4, end, undated)</b> – closing reflection on suffering as a creative force. Signed: “Vulko Gaydarov”. <i>State Archives – Smolyan, Fund 1489, Inv. 1, AU 15, fol. 7.</i>','Typescript speech by Vulko Gaydarov for Momchilovtsi art collection, p. 4 – State Archives – Smolyan, f. 1489, inv. 1, AU 15, fol. 7'),
 ])+f'''</div><div class="text prose">
-<h2>Related publications (in Bulgarian)</h2><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a> · <a href="/domino/" hreflang="bg">Domino</a></p></div>'''
-write('/en/smolyan-gallery/',en_shell('/en/smolyan-gallery/','Art Gallery – Smolyan and Vulko Gaydarov (1964–2003)','History of the Art Gallery in Smolyan and Vulko Gaydarov’s role: founding 1964, curator 1967, director 1971–2003, international plein-airs 1981–1998 – with sources.',sm_en,ld=[crumbs_en(('Home','/en/'),('Art Gallery – Smolyan','/en/smolyan-gallery/'))],active='/en/smolyan-gallery/'),[],lastmod=src_lastmod('build_en.py'))
+<h2>Related publications (in Bulgarian)</h2><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a></p></div>'''
+write('/en/smolyan-gallery/',en_shell('/en/smolyan-gallery/','Art Gallery – Smolyan and Vulko Gaydarov (1964–2003)','History of the Art Gallery in Smolyan and Vulko Gaydarov’s role: founding 1964, curator from 1964, director 1971–2003, international plein-airs 1981–1998 – with sources.',sm_en,ld=[crumbs_en(('Home','/en/'),('Art Gallery – Smolyan','/en/smolyan-gallery/'))],active='/en/smolyan-gallery/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN exhibitions & 90th anniversary 2027 ----------
 DSOLO_EN=[
@@ -583,49 +657,49 @@ DSOLO_EN=[
 ('1980','Smolyan, District Art Gallery (“Second solo exhibition”)',slE("12")),
 ('1980','Devin, “Hidrostroy” Hall (28 March)',slE("14")),
 ('1983','Smolyan, House of Cultural Workers (“Third solo”) · Zlatograd',slE("21")+', '+slE("27")),
-('1986','Smolyan (Art Gallery) & Stara Zagora (Art Gallery); Madan (watercolours, June)',slE("32")+', '+DOMAE),
+('1986','Smolyan (Art Gallery) & Stara Zagora (Art Gallery); Madan (watercolours, June)',slE("32")+', '+slE("120")),
 ('1986','Smolyan, District Art Gallery – “Watercolour” (July–August)',slE("34")),
 ('1987','Sofia, 125 Rakovski St (June) · Smolyan, District Art Gallery (July)',slE("36")+', '+slE("44")),
 ('1988','Pazardzhik, Art Gallery · Paphos (Cyprus), “Kyklos” gallery',slE("46")+', '+slE("48")),
 ('1990','Smolyan, House of Cultural Workers (“Eighth exhibition” / “Insomnias” cycle)',slE("53")+', '+slE("54")),
 ('1991','Getafe (near Madrid) & Madrid, Spain',slE("56")+', '+slE("60")),
-('1993','Sofia, DNA building (July) · “M” gallery',slE("64")+', '+DOMAE),
-('1994','Plovdiv, State Art Gallery',DOMAE),
-('1995','Sofia, “Lessedra” gallery (May)',slE("68")+', '+DOMAE),
+('1993','Sofia, DNA building (July)',slE("64")),
+('1994','Plovdiv, State Art Gallery',slE("66")),
+('1995','Sofia, “Lessedra” gallery (May)',slE("68")),
 ('1997','Smolyan, 60th-birthday jubilee exhibition (November–December)',slE("80_1")+', '+slE("81")),
-('1998','Sofia, Union of Bulgarian Artists, 6 Shipka St · “Tatiart” · “Dissonance” gallery',slE("82")+', '+slE("84")+', '+DOMAE),
-('1999','Paphos (“Kyklos” gallery) & Larnaca (“Kypriaki Gonia” gallery), Cyprus',DOMAE),
+('1998','Sofia, Union of Bulgarian Artists, 6 Shipka St · “Tatiart” · “Dissonance” gallery',slE("82")+', '+slE("84")+', '+slE("120")),
+('1999','Larnaca (“Kypriaki Gonia” gallery), Cyprus',slE("120")+', '+slE("88")),
 ('2000','Paphos (Cyprus), “Kypriaki Gonia” gallery (30 watercolours) · Plovdiv, “Dyakov” gallery',slE("88")+', '+slE("100")),
 ('2001','Smolyan, “Petar Staykov” hall (February) · Sofia, “Aleksandar” gallery (May) · Plovdiv, City Gallery (November)',slE("92")+', '+slE("95")+', '+slE("100")),
-('2003','Sofia, “Apollo and Mercury” gallery',DOMAE),
+('2003','Sofia, “Apollo and Mercury” gallery',slE("120")),
 ('2005','Sofia (National Assembly) · Plovdiv (“Romfeya”) · Devin (Orfey spa hotel)',slE("103")+', '+flE("fam-2005-katalog-orfey","2005 catalogue")),
 ('2006','Sofia, “MAXIM” gallery (February) · Smolyan, “Petar Staykov” hall (March–April)',flE("fam-2006-duma-maxim","Duma 2006")+', '+slE("106")),
 ('2007','Smolyan, Art Gallery (70th-birthday jubilee) · Devin, Town Gallery',slE("111")+', '+flE("fam-2008-katalog-tekstove","2008 catalogue")),
 ('2008','Sofia, National Centre for Fine Arts, 6 Shipka St',flE("fam-2008-katalog-tekstove","2008 catalogue"))
 ]
 DGRP_EN=[
-('1974','Czechoslovakia – representative exhibition of Bulgarian art',DOMAE),
-('1975','Poland – representative exhibition of Bulgarian art',DOMAE),
+('1974','Czechoslovakia – representative exhibition of Bulgarian art',slE("120")),
+('1975','Poland – representative exhibition of Bulgarian art',slE("120")),
 ('1980','Targovishte – “Nikola Marinov” International Watercolour Plein-Air',flE("fam-1980-ralcheva-zhivopisen-svyat","1980 publication")),
-('1985','Germany – representative exhibition of Bulgarian art',DOMAE),
-('1990','England and Greece – representative exhibitions',DOMAE),
-('1991','London, Olympia – “Art ’91” International Contemporary Art Fair (John Campbell Gallery)',slE("57")+', '+DOMAE),
-('1992','Spain – representative exhibition of Bulgarian art',DOMAE),
-('1993','Tokyo, Japan – “50 Bulgarian Artists”',DOMAE),
+('1985','Germany – representative exhibition of Bulgarian art',slE("120")),
+('1990','England and Greece – representative exhibitions',slE("120")),
+('1991','London, Olympia – “Art ’91” International Contemporary Art Fair (John Campbell Gallery)',slE("57")),
+('1992','Spain – representative exhibition of Bulgarian art',slE("120")),
+('1993','Tokyo, Japan – “50 Bulgarian Artists”',slE("120")),
 ('1998','Montana – national painting plein-air',slE("86"))
 ]
 exb_en=f'''<h1>Exhibitions &amp; 2027 Jubilee</h1>
 <section class="jubilee" id="jubilee-2027"><span class="kick">Upcoming 90th Anniversary · 27 January 2027</span><h2>90th Birth Anniversary of Vulko Gaydarov (1937–2009)</h2><p>27 January 2027 marks the 90th anniversary of the birth of Vulko Gaydarov. This digital archive brings together his preserved paintings, press coverage from {min(YRS)} to {max(YRS)}, and documentary films ahead of the anniversary year. Curators, galleries, researchers, and collectors are warmly invited to write to <a href="mailto:{EMAIL}">{EMAIL}</a> regarding commemorative initiatives, exhibition loans, or archival documentation.</p><a class="btn" href="/en/paintings/">Browse {NP} paintings</a><a class="btn alt" href="mailto:{EMAIL}?subject={urllib.parse.quote('2027 Jubilee Inquiry – Vulko Gaydarov')}">Email the archive</a><a class="btn alt" href="/en/about/#contact">Contact details</a></section>
 <div class="text prose">
 <h2>Solo Exhibitions (1969–2008)</h2>
-<p class="meta">This list brings together documented solo exhibitions from press reviews, catalogues, and his artist profile on <a href="/domino/" hreflang="bg">Domino Art Galleries</a>. Where sources differ on venues or numbering, both versions are preserved in the <a href="/en/timeline/">timeline</a>.</p>
+<p class="meta">This list brings together documented solo exhibitions from press reviews and catalogues. Where sources differ on venues or numbering, both versions are preserved in the <a href="/en/timeline/">timeline</a>.</p>
 <ul class="exh-list">'''+''.join(f'<li><b><a href="/en/timeline/#y{y}">{y}</a></b><span>{E(t)} <span class="meta">({src})</span></span></li>' for y,t,src in DSOLO_EN)+'''</ul>
 <h2>Representative &amp; International Exhibitions</h2>
 <ul class="exh-list">'''+''.join(f'<li><b><a href="/en/timeline/#y{y}">{y}</a></b><span>{E(t)} <span class="meta">({src})</span></span></li>' for y,t,src in DGRP_EN)+'''</ul>
 <h2>Museum &amp; Private Collections</h2>
-<p>According to press sources and Domino Art Galleries, works by Vulko Gaydarov are held in the National Art Gallery in Sofia, the municipal art galleries of Smolyan, Plovdiv, Stara Zagora, Pazardzhik and Kyustendil, and in private collections in Bulgaria, the United Kingdom, the Netherlands, Cyprus, the United States, Japan and Germany.</p>
+<p>According to press sources (No. 120), works by Vulko Gaydarov are held in the National Art Gallery in Sofia, the municipal art galleries of Smolyan, Plovdiv, Stara Zagora, Pazardzhik and Kyustendil, and in private collections in Bulgaria, the United Kingdom, the Netherlands, Cyprus, the United States, Japan and Germany.</p>
 </div>'''
-write('/en/exhibitions/',en_shell('/en/exhibitions/','Exhibitions & 2027 Jubilee – Vulko Gaydarov','Solo and international exhibitions of Vulko Gaydarov (1969–2008), museum collections, and the upcoming 90th anniversary of his birth (27 January 2027).',exb_en,og='/img/og/home.jpg',ld=[crumbs_en(('Home','/en/'),('Exhibitions','/en/exhibitions/'))],active='/en/exhibitions/'),[],lastmod=src_lastmod('build_en.py','data/domino-works.json'))
+write('/en/exhibitions/',en_shell('/en/exhibitions/','Exhibitions & 2027 Jubilee – Vulko Gaydarov','Solo and international exhibitions of Vulko Gaydarov (1969–2008), museum collections, and the upcoming 90th anniversary of his birth (27 January 2027).',exb_en,og='/img/og/home.jpg',ld=[crumbs_en(('Home','/en/'),('Exhibitions','/en/exhibitions/'))],active='/en/exhibitions/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN films ----------
 fce='';flde=[crumbs_en(('Home','/en/'),('Films','/en/films/'))]
@@ -641,14 +715,14 @@ write('/en/films/',en_shell('/en/films/','Films about Vulko Gaydarov – documen
 abe=f'''<h1>About the Archive &amp; Contact</h1><div class="text prose"><h2>Acknowledgement</h2><p>This archive is being created with the assistance of the <b>{LIB_EN}</b> (Cultural Complex, Smolyan). The library provided the scanned press materials about Vulko Gaydarov – newspapers, magazines and catalogues – under its bibliographic reference No. 37/2026 “The Painter Vulko Gaydarov” (1968–2026). Most of the paintings and the photographs come from the family archive. “Melnik Rocks” comes from a listing on Bazar.bg (private property), November 2026.</p>
 <h2 id="contact">Contact &amp; Contributing to the Archive</h2><p>If you own a painting by Vulko Gaydarov, an exhibition photograph, catalogue, dedication, or recollection, or if you are preparing an exhibition or scholarly study, you may write directly to <a href="mailto:{EMAIL}"><b>{EMAIL}</b></a> or reach the archive’s maintainer Georgi Gaydarov via our official channels: <a href="{FB_URL}" target="_blank" rel="noopener">Facebook (vulkoart) ↗</a> or <a href="{IG_URL}" target="_blank" rel="noopener">Instagram (@art_vulko) ↗</a>. Confirmed details on titles, techniques, dimensions, dates, and collections are added with explicit source attribution.</p>
 <h2>How to read the texts</h2><p>Each text is accompanied by the scanned pages at large size. All {len(items)} press items have been transcribed and checked against the scans; in case of doubt, the original scan remains authoritative. Full texts are in Bulgarian, with English headlines and publication metadata on this section.</p>
-<h2>A note on dates and positions</h2><p>Vulko Gaydarov died on 7 February 2009 in Sofia; the funeral was on 9 February in Devin. {SBH_EN} At the Art Gallery – Smolyan he worked from its founding in 1964 — appointed curator on 1 July 1964 (per the Municipality of Smolyan personnel file excerpt) and serving as longtime director until 22 September 2003. All versions with their sources are collected under 1964 in the <a href="/en/timeline/#y1964">timeline</a> and on the <a href="/en/smolyan-gallery/">Smolyan Art Gallery</a> page. <b>Original paintings are not for sale</b>; the <a href="/en/prints/">Museum Prints</a> page lists only limited numbered reproductions supporting the archive.</p>
+<h2>A note on dates and positions</h2><p>Vulko Gaydarov died on 7 February 2009 in Sofia; the funeral was on 9 February in Devin. {SBH_EN} At the Art Gallery – Smolyan he worked from its founding in 1964 — appointed curator on 1 July 1964 (per the Municipality of Smolyan personnel file excerpt) and director from 1971 until 22 September 2003. The sources are collected under 1964 in the <a href="/en/timeline/#y1964">timeline</a> and on the <a href="/en/smolyan-gallery/">Smolyan Art Gallery</a> page. <b>Original paintings are not for sale</b>; the <a href="/en/prints/">Museum Prints</a> page lists only limited numbered reproductions supporting the archive.</p>
 <h2>Archive Sections</h2><ul>
 <li><a href="/en/paintings/">Paintings</a> ({NP} works) and <a href="/en/archive-photos/">Archive photographs</a></li>
 <li><a href="/en/biography/">Biography</a> · <a href="/en/timeline/">Timeline 1937–2009</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee</a></li>
 <li><a href="/en/press/">Press ({len(items)} items)</a> · <a href="/en/critics/">Critics</a> · <a href="/en/films/">Films</a></li>
-<li><a href="/en/awards/">Awards</a> · <a href="/en/collection/">From Vulko’s Collection</a> · <a href="/domino/" hreflang="bg">Domino Art Galleries (in Bulgarian)</a></li>
+<li><a href="/en/awards/">Awards</a> · <a href="/en/collection/">From Vulko’s Collection</a></li>
 </ul>
-<h2>Other sources &amp; forthcoming</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>) and the pages of Domino Art Galleries (<a href="{DOMAU}" target="_blank" rel="noopener">artist page</a>, <a href="{DOMGU}" target="_blank" rel="noopener">gallery page</a>; MCP access for AI agents and researchers: <a href="/en/mcp/">/en/mcp/</a>). Materials from the State Archives – Smolyan and further scanning of the family archive are forthcoming.</p></div>'''+collectors_call_en
+<h2>Other sources &amp; forthcoming</h2><p>Besides the library’s materials, the archive uses the gallery’s history on the website of the Art Gallery – Smolyan (<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">artgallery-smolyan.com/istoriya</a>); MCP access for AI agents and researchers: <a href="/en/mcp/">/en/mcp/</a>. Materials from the State Archives – Smolyan and further scanning of the family archive are forthcoming.</p></div>'''+collectors_call_en
 write('/en/about/',en_shell('/en/about/','About the archive & contact – Vulko Gaydarov',f'The Vulko Gaydarov archive: acknowledgement of the {LIB_EN}, contact for collectors and researchers, sources and methodology.',abe,ld=[crumbs_en(('Home','/en/'),('About','/en/about/'))],active='/en/about/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN archive photos ----------
@@ -811,6 +885,7 @@ _jub_en=f'''<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">← Home</
 <span class="kick">27 January 1937 – 27 January 2027</span>
 <h1>90th Birth Anniversary of Vulko Gaydarov</h1>
 <p class="sub">On 27 January 2027 we mark 90 years since the birth of the Bulgarian painter Vulko Gaydarov (Devin, 1937 – Sofia, 2009). This digital archive preserves and organizes his paintings, drawings, and press record ahead of the anniversary.</p>
+{fotfig("vulko-atelie","In the studio. Family archive.","Vulko Gaydarov in his studio – photograph from the family archive",2400,1800)}
 <div class="jub-grid">
   <div class="jub-card"><span class="kick">Digital Catalogue</span><p class="jub-val">{NP} works</p><p>Oils, watercolours, acrylics, and drawings from the family archive and Art Gallery – Smolyan, in Bulgarian and English.</p></div>
   <div class="jub-card"><span class="kick">Press &amp; Documents</span><p class="jub-val">{len(items)} items</p><p>Articles, catalogues, and archival records ({RANGE}) from Regional Library “Nikolay Vranchev” – Smolyan and State Archives – Smolyan.</p></div>
