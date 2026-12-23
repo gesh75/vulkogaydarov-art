@@ -26,7 +26,7 @@ TITLES={
 'Улица с хотел и палма':'Street with Hotel and Palm Tree','Борове над морето':'Pines above the Sea','Лятно поле с къщи':'Summer Field with Houses','Зелен пейзаж с река':'Green Landscape with River',
 'Златни поля и планини':'Golden Fields and Mountains','Есенни хълмове и облаци':'Autumn Hills and Clouds','Есенни хълмове':'Autumn Hills','Късна есен с брези':'Late Autumn with Birches',
 }
-TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','масло, картон':'oil on cardboard','масло, фазер':'oil on hardboard','акварел':'watercolor','акварел, картон':'watercolor on cardboard','снимка':'photograph','масло':'oil','акрил':'acrylic','рисунка':'drawing','рисунка-туш':'ink drawing','рисунка-молив':'pencil drawing','рисунка-въглен':'charcoal drawing','смесена':'mixed media'}
+TECH={'акрил, платно':'acrylic on canvas','масло, платно':'oil on canvas','масло, картон':'oil on cardboard','масло, фазер':'oil on hardboard','акварел':'watercolour','акварел, картон':'watercolour on cardboard','снимка':'photograph','масло':'oil','акрил':'acrylic','рисунка':'drawing','рисунка-туш':'ink drawing','рисунка-молив':'pencil drawing','рисунка-въглен':'charcoal drawing','смесена':'mixed media'}
 NOTES={
 'На гърба, с ръката на художника: „Мелнишки скали / В. Гайдаров — на Тончо!“. Подпис долу вдясно на лицевата страна: „В. Гайдаров“.':
  'On the back, in the artist’s hand: <span lang="bg">„Мелнишки скали / В. Гайдаров — на Тончо!“</span> (“Melnik Rocks / V. Gaydarov — to Toncho!”). Signature lower right on the front: <span lang="bg">„В. Гайдаров“</span>.',
@@ -407,7 +407,7 @@ NOTES.update({
     'Рисувана в деня на кончината на художника — 7 февруари 2009 г.':
         'Painted on the day of the artist’s passing — 7 February 2009.',
     'Заглавието и техниката са потвърдени от семейството: „Портрет на Симо“, акварел.':
-        'Title and technique were confirmed by the family: “Portrait of Simo”, watercolor.',
+        'Title and technique were confirmed by the family: “Portrait of Simo”, watercolour.',
 })
 
 NOTES.update({
@@ -770,3 +770,48 @@ PRESS['rb-smolyan-156']='Third Smolyan Cultural Festivals'
 QN_EN['rb-smolyan-156']="Clipping from a family notebook; the newspaper masthead is pasted on separately. The text ends mid-word (“Georgi Chi-”); the surname and the continuation are missing from the clipping and have not been supplied. Author, page and issue number are not visible in the frame."
 AN_EN['rb-smolyan-156']=["The clipping is pasted in a family notebook together with the newspaper masthead (“Narodna Kultura”, Slaveykov Square 11, tel. 87-91-11, 7 June 1969). The full text can be completed from a wider scan or from the Regional Library “Nikolay Vranchev” – Smolyan."]
 PUB_OVR['rb-smolyan-156']='Narodna Kultura (Sofia)'
+
+# Batch 3 (22.12.2026): remaining critics' translations
+KQ_EN.update({
+('rb-smolyan-1', 'Участието му в почти'):"His participation in almost all district exhibitions and above all in the Second Art Exhibition “Rodopa – 68” showed a consistency in his work and the author's desire to seek paths toward still more substantive and interesting artistic works.",
+('rb-smolyan-3', 'Вълко Гайдаров има'):'Vulko Gaydarov has two sure supporting points in painting, which make him definite, clear and stable: the vocation in himself, unspoiled by harmful influences, and the perception of earthly objects as realities, with which imagination cannot play arbitrarily.',
+('rb-smolyan-5', 'Като противопоставя'):'By opposing the clean spaces to the warm brown stripes of the wood, populating them with the yellow spots of the “mindili” folk embroidery, he builds his canvases in a gamme as much Rhodope as his own.',
+('rb-smolyan-7', 'В своите пластически'):'In his plastic techniques the artist has freed himself from details, in order to convey volumes monolithically, to suggest the general, the essential; in most cases the paints are laid in large strokes, charged with complex colour intensity; Gaydarov does not paint forms, but conveys states.',
+('rb-smolyan-8', 'Затова картините на'):"That is why Vulko Gaydarov's paintings are far from any falseness.",
+('rb-smolyan-9', 'Гайдаров най-искрено'):'Gaydarov most sincerely and emotionally paints the mountain or the sea from nature, directly reveals the natural state, seeking its generalised poetic image.',
+('rb-smolyan-9', 'Пейзажите на Гайдаров са много български'):"Gaydarov's landscapes are very Bulgarian not only because they are painted with unfeigned love for corners of the native earth, but above all because they continue the style tradition and the attitude toward nature of our best landscape painters.",
+('rb-smolyan-10', 'Удивявал съм се'):'I have marvelled at his striving to flee from beautifying his paintings, to free his colour from sumptuous paints, but it has been dear to me to look at his canvases, which capture the beauty of living life.',
+('rb-smolyan-22', 'Пейзажите на Вълко Гайдаров излъчват'):"Vulko Gaydarov's landscapes radiate the feeling of authenticity, sincerity and fidelity toward Rhodope nature: they are imbued with its muted, subdued harmony.",
+('rb-smolyan-23', 'Живописта на Вълко Гайдаров по своему'):"Vulko Gaydarov's painting is in its own way juicy and bright, in it predominate the light colours, sometimes more contemplative, sometimes more joyful, which suggest the artist's optimistic mood.",
+('rb-smolyan-24', 'При това неговият живот'):'At that his life and work are indivisible, intertwined and connected, and one can always distinguish his painting among others, without his signature being put under it.',
+('rb-smolyan-27', 'Всичко това ни подсказва'):'All this suggests to us a meeting with an interestingly thinking artist, whose development we will have the opportunity to follow closely, since we already have his promise before the Zlatograd public, that he will guest here again with new painterly canvases.',
+('rb-smolyan-33', 'Познавам и ценя'):'I have long known and valued this Smolyan artist, whose works, I can boldly say, have besides regional also national resonance.',
+('rb-smolyan-34', 'Пейзажите на Гайдаров обаче'):"Gaydarov's landscapes, however, are not fleeting impressions, momentary perceptions, but lasting spiritual states, experienced sincerely and deeply.",
+('rb-smolyan-35', 'Спрял неуморния бяг'):'Having stopped the tireless run of time through the quick watercolour drawing, he has captured those moments and pictures, inherent only to the Rhodope landscape.',
+('rb-smolyan-37', 'Докато повечето от художниците'):'While most artists use the natural motif in order to characterise the human image, Vulko Gaydarov uses the image of a figure, in order to complement the characterisation of the landscape.',
+('rb-smolyan-38', 'В неговите картини всеки'):'In his paintings everyone can discover amid the radiating warmth and tender harmony a corner also for himself.',
+('rb-smolyan-40', 'Дългогодишен директор'):'Longtime director of the district art gallery in Smolyan, he constantly contacted the works of other artists, inquiringly peered into the canvases of the great masters, but behind the easel he forgot the foreign models and sought himself.',
+('rb-smolyan-41', 'Със своята изложба'):'With his exhibition in the capital the Smolyan painter Vulko Gaydarov again, and eloquently, asserts his right to a reserved place in our artistic life, which needs more and ever richer meetings with distinctive and talented art.',
+('rb-smolyan-43', 'За разлика от пейзажите'):"Unlike the landscapes in oils, Vulko Gaydarov's watercolours are intimate lyrical experiences, realised with lightness and filled with captivating emotional mood.",
+('rb-smolyan-44_1', 'Платната му притежават'):'His canvases possess one, I would say, keyboard sounding: not in the colour polyphony and dramatic clashes of strong and bright colours is their strength, but in the muted and tender harmony between the individual sounds and tones.',
+('rb-smolyan-45', 'И в трите сфери'):'In all three spheres of his work — oils, watercolours and drawings — Vulko Gaydarov is equally gifted — delicate, correct, poetic.',
+('rb-smolyan-54', 'Амбицията на Вълко Гайдаров'):"Vulko Gaydarov's ambition to seek and formulate his own plastic language, and in a new way, different from the one we know, leads him to seeking philosophical generalisations and abstract art.",
+('rb-smolyan-67', 'Всеки, който надникне'):"Everyone who peers into the artist's intimate world will long remember the distinctive tales of the legendary and ordinary, of the unattainable and close Rhodope, written with love and colour.",
+('rb-smolyan-80_1', 'Изложените 31 живописни'):"The exhibited 31 painterly canvases are yet another proof of Vulko Gaydarov's creative impulses and achievements.",
+('rb-smolyan-81', 'След завършване на художествената'):'After graduating from the Academy of Fine Arts Vulko Gaydarov painted portraits and figurative compositions, but landscape finally conquered him with the plastic problems it poses and which the artist resolves his whole life.',
+('rb-smolyan-83', 'Убеждавам се още веднъж'):'I convince myself once again of the enviable exactingness of this leader of artists (I do not use the so unpleasant new terms “chief”, “boss”) from the “vilayet”, whom I think I know well.',
+('rb-smolyan-116', 'Художникът Вълко Гайдаров успява'):"The painter Vulko Gaydarov manages to reach the viewer's heart, to move everyone who stands before his paintings.",
+('rb-smolyan-124', 'Спокойствие и тишина'):"Calm and silence, majestic charm – wordless and irresistible like the Rhodopes – these are Vulko Gaydarov's landscapes.",
+('rb-smolyan-137', 'Живописта му е като поезията'):'His painting is like poetry, acts directly upon our senses, ennobles feelings, prompts us again to relive the paintings and moments which have more than once stopped our breath.',
+('fam-2008-katalog-tekstove', 'Тази изложба не стряска'):'This exhibition does not startle, does not shock, does not rely on sensational effects, but instead moves, touches those fine strings of human spirituality in which nature and man live in that pantheistic beginning which turns the painting into an independent universe of the spirit.',
+('fam-2008-katalog-tekstove', 'Нежна и сурова'):"Tender and severe, silvery-grey, fiery-red or saturated and deep like the night, this painting, before becoming a picture, was carried with much love and affection in the artist's soul.",
+('fam-1986-akvarel-dobrev', 'Десетките пейзажи'):"Vulko Gaydarov's dozens of landscapes are like sonnets of a lover. They flow with the lightness of the loving man, who has remained blind to hundreds of conventions and rules, creating by the laws of his feelings.",
+('fam-2008-katalog-tekstove', 'Вълко Гайдаров е от ония майстори'):'Vulko Gaydarov is of those masters of landscape who paint not so much nature as the feeling for its soul.',
+('fam-2008-katalog-tekstove', 'Ако има художник'):'If there is an artist who metaphorically could be called “The Singer of the Rhodopes”, this is Vulko Gaydarov.',
+('fam-2008-katalog-tekstove', 'Нагънатите терени'):'The folded terrains, the trees, the old wooden houses, the white walls are shown with much love and warmth.',
+('fam-1997-diplyana-zhivopis', 'Вълко Гайдаров е от редкия'):'Vulko Gaydarov is of the today rare type of artists who instinctively and consciously, with feeling and reason express in their paintings the poetry of nature.',
+('fam-1997-diplyana-zhivopis', 'Пейзажите на Вълко Гайдаров не са бегли'):"Vulko Gaydarov's landscapes are not fleeting impressions or momentary perceptions, but lasting spiritual states, experienced sincerely and deeply.",
+('fam-2008-katalog-tekstove', 'Преминала през годините'):"Having passed through the years under the enchanting magic of the silvery Spanish gammes, Gaydarov's painting marks new signs in its own dimensions.",
+('fam-2008-katalog-tekstove', 'Тази живопис е идентична'):"This painting is identical with the creator's inner world – modest, delicate and devoted.",
+('fam-2006-duma-maxim', 'В картините му има много поезия'):"In his paintings there is much poetry, which is also in the author's desire to touch the tenderest strings of the human soul and to move it."
+})

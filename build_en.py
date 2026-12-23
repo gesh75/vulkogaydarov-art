@@ -163,9 +163,9 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
 {smodal}{hero}<main id="main">{body}</main>{ft}
 <script src="/assets/app.js?v={JSV}" defer></script></body></html>'''
 
-def flE(i,lbl='family archive'):return f'<a href="/presa/{i}/" hreflang="bg">{lbl}</a>'
+def flE(i,lbl='family archive'):return f'<a href="/en/press/{i}/">{lbl}</a>'
 ARHE='<a href="/en/archive-photos/">Archive photographs</a>'
-def slE(n):return f'<a href="/presa/rb-smolyan-{n}/" hreflang="bg">No.&nbsp;{str(n).replace("_",".")}</a>'
+def slE(n):return f'<a href="/en/press/rb-smolyan-{n}/">No.&nbsp;{str(n).replace("_",".")}</a>'
 GALE=f'<a href="{GALU}" target="_blank" rel="noopener">Smolyan Art Gallery, “History” ↗</a>'
 def NTE(t):
     plain_t=re.sub(r'<[^>]+>','',t).strip()
@@ -212,8 +212,8 @@ def card_en(i,aid=None):
 
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
-    return (f'<figure class="keyq" id="bozhkov-quote"><blockquote cite="{SITE}/presa/rb-smolyan-46/"><p>“{E(EN.BOZHKOV_EN[0])}</p><p class="gap">[…]</p><p>{E(EN.BOZHKOV_EN[1])}”</p></blockquote>'
-      f'<figcaption>Prof. Dr Atanas Bozhkov, <a href="/presa/rb-smolyan-46/" hreflang="bg">“With Emotional Colouring”</a>, Otechestven Glas, 17 March 1988 · <a class="kqs" href="/presa/fam-1988-bozhkov-slovo-pazardzhik/" hreflang="bg">the full address</a> <span class="tr">English translation; Bulgarian original below.</span></figcaption>'
+    return (f'<figure class="keyq" id="bozhkov-quote"><blockquote cite="{SITE}/en/press/rb-smolyan-46/"><p>“{E(EN.BOZHKOV_EN[0])}</p><p class="gap">[…]</p><p>{E(EN.BOZHKOV_EN[1])}”</p></blockquote>'
+      f'<figcaption>Prof. Dr Atanas Bozhkov, <a href="/en/press/rb-smolyan-46/">“With Emotional Colouring”</a>, Otechestven Glas, 17 March 1988 · <a class="kqs" href="/en/press/fam-1988-bozhkov-slovo-pazardzhik/">the full address</a> <span class="tr">English translation; Bulgarian original below.</span></figcaption>'
       f'<details class="orig" lang="bg"><summary><span lang="en">Bulgarian original</span></summary><p>„{E(BQ1)}</p><p class="gap">[…]</p><p>{E(BQ2)}“</p></details></figure>')
 
 # ---------- EN home ----------
@@ -332,6 +332,7 @@ for a in art:
     if a.get('note') and nt(a.get('note')) and not (a.get('portrait') or a.get('origin')=='private' or photo):
         desc=desc.rstrip()+' '+nt(a.get('note'))
     artnote=f'<p class="artnote">{nt(a.get("note"))}</p>' if a.get('note') and nt(a.get('note')) else ''
+    if a['id']=='p0396':artnote+='<p class="artnote">Self-timer portrait by Vulko Gaydarov. Released under CC BY-SA 4.0.</p>'
     if a.get('collection')=='hg-smolyan':
         sz_en=(a.get('size_cm') or '').replace(',','.').replace('см','cm')
         inv_en=a.get('inv_no') or ''
@@ -419,7 +420,7 @@ for _i in ITEMS:
     if _y:_seen_en.add(_y)
 _pjumps_en='<nav class="jumps" aria-label="Publications by year">'+''.join(f'<a href="#py{_y}">{_y}</a>' for _y in sorted(_seen_en,key=lambda v:int(v) if str(v).isdigit() else 9999))+'</nav>' if _seen_en else ''
 pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. All {len(items)} texts are transcribed and checked against the large-format scans.</p>'
- f'<p class="edit">{len(EN_PRESS_IDS)} of {len(items)} items are translated into English and link to their English pages. The rest link to their Bulgarian pages, marked “(in Bulgarian)”, with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
+ f'<p class="edit">{len(EN_PRESS_IDS)} of {len(items)} items are translated into English and link to their English pages. with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
 write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines; translated items link to their English pages, the rest to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
 
 # ---------- EN press details (Batch 1: texts-en/) ----------
@@ -596,7 +597,7 @@ adde('1964',fotfig('vulko-mlad-shal','Young years. Family archive.','The young V
 adde('1964',fotfig('vulko-mlada-ulica','Student years. Family archive.','The young Vulko Gaydarov in the street – photograph from the family archive',1532,2048),'life')
 adde('1969',fotfig('avtograf-boyadzhiev-1969','Autograph of Zlatyo Boyadzhiev, 25 May 1969. Guest book from the first solo exhibition.','Autograph of Zlatyo Boyadzhiev dated 25 May 1969 in the guest book',2400,1196),'life')
 for i in ITEMS:
-    if yr(i):adde(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
+    if yr(i):adde(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/en/press/{i["id"]}/">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))}</span>','press')
 for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1];adde(y,f'<b>{E(EN.FILMS_EN.get(vid,{}).get("line","Film"))}</b> <a href="{u}" target="_blank" rel="noopener">Watch on YouTube</a>','film')
 for a in PAINTINGS:
@@ -619,7 +620,7 @@ bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <p class="edit">{SBH_EN} For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
 {fotfig("avtograf-boyadzhiev-1969","Autograph of Zlatyo Boyadzhiev, 25 May 1969. Guest book from the first solo exhibition.","Autograph of Zlatyo Boyadzhiev dated 25 May 1969 in the guest book",2400,1196)}
 {fotfig("vulko-s-kitarata","With the guitar. Family archive.","Vulko Gaydarov with a guitar – photograph from the family archive",1352,2186,cls="arhf arhf-c")}
-<h2>Where to See the Works in Person</h2><div class="visit"><p>Original paintings by Vulko Gaydarov are on view in two places:</p><ul><li><b>Art Gallery – Smolyan</b> — one work is exhibited, “Night Through the Window with a Guitar” (see <a href="/en/smolyan-gallery/">the gallery’s history</a> and <a href="/en/paintings/smolyan-gallery/">its holdings in the catalogue</a>); the gallery’s other works are in storage.</li><li><b>Spa Hotel Orfev</b>, Devin — around 30 works (the 2005 exhibition; <a href="/presa/fam-2005-katalog-orfey/" hreflang="bg">2005 catalogue</a>).</li></ul></div>
+<h2>Where to See the Works in Person</h2><div class="visit"><p>Original paintings by Vulko Gaydarov are on view in two places:</p><ul><li><b>Art Gallery – Smolyan</b> — one work is exhibited, “Night Through the Window with a Guitar” (see <a href="/en/smolyan-gallery/">the gallery’s history</a> and <a href="/en/paintings/smolyan-gallery/">its holdings in the catalogue</a>); the gallery’s other works are in storage.</li><li><b>Spa Hotel Orfey</b>, Devin — around 30 works (the 2005 exhibition; <a href="/en/press/fam-2005-katalog-orfey/">2005 catalogue</a>).</li></ul></div>
 <h2>Later Years &amp; Recognition</h2>
 <p>Recipient of the Order of Saints Cyril and Methodius 3rd and 1st class (1976, 1984), the Order of the Red Banner of Labour (1987), the Gold Plaque of the Municipality of Smolyan (2007), and posthumously named Honorary Citizen of Devin (2012) — see <a href="/en/awards/">Awards</a>. Vulko Gaydarov died on 7 February 2009 in Sofia and was buried on 9 February in Devin ({slE("120")}, {slE("121")}).</p>
 {fotfig("vulko-atelie-platno","In the studio, before the blank canvas. Family archive.","Vulko Gaydarov in his studio before the blank canvas – photograph from the family archive",2400,1800)}
@@ -668,7 +669,7 @@ sm_en=f'''<h1>Art Gallery – Smolyan</h1><p class="sub">The gallery with which 
 ('da-f1489-ae15-l6','<b>Speech for the Momchilovtsi art collection (p. 3, undated)</b> – collection of over 800 works, new building, featured artists (Mrkvička, Zlatyu Boyadzhiev, David Peretz, Vasil Barakov, Iliya Petrov, Bencho Obreshkov). <i>State Archives – Smolyan, Fund 1489, Inv. 1, AU 15, fol. 6.</i>','Typescript speech by Vulko Gaydarov for Momchilovtsi art collection, p. 3 – State Archives – Smolyan, f. 1489, inv. 1, AU 15, fol. 6'),
 ('da-f1489-ae15-l7','<b>Speech for the Momchilovtsi art collection (p. 4, end, undated)</b> – closing reflection on suffering as a creative force. Signed: “Vulko Gaydarov”. <i>State Archives – Smolyan, Fund 1489, Inv. 1, AU 15, fol. 7.</i>','Typescript speech by Vulko Gaydarov for Momchilovtsi art collection, p. 4 – State Archives – Smolyan, f. 1489, inv. 1, AU 15, fol. 7'),
 ])+f'''</div><div class="text prose">
-<h2>Related publications (in Bulgarian)</h2><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a></p></div>'''
+<h2>Related publications</h2><p>{" · ".join(slE(x) for x in ("16","20","29","30","31","50","86"))} · <a href="/en/timeline/">Timeline</a></p></div>'''
 write('/en/smolyan-gallery/',en_shell('/en/smolyan-gallery/','Art Gallery – Smolyan and Vulko Gaydarov (1964–2003)','History of the Art Gallery in Smolyan and Vulko Gaydarov’s role: founding 1964, curator from 1964, director 1971–2003, international plein-airs 1981–1998 – with sources.',sm_en,ld=[crumbs_en(('Home','/en/'),('Art Gallery – Smolyan','/en/smolyan-gallery/'))],active='/en/smolyan-gallery/'),[],lastmod=src_lastmod('build_en.py'))
 
 # ---------- EN exhibitions & 90th anniversary 2027 ----------
@@ -735,7 +736,7 @@ write('/en/films/',en_shell('/en/films/','Films about Vulko Gaydarov – documen
 # ---------- EN about & contact ----------
 abe=f'''<h1>About the Archive &amp; Contact</h1><div class="text prose"><h2>Acknowledgement</h2><p>This archive is being created with the assistance of the <b>{LIB_EN}</b> (Cultural Complex, Smolyan). The library provided the scanned press materials about Vulko Gaydarov – newspapers, magazines and catalogues – under its bibliographic reference No. 37/2026 “The Painter Vulko Gaydarov” (1968–2026). Most of the paintings and the photographs come from the family archive. “Melnik Rocks” comes from a listing on Bazar.bg (private property), November 2026.</p>
 <h2 id="contact">Contact &amp; Contributing to the Archive</h2><p>If you own a painting by Vulko Gaydarov, an exhibition photograph, catalogue, dedication, or recollection, or if you are preparing an exhibition or scholarly study, you may write directly to <a href="mailto:{EMAIL}"><b>{EMAIL}</b></a> or reach the archive’s maintainer Georgi Gaydarov via our official channels: <a href="{FB_URL}" target="_blank" rel="noopener">Facebook (vulkoart) ↗</a> or <a href="{IG_URL}" target="_blank" rel="noopener">Instagram (@art_vulko) ↗</a>. Confirmed details on titles, techniques, dimensions, dates, and collections are added with explicit source attribution.</p>
-<h2>How to read the texts</h2><p>Each text is accompanied by the scanned pages at large size. All {len(items)} press items have been transcribed and checked against the scans; in case of doubt, the original scan remains authoritative. Full texts are in Bulgarian, with English headlines and publication metadata on this section.</p>
+<h2>How to read the texts</h2><p>Each text is accompanied by the scanned pages at large size. All {len(items)} press items have been transcribed and checked against the scans; in case of doubt, the original scan remains authoritative. Full texts are available in English translation on this section; each page links back to the Bulgarian original.</p>
 <h2>A note on dates and positions</h2><p>Vulko Gaydarov died on 7 February 2009 in Sofia; the funeral was on 9 February in Devin. {SBH_EN} At the Art Gallery – Smolyan he worked from its founding in 1964 — appointed curator on 1 July 1964 (per the Municipality of Smolyan personnel file excerpt) and director from 1971 until 22 September 2003. The sources are collected under 1964 in the <a href="/en/timeline/#y1964">timeline</a> and on the <a href="/en/smolyan-gallery/">Smolyan Art Gallery</a> page. <b>Original paintings are not for sale</b>; the <a href="/en/prints/">Museum Prints</a> page lists only limited numbered reproductions supporting the archive.</p>
 <h2>Archive Sections</h2><ul>
 <li><a href="/en/paintings/">Paintings</a> ({NP} works) and <a href="/en/archive-photos/">Archive photographs</a></li>
@@ -814,29 +815,28 @@ ote+='<p class="credit">Photographs: <b>family archive</b>.</p>'
 write('/en/awards/',en_shell('/en/awards/','Awards – orders, medals and plaquettes of Vulko Gaydarov','Vulko Gaydarov’s awards according to the documents – the Order of Saints Cyril and Methodius (3rd and 1st class), the Order of the Red Banner of Labour, the medal “40 Years, 9.IX.1944” – and the medals in the family archive.',ote,og='/img/og/otlichiya.jpg',ld=[crumbs_en(('Home','/en/'),('Biography','/en/biography/'),('Awards','/en/awards/'))],active='/en/awards/'),[SITE+imgv('/img/otl/medal-08-full.webp')],lastmod=src_lastmod('data/otl-dims.json','build_en.py'))
 
 # ---------- EN critics ----------
-ce=f'<h1>Critics</h1><p class="sub">Assessments of Vulko Gaydarov’s work – verbatim quotations from signed texts in the press, transcribed and checked against the scans from the {LIB_EN}. The full text and the scan of each publication are on its Bulgarian page.</p>'
+ce=f'<h1>Critics</h1><p class="sub">Assessments of Vulko Gaydarov’s work – verbatim quotations from signed texts in the press, transcribed and checked against the scans from the {LIB_EN}. Each quotation links to the full text in English translation and the scan on the press page.</p>'
 ce+=f'<section class="crit-first" id="bozhkov"><h2>Prof. Dr Atanas Bozhkov</h2>{keyquote_en()}'
 bq=[q for q in KQ if q['author']==BOZ]
 for q in sorted(bq,key=lambda q:datekey(byid[q['id']])):
+    if q['id'] in ('rb-smolyan-46','rb-smolyan-46_1'):continue
     it=byid[q['id']];te_=next((v for (i_,p_),v in EN.KQ_EN.items() if i_==q['id'] and q['quote'].startswith(p_)),None)
-    if te_:ce+=f'<blockquote>“{E(te_)}”</blockquote><p class="meta">English translation · original: <span lang="bg">„{E(q["quote"])}“</span><br>{E(pub_en(it))} · <a href="/presa/{it["id"]}/" hreflang="bg">{E(press_title_en(it))}</a></p>'
-ce+='<h3>Document from the family archive</h3><p><a href="/presa/fam-1988-bozhkov-slovo-pazardzhik/" hreflang="bg"><b>“Address at the opening of the solo exhibition in Pazardzhik, 1988”</b></a> <span lang="bg">(„Слово при откриването на самостоятелната изложба в Пазарджик, 1988“)</span> – typescript of 2 pages with a handwritten note; full transcription in Bulgarian and scan. Parts of the address were published in Otechestven Glas (17 March 1988) and Rodopski Ustrem (6 May 1988).</p>'
-ce+='<h3>His texts in the archive (full texts in Bulgarian)</h3><ul>'+''.join(f'<li><a href="/presa/{x}/" hreflang="bg">“{E(press_title_en(byid[x]))}”</a> – {E(pub_en(byid[x]))} · scan and full text</li>' for x in BOZ_TEXTS if x in byid)+'</ul></section>'
-ce+='<h2>Other critics</h2><p class="meta">Their quotations are given in Bulgarian on the <a href="/kritici/" hreflang="bg">Bulgarian Critics page</a>; English translations are not yet available. Authors in alphabetical order of surname.</p><div class="text prose">'
+    if te_:ce+=f'<blockquote>“{E(te_)}”</blockquote><p class="meta">English translation · original: <span lang="bg">„{E(q["quote"])}“</span><br>{E(pub_en(it))} · <a href="/en/press/{it["id"]}/">{E(press_title_en(it))}</a></p>'
+ce+='<h3>Document from the family archive</h3><p><a href="/en/press/fam-1988-bozhkov-slovo-pazardzhik/"><b>“Address at the opening of the solo exhibition in Pazardzhik, 1988”</b></a> <span lang="bg">(„Слово при откриването на самостоятелната изложба в Пазарджик, 1988“)</span> – typescript of 2 pages with a handwritten note; full text in English translation (with the Bulgarian original) and scan. Parts of the address were published in Otechestven Glas (17 March 1988) and Rodopski Ustrem (6 May 1988).</p>'
+ce+='<h3>His texts in the archive</h3><ul>'+''.join(f'<li><a href="/en/press/{x}/">“{E(press_title_en(byid[x]))}”</a> – {E(pub_en(byid[x]))} · scan and full text</li>' for x in BOZ_TEXTS if x in byid)+'</ul></section>'
+ce+='<h2>Other critics</h2><p class="meta">Authors in alphabetical order of surname; texts of each author by date.</p><div class="text prose">'
 _cle={}
 for _a in sorted([a_ for a_ in _ga if a_!=BOZ],key=lambda a:(_sur(a),a)):_cle.setdefault(translit(_sur(_a))[0].upper(),_a)
 ce+='<nav class="jumps" aria-label="Critics by letter">'+''.join(f'<a href="#crit-{E(translit(_a)).replace(chr(32),chr(45))}">{E(_l)}</a>' for _l,_a in sorted(_cle.items()))+'</nav>'
 for au in sorted([a_ for a_ in _ga if a_!=BOZ],key=lambda a:(_sur(a),a)):
     qs=sorted(_ga[au],key=lambda q:datekey(byid[q['id']]));role=next((q['role'] for q in qs if q.get('role')),'')
-    ce+=f'<h3 id="crit-{E(translit(au)).replace(chr(32),chr(45))}">{E(translit(au))}</h3>'+(f'<p class="meta">{E(EN.ROLES.get(role) or translit(role))}</p>' if role else '')+'<ul>'
-    seen=set()
+    ce+=f'<h3 id="crit-{E(translit(au)).replace(chr(32),chr(45))}">{E(translit(au))}</h3>'+(f'<p class="meta">{E(EN.ROLES.get(role) or translit(role))}</p>' if role else '')
     for q in qs:
-        if q['id'] in seen:continue
-        seen.add(q['id']);it=byid[q['id']]
-        ce+=f'<li><a href="/presa/{it["id"]}/" hreflang="bg">{E(press_title_en(it))}</a> – {E(pub_en(it))}</li>'
-    ce+='</ul>'
+        it=byid[q['id']];te_=next((v for (i_,p_),v in EN.KQ_EN.items() if i_==q['id'] and q['quote'].startswith(p_)),None)
+        if te_:ce+=f'<blockquote>“{E(te_)}”</blockquote><p class="meta">English translation · original: <span lang="bg">„{E(q["quote"])}“</span><br>{E(pub_en(it))} · <a href="/en/press/{it["id"]}/">{E(press_title_en(it))}</a></p>'
+        else:ce+=f'<blockquote lang="bg">„{E(q["quote"])}“</blockquote><p class="meta">{E(pub_en(it))} · <a href="/en/press/{it["id"]}/">{E(press_title_en(it))}</a></p>'
 ce+='</div>'
-write('/en/critics/',en_shell('/en/critics/','Critics on Vulko Gaydarov – quotations from the press','What critics wrote about Vulko Gaydarov’s painting, with Prof. Dr Atanas Bozhkov’s assessment in English translation and links to the scanned publications.',ce,ld=[crumbs_en(('Home','/en/'),('Critics','/en/critics/'))],active='/en/critics/'),[],lastmod=src_lastmod('data/kritici.json','build_en.py'))
+write('/en/critics/',en_shell('/en/critics/','Critics on Vulko Gaydarov – quotations from the press','What critics wrote about Vulko Gaydarov’s painting, quotations in English translation, with the Bulgarian originals shown and links to the scanned publications.',ce,ld=[crumbs_en(('Home','/en/'),('Critics','/en/critics/'))],active='/en/critics/'),[],lastmod=src_lastmod('data/kritici.json','build_en.py'))
 
 # ---------- EN support & museum prints ----------
 sup_sub_en=urllib.parse.quote('One-time support for Vulko Gaydarov Archive')
