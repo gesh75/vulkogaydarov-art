@@ -41,7 +41,25 @@ def auth_en(s):
     s=s or 'без подпис'
     for a,b in AUTH:s=s.replace(a,b)
     return translit(s)
-def date_en(s):return months(s or '')
+def date_en(s):
+    s=months(s or '')
+    for a,b in [('вероятно ','probably '),('документът е без дата; съставен не по-рано от','the document is undated; drawn up no earlier than'),('без година на изданието','no year of publication'),('годината на изданието не се вижда','the year of publication is not visible')]:s=s.replace(a,b)
+    s=re.sub(r'(\d)\s*г\.',r'\1',s)
+    if re.search('[А-Яа-я]',s):s=translit(s)
+    return s
+_COL={'Пред конгреса на българската култура':'Ahead of the Congress of Bulgarian Culture','Нашето интервю':'Our Interview','Срещи в сряда':'Wednesday Meetings','Регион':'Region','Профили':'Profiles','Гост':'Guest','Срещи':'Meetings','Изяви':'Appearances','Областта':'The Region'}
+def page_en(p):
+    p=(p or '').strip()
+    m=re.match(r'с\.\s*(\d+)$',p)
+    if m:return m.group(1)
+    if p=='корица':return 'cover'
+    def _col(m):
+        t=_COL.get(m.group(2)) or translit(m.group(2))
+        return m.group(1).replace(' и ',' and ')+' (column \u201c'+t+'\u201d)'
+    p=re.sub(r'(\d+(?: и \d+)?) \(рубрика „([^“]+)“\)',_col,p)
+    p=p.replace('по ръкописна бележка','from a handwritten note')
+    if re.search('[А-Яа-я]',p):p=translit(p)
+    return p
 def title_en(a):
     t=a['title']
     if t in EN.TITLES:return EN.TITLES[t]
@@ -188,8 +206,9 @@ def fig_en(a,lazy=True,sizes='(max-width:600px) 90vw,(max-width:1100px) 33vw,300
 def badge_en(i):return '' if i['status']=='verified' else '<span class="badge o">OCR, for correction</span>'
 def card_en(i,aid=None):
     b=badge_en(i)
+    bgt='' if i["id"] in EN_PRESS_IDS else '<span class="meta" lang="bg">„'+E(i["title"])+'“</span>'
     ida=f' id="{aid}"' if aid else ''
-    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="{('/en/press/'+i["id"]+'/') if i["id"] in EN_PRESS_IDS else ('/presa/'+i["id"]+'/')}"{'' if i["id"] in EN_PRESS_IDS else ' hreflang="bg"'}"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><p class="card-h">{E(press_title_en(i))}</p><span class="meta">{E(auth_en(i["author"]))}</span> <span class="meta" lang="bg">„{E(i["title"])}“</span>{(" "+b) if b else ""} <span class="meta">{'' if i["id"] in EN_PRESS_IDS else '· full text in Bulgarian'}</span></div></a>'
+    return f'<a class="card"{ida} data-type="{ptype(i)}" data-dec="{dec(i)}" href="{('/en/press/'+i["id"]+'/') if i["id"] in EN_PRESS_IDS else ('/presa/'+i["id"]+'/')}"{'' if i["id"] in EN_PRESS_IDS else ' hreflang="bg"'}"><img style="{cardlq(i)}" src="{imgv("/img/s/"+i["id"]+"-card.webp")}" width="700" height="392" alt="Scan of “{E(press_title_en(i))}”, {E(pub_en(i))}" loading="lazy" decoding="async"><div><span class="meta">{yr(i) or "undated"} · {E(pub_en(i))}</span><p class="card-h">{E(press_title_en(i))}</p><span class="meta">{E(auth_en(i["author"]))}</span> {bgt}{(" "+b) if b else ""} <span class="meta">{'' if i["id"] in EN_PRESS_IDS else '· full text in Bulgarian'}</span></div></a>'
 
 # ---- Bozhkov quote (EN, with Bulgarian original) ----
 def keyquote_en(h='h2'):
@@ -457,7 +476,7 @@ for _k,_i in enumerate(ITEMS):
     metah=f'<details class="src"><summary>Source details</summary><table>{mt}</table></details>' if mt else ''
     qn=EN.QN_EN.get(_i['id'],'') if hasattr(EN,'QN_EN') else ''
     qnote=f'<details class="src qnote-box"><summary>Technical note on the scan</summary><p>{E(qn)}</p></details>' if qn else ''
-    line=' · '.join(x for x in [E(pub_en(_i)),(('date: '+E(date_en(_i['date']))) if _i['date'] else ''),(('p. '+E(_i['page'])) if _i.get('page') else ''),'author: '+E(auth_en(_i['author']))] if x)
+    line=' · '.join(x for x in [E(pub_en(_i)),(('date: '+E(date_en(_i['date']))) if _i['date'] else ''),(('p. '+E(page_en(_i['page']))) if _i.get('page') else ''),'author: '+E(auth_en(_i['author']))] if x)
     orig_rel=f'img/s/{_i["id"]}-1-original.jpg'
     orig_l=f'<a class="btn alt" href="{imgv("/"+orig_rel)}" target="_blank" rel="noopener">Original scan (unprocessed)</a>' if os.path.exists(D+orig_rel) else ''
     full_l=f'<a class="btn alt" href="{imgv("/img/s/"+_i["id"]+"-1-full.webp")}" target="_blank" rel="noopener">Full size (processed)</a>'

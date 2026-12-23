@@ -226,9 +226,10 @@ function openVZ(list,idx){
   const isArt=()=>(list[st.i]?.dataset?.full||"").includes("/img/a/");
   const maxScale=()=>isArt()?fit*1.55:8*fit+1;
   const apply=()=>img.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;
-  const clamp=()=>{const W=stg.clientWidth,H=stg.clientHeight,w=nw*st.s,hh=nh*st.s;st.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,st.x));st.y=hh<=H?(H-hh)/2:Math.min(0,Math.max(H-hh,st.y))};
+  const box=()=>{const bh=($(".bar",o)?.offsetHeight)||0,fh=(foot&&!foot.hidden)?foot.offsetHeight:0;return [window.innerWidth,Math.max(50,window.innerHeight-bh-fh)]};
+  const clamp=()=>{const [W,H]=box(),w=nw*st.s,hh=nh*st.s;st.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,st.x));st.y=hh<=H?(H-hh)/2:Math.min(0,Math.max(H-hh,st.y))};
   const zoomAt=(f,cx,cy)=>{const n=Math.min(maxScale(),Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
-  const doFit=()=>{const r=stg.getBoundingClientRect();if(r.width<2||r.height<2)return;fit=Math.min(r.width/nw,r.height/nh);st.s=fit;clamp();apply()};
+  const doFit=()=>{if(nw<1||nh<1)return;const [W,H]=box();stg.style.height=H+"px";fit=Math.min(W/nw,H/nh);st.s=fit;clamp();apply()};
   const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility="";requestAnimationFrame(()=>requestAnimationFrame(()=>doFit()))};img.src=it.dataset.full};
   const onResize=()=>{if(V)doFit()};addEventListener("orientationchange",onResize);if(window.visualViewport)visualViewport.addEventListener("resize",onResize);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(V)doFit()});
   const close=()=>{o.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);removeEventListener("resize",onResize);V=null;if(opener&&typeof opener.focus==="function")opener.focus()};
@@ -242,8 +243,8 @@ function openVZ(list,idx){
         else if(!e.shiftKey&&(i===btns.length-1||i<0)){e.preventDefault();btns[0].focus()}
       }
     }
-    else if(e.key==="+"||e.key==="=")zoomAt(1.4,stg.clientWidth/2,stg.clientHeight/2);
-    else if(e.key==="-")zoomAt(1/1.4,stg.clientWidth/2,stg.clientHeight/2);
+    else if(e.key==="+"||e.key==="=")zoomAt(1.4,box()[0]/2,box()[1]/2);
+    else if(e.key==="-")zoomAt(1/1.4,box()[0]/2,box()[1]/2);
     else if(e.key==="ArrowRight"&&list.length>1)load(st.i+1);
     else if(e.key==="ArrowLeft"&&list.length>1)load(st.i-1);
     else if(e.key==="0")doFit();
@@ -251,7 +252,7 @@ function openVZ(list,idx){
   document.addEventListener("keydown",key);
   addEventListener("resize",onResize);
   o.addEventListener("contextmenu",e=>{if(isArt()&&(e.target.tagName==="IMG"||e.target.closest(".stage")))e.preventDefault()});
-  o.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const cx=stg.clientWidth/2,cy=stg.clientHeight/2;({x:close,in:()=>zoomAt(1.5,cx,cy),out:()=>zoomAt(1/1.5,cx,cy),fit:doFit,one:()=>{if(!isArt())zoomAt(1/st.s,cx,cy)},prev:()=>load(st.i-1),next:()=>load(st.i+1)})[a]()});
+  o.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;const _bx=box(),cx=_bx[0]/2,cy=_bx[1]/2;({x:close,in:()=>zoomAt(1.5,cx,cy),out:()=>zoomAt(1/1.5,cx,cy),fit:doFit,one:()=>{if(!isArt())zoomAt(1/st.s,cx,cy)},prev:()=>load(st.i-1),next:()=>load(st.i+1)})[a]()});
   stg.addEventListener("wheel",e=>{e.preventDefault();const r=stg.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
   const P=new Map();let d0=0,last=0;
   stg.addEventListener("pointerdown",e=>{stg.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);stg.classList.add("drag");if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}const n=Date.now();if(n-last<300&&P.size===1){const r=stg.getBoundingClientRect();st.s>fit*1.05?doFit():zoomAt(isArt()?1.5:2.5,e.clientX-r.left,e.clientY-r.top)}last=n});

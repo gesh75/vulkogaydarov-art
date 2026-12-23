@@ -301,7 +301,7 @@ h1.doc{font-size:clamp(32px,5vw,50px)}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px;margin-right:8px}@keyframes rot{to{transform:rotate(360deg)}}
 .nores{grid-column:1/-1;max-width:70ch;background:var(--snow);border:1px solid var(--line);padding:18px 22px;font-size:17px}.nores p{margin:0 0 .8em}.nores a:not(.btn){color:var(--accent)}.nores b{font-weight:600}
 mark{background:#f1d58a}
-.arhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin:24px 0}.arhf{margin:0}.arhf-c{max-width:440px;margin-left:auto;margin-right:auto}.arhf img{width:100%;height:auto;display:block;background:#eee}.arhf figcaption{font:14px/1.5 Inter,sans-serif;margin-top:8px;color:#4a4238}a.kqs{white-space:nowrap}
+.arhg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin:24px 0}.arhf{margin:0}.arhf.arhf-c{max-width:440px;margin-left:auto;margin-right:auto}.arhf img{width:100%;height:auto;display:block;background:#eee}.arhf figcaption{font:14px/1.5 Inter,sans-serif;margin-top:8px;color:#4a4238}a.kqs{white-space:nowrap}
 .kolf{margin:24px auto;max-width:760px}.kolf img{width:100%;height:auto;display:block}.kolf figcaption{font:15px/1.55 Inter,sans-serif;margin-top:12px;color:#3d362e}.kolf figcaption p{margin:0 0 6px}
 .crit-first{margin-bottom:28px}.ensec{line-height:1.9}
 
