@@ -228,9 +228,9 @@ function openVZ(list,idx){
   const apply=()=>img.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;
   const clamp=()=>{const W=stg.clientWidth,H=stg.clientHeight,w=nw*st.s,hh=nh*st.s;st.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,st.x));st.y=hh<=H?(H-hh)/2:Math.min(0,Math.max(H-hh,st.y))};
   const zoomAt=(f,cx,cy)=>{const n=Math.min(maxScale(),Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
-  const doFit=()=>{fit=Math.min(stg.clientWidth/nw,stg.clientHeight/nh);st.s=fit;clamp();apply()};
-  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility=""};img.src=it.dataset.full};
-  const onResize=()=>{if(V)doFit()};
+  const doFit=()=>{const r=stg.getBoundingClientRect();if(r.width<2||r.height<2)return;fit=Math.min(r.width/nw,r.height/nh);st.s=fit;clamp();apply()};
+  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility="";requestAnimationFrame(()=>requestAnimationFrame(()=>doFit()))};img.src=it.dataset.full};
+  const onResize=()=>{if(V)doFit()};addEventListener("orientationchange",onResize);if(window.visualViewport)visualViewport.addEventListener("resize",onResize);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(V)doFit()});
   const close=()=>{o.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);removeEventListener("resize",onResize);V=null;if(opener&&typeof opener.focus==="function")opener.focus()};
   const key=e=>{
     if(e.key==="Escape")close();

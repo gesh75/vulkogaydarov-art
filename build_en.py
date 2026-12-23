@@ -573,8 +573,8 @@ def adde(y,h,k):
 for y,b,s in LIFE:
     t=life_en(b)
     adde(y,(f'<b>{E(t[0])}</b> <span class="meta">{t[1]}</span>' if t else f'<b>Entry not yet translated</b> <span class="meta"><a href="/hronologia/#y{y}" hreflang="bg">see the Bulgarian timeline</a></span>'),'life')
-adde('1964',fotfig('vulko-mlad-shal','Young years. Family archive.','The young Vulko Gaydarov with a scarf – photograph from the family archive',1516,2400),'life')
-adde('1964',fotfig('vulko-mlada-ulica','Student years. Family archive.','The young Vulko Gaydarov in the street – photograph from the family archive',1642,2227),'life')
+adde('1964',fotfig('vulko-mlad-shal','Young years. Family archive.','The young Vulko Gaydarov with a scarf – photograph from the family archive',1319,2256),'life')
+adde('1964',fotfig('vulko-mlada-ulica','Student years. Family archive.','The young Vulko Gaydarov in the street – photograph from the family archive',1532,2048),'life')
 adde('1969',fotfig('avtograf-boyadzhiev-1969','Autograph of Zlatyo Boyadzhiev, 25 May 1969. Guest book from the first solo exhibition.','Autograph of Zlatyo Boyadzhiev dated 25 May 1969 in the guest book',2400,1196),'life')
 for i in ITEMS:
     if yr(i):adde(yr(i),f'<img src="{imgv("/img/s/"+i["id"]+"-1-700.webp")}" width="64" height="64" alt="Scan: {E(press_title_en(i))}" loading="lazy"><a href="/presa/{i["id"]}/" hreflang="bg">{E(press_title_en(i))}</a> <span class="meta">{E(pub_en(i))} · in Bulgarian</span>','press')
@@ -598,12 +598,14 @@ bio=f'''<h1>Biography</h1><div class="bio-hero"><div class="text prose">
 <h2 id="smolyan-gallery">Art Gallery – Smolyan (1964–2003)</h2>
 <p>A painter from the Rhodope Mountains, he worked at the Art Gallery in Smolyan from its founding in 1964 — appointed curator on 1 July 1964 and director from 1971 until 22 September 2003, organising 18 international autumn painting plein-airs (1981–1998) with 180 artists from 26 countries. <a href="/en/smolyan-gallery/">Read the full Smolyan Art Gallery history (1964–2003) →</a></p>
 <p class="edit">{SBH_EN} For his exhibitions, awards and the press year by year, see the <a href="/en/timeline/">Timeline</a>.</p>
-{fotfig("vulko-s-kitarata","With the guitar. Family archive.","Vulko Gaydarov with a guitar – photograph from the family archive",1701,2381)}
+{fotfig("avtograf-boyadzhiev-1969","Autograph of Zlatyo Boyadzhiev, 25 May 1969. Guest book from the first solo exhibition.","Autograph of Zlatyo Boyadzhiev dated 25 May 1969 in the guest book",2400,1196)}
+{fotfig("vulko-s-kitarata","With the guitar. Family archive.","Vulko Gaydarov with a guitar – photograph from the family archive",1352,2186,cls="arhf arhf-c")}
 <h2>Where to See the Works in Person</h2><div class="visit"><p>Original paintings by Vulko Gaydarov are on view in two places:</p><ul><li><b>Art Gallery – Smolyan</b> — one work is exhibited, “Night Through the Window with a Guitar” (see <a href="/en/smolyan-gallery/">the gallery’s history</a> and <a href="/en/paintings/smolyan-gallery/">its holdings in the catalogue</a>); the gallery’s other works are in storage.</li><li><b>Spa Hotel Orfev</b>, Devin — around 30 works (the 2005 exhibition; <a href="/presa/fam-2005-katalog-orfey/" hreflang="bg">2005 catalogue</a>).</li></ul></div>
 <h2>Later Years &amp; Recognition</h2>
 <p>Recipient of the Order of Saints Cyril and Methodius 3rd and 1st class (1976, 1984), the Order of the Red Banner of Labour (1987), the Gold Plaque of the Municipality of Smolyan (2007), and posthumously named Honorary Citizen of Devin (2012) — see <a href="/en/awards/">Awards</a>. Vulko Gaydarov died on 7 February 2009 in Sofia and was buried on 9 February in Devin ({slE("120")}, {slE("121")}).</p>
+{fotfig("vulko-atelie-platno","In the studio, before the blank canvas. Family archive.","Vulko Gaydarov in his studio before the blank canvas – photograph from the family archive",2400,1800)}
 <h2>External references</h2><p><a href="https://art.domino.bg/artists.php?artID=201&amp;lang=en" target="_blank" rel="noopener">Domino Art Galleries — artist page ↗</a></p>
-{fotfig("vulko-atelie-platno","In the studio, before the blank canvas. Family archive.","Vulko Gaydarov in his studio before the blank canvas – photograph from the family archive",2400,1800)}{feat_bio_en}<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
+{feat_bio_en}<p>See also: <a href="/en/timeline/">Full Timeline 1937–2009 →</a> · <a href="/en/exhibitions/">Exhibitions &amp; 2027 Jubilee →</a> · <a href="/en/critics/">Critics →</a></p>
 </div>{p396_fig_en}</div>'''
 write('/en/biography/',en_shell('/en/biography/','Biography – Vulko Gaydarov (1937–2009)','Vulko Gaydarov (Devin 1937 – Sofia 2009): Academy of Fine Arts 1964; the Art Gallery – Smolyan from its founding in 1964, curator from 1964, director 1971–2003 – with sources.',bio,og='/img/og/a-0396.jpg',ld=[PERSON_EN,crumbs_en(('Home','/en/'),('Biography','/en/biography/'))],active='/en/biography/'),[],lastmod=src_lastmod('build_en.py'))
 
