@@ -420,7 +420,7 @@ for _i in ITEMS:
     if _y:_seen_en.add(_y)
 _pjumps_en='<nav class="jumps" aria-label="Publications by year">'+''.join(f'<a href="#py{_y}">{_y}</a>' for _y in sorted(_seen_en,key=lambda v:int(v) if str(v).isdigit() else 9999))+'</nav>' if _seen_en else ''
 pb=(f'<h1>Press</h1><p class="sub">{len(items)} publications about Vulko Gaydarov from {min(YRS)} to {max(YRS)} – newspapers, magazines and catalogues. All {len(items)} texts are transcribed and checked against the large-format scans.</p>'
- f'<p class="edit">{len(EN_PRESS_IDS)} of {len(items)} items are translated into English and link to their English pages. with the large-format scans and the transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
+ f'<p class="edit">All {len(items)} items are translated into English and link to their English pages, with large-format scans and transcribed text. Scans: {LIB_EN} and the family archive.</p>'+PF_EN+_pjumps_en+'<div class="cards">'+_pc_en+'</div>')
 write('/en/press/',en_shell('/en/press/',f'Press about Vulko Gaydarov {RANGE} – articles, reviews, catalogues',f'Newspaper and magazine articles about the painter Vulko Gaydarov, {RANGE}: English headlines; translated items link to their English pages, the rest to the Bulgarian scans and full texts.',pb,og='/img/og/s-rb-smolyan-120-1.jpg',ld=[crumbs_en(('Home','/en/'),('Press','/en/press/'))],active='/en/press/'),[],lastmod=src_lastmod('data/items.json','build_en.py','en_data.py'))
 
 # ---------- EN press details (Batch 1: texts-en/) ----------
@@ -996,7 +996,7 @@ mcpe="""<h1>MCP Server for Archive Access</h1><div class="text prose">
 </table>
 <h2>Example request</h2>
 <p class="mcp-code">{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_painting","arguments":{"id":"VG-9019"}}}</p>
-<p>Every call states explicitly that Vulko Gaydarov’s paintings are not for sale: this is a non-commercial digital archive for education and research. Bulgarian version: <a href="/mcp/">/mcp/</a>.</p>
+<p>Every call states explicitly that Vulko Gaydarov’s paintings are not for sale: this is a non-commercial digital archive for education and research. Bulgarian version: <a href="/mcp/" hreflang="bg">/mcp/</a>.</p>
 </div>"""
 write('/en/mcp/',en_shell('/en/mcp/','MCP Server for Archive Access – Vulko Gaydarov','Read-only MCP endpoint for the Vulko Gaydarov painting catalogue, biography, and chronology: search_paintings, get_painting, featured_work, biography, chronology, anniversary.',mcpe,og='/img/og/home.jpg',ld=[{"@context":"https://schema.org","@type":"WebPage","name":"MCP Server for Archive Access – Vulko Gaydarov","url":SITE+"/en/mcp/","inLanguage":"en","about":{"@id":PERSON_ID}},crumbs_en(('Home','/en/'),('MCP Access','/en/mcp/'))],active='/en/mcp/'),[],lastmod=src_lastmod('build_en.py'))
 

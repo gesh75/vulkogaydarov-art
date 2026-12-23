@@ -731,21 +731,21 @@ AN_EN={
  "fam-1980-ralcheva-zhivopisen-svyat": [
   "The name of the newspaper is not visible; from the text (“in our city”, “the landscape near Targovishte, Popovo”) it is probably from Targovishte. The date “Thursday, 25 December 1980” is printed in the margin.",
   "In this article it is said that Vulko Gaydarov was born “in Smolyan” and there finished secondary school. According to the family and the other sources in the archive (e.g. “Colour, a Symbol of Light” by Nikifor Kurdov: “Born in Devin”) he was born on <b>27 January 1937 in Devin</b>. The archive transmits the text as printed.",
-  "The quoted review is from Delka Dimitrova's article “The Exhibition of Vulko Gaydarov”, “Rodopi” magazine, vol. 3, 1980 – <a href=\"/presa/rb-smolyan-7/\">No. 7 in the archive</a>. The printed errors “karsota” and “izlzhba” are preserved [sic]."
+  "The quoted review is from Delka Dimitrova's article “The Exhibition of Vulko Gaydarov”, “Rodopi” magazine, vol. 3, 1980 – <a href=\"/en/press/rb-smolyan-7/\">No. 7 in the archive</a>. The printed errors “karsota” and “izlzhba” are preserved [sic]."
  ],
  "fam-1985-harakteristika": [
   "the document is undated; it presents Vulko Gaydarov as director of the District Art Gallery – Smolyan. The archive presents his directorship as 1971–2003, and his curatorship from 1 July 1964.",
   "the line for the Order “Cyril and Methodius” I class (1984) is typed in between the lines, probably as an addition.",
-  "the medals and plaques preserved in the family archive are shown on the <a href=\"/otlichiya/\">“Honours” page</a>."
+  "the medals and plaques preserved in the family archive are shown on the <a href=\"/en/awards/\">“Honours” page</a>."
  ],
  "fam-1986-akvarel-dobrev": [
-  "the typescript does not state the place and date of the exhibition. In 1986 the archive documents a watercolour exhibition in Madan (opened on 18 June) and the exhibition “Watercolour” in the District Art Gallery – Smolyan (10 July – 10 August) – see the <a href=\"/hronologia/#y1986\">chronology</a>."
+  "the typescript does not state the place and date of the exhibition. In 1986 the archive documents a watercolour exhibition in Madan (opened on 18 June) and the exhibition “Watercolour” in the District Art Gallery – Smolyan (10 July – 10 August) – see the <a href=\"/en/timeline/#y1986\">chronology</a>."
  ],
  "fam-1986-bagri-narodna-kultura": [
-  "the name of the newspaper (“Narodna Kultura”) is written by hand on the clipping; “Issue 33, 15 August 1986” is printed on a pasted strip. An article with the same title and by the same author was also published in <a href=\"/presa/rb-smolyan-34/\">Rodopski Ustrem, no. 93, 1986 (No. 34)</a>. The two texts are not identical: here the text is shorter and edited (without the introduction about the Smolyan hill and without part of the enumerated pictures), and under the reproduction is “Trees and Boats”, while in “Rodopski Ustrem” – “Rhodope Village”. Therefore they are given as two separate publications."
+  "the name of the newspaper (“Narodna Kultura”) is written by hand on the clipping; “Issue 33, 15 August 1986” is printed on a pasted strip. An article with the same title and by the same author was also published in <a href=\"/en/press/rb-smolyan-34/\">Rodopski Ustrem, no. 93, 1986 (No. 34)</a>. The two texts are not identical: here the text is shorter and edited (without the introduction about the Smolyan hill and without part of the enumerated pictures), and under the reproduction is “Trees and Boats”, while in “Rodopski Ustrem” – “Rhodope Village”. Therefore they are given as two separate publications."
  ],
  "fam-1988-bozhkov-slovo-pazardzhik": [
-  "the handwritten note below the text reads: “Address at the opening of the solo exhibition – 1988 in Pazardzhik”. Parts of the address were published in <a href=\"/presa/rb-smolyan-46/\">Otechestven Glas, no. 54, 17 March 1988 (“With Emotional Colouring”)</a> and in <a href=\"/presa/rb-smolyan-46_1/\">Rodopski Ustrem, no. 18, 6 May 1988 (“Reasoned Rapture”)</a>. Here is the whole text with the beginning and end of the address; in the publications there are small differences in the words (e.g. “soulful” / “spiritual disposition”, “more important” / “more truthful”)."
+  "the handwritten note below the text reads: “Address at the opening of the solo exhibition – 1988 in Pazardzhik”. Parts of the address were published in <a href=\"/en/press/rb-smolyan-46/\">Otechestven Glas, no. 54, 17 March 1988 (“With Emotional Colouring”)</a> and in <a href=\"/en/press/rb-smolyan-46_1/\">Rodopski Ustrem, no. 18, 6 May 1988 (“Reasoned Rapture”)</a>. Here is the whole text with the beginning and end of the address; in the publications there are small differences in the words (e.g. “soulful” / “spiritual disposition”, “more important” / “more truthful”)."
  ],
  "fam-1997-diplyana-zhivopis": [
   "In reference No. 37/2026 of the Regional Library “Nikolay Vranchev” – Smolyan, under No. 77 “Vulko Gaydarov: Painting. – Smolyan, 1997 (leaflet)” is described. Probably this is the same edition, but it is not confirmed."
@@ -754,13 +754,13 @@ AN_EN={
   "the newspaper name (“Otzvuk”) and the page are handwritten additions on the clipping; the date “Monday, 13 December 1999” is printed. The word “generations” is given as printed [sic]."
  ],
  "rb-smolyan-34": [
-  "an article with the same title by Prof. Vera Dinova-Ruseva is also published in <a href=\"/presa/fam-1986-bagri-narodna-kultura/\">Narodna Kultura, no. 33, 15 August 1986</a> (clipping from the family archive) – in a shorter and edited version, with reproduction “Trees and Boats”."
+  "an article with the same title by Prof. Vera Dinova-Ruseva is also published in <a href=\"/en/press/fam-1986-bagri-narodna-kultura/\">Narodna Kultura, no. 33, 15 August 1986</a> (clipping from the family archive) – in a shorter and edited version, with reproduction “Trees and Boats”."
  ],
  "rb-smolyan-46": [
-  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/presa/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
+  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/en/press/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
  ],
  "rb-smolyan-46_1": [
-  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/presa/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
+  "the full text of Prof. Bozhkov's address at the opening of the exhibition in Pazardzhik, 1988, is preserved in the family archive: <a href=\"/en/press/fam-1988-bozhkov-slovo-pazardzhik/\">“Address at the opening of the solo exhibition in Pazardzhik, 1988”</a>."
  ],
  "rb-smolyan-78": [
   "on the clipping from the family archive, page 2 and the section “Region” are visible; no exact date is printed on it."

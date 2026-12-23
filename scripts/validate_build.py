@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Zero-dependency post-build validator for vulkogaydarov-art.
 Checks: sitemap integrity, JSON-LD validity, hreflang symmetry, og:locale:alternate,
-language-specific font preloads, unhashed /img/ URLs, search index EN parity, and internal links.
+language-specific font preloads, unhashed /img/ URLs, search index EN parity, internal links, and local image existence (img src/srcset/data-full).
 """
 import argparse, html, json, os, re, sys
 from pathlib import Path
+from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 
 def main():
@@ -71,6 +72,7 @@ def main():
     cyr_preload_on_en = 0
     missing_og_alt = 0
     broken_links = set()
+    missing_imgs = set()
 
     for hf in html_files:
         rel = '/' + hf.relative_to(out).as_posix()
@@ -110,6 +112,21 @@ def main():
             if not target.exists():
                 broken_links.add((rel, href))
 
+        # Local image existence: every <img src>, srcset and data-full must resolve to a file in the build
+        img_refs = re.findall(r'<img[^>]+src="([^"]+)"', txt)
+        for _ss in re.findall(r'srcset="([^"]+)"', txt):
+            img_refs += [u.split()[0] for u in _ss.split(',') if u.strip()]
+        img_refs += re.findall(r'data-full="([^"]+)"', txt)
+        for _u in img_refs:
+            _u = html.unescape(_u).strip()
+            if _u.startswith(site + '/'):
+                _u = _u[len(site):]
+            if not _u.startswith('/') or _u.startswith('//'):
+                continue
+            _u = _u.split('?', 1)[0].split('#', 1)[0]
+            if not (out / unquote(_u).lstrip('/')).exists():
+                missing_imgs.add((rel, _u))
+
         if 'data-dzi=' in txt:
             fail(f'{rel}: legacy data-dzi attribute found (must use JSON data-dz)')
         for raw_dz in re.findall(r'data-dz="([^"]+)"', txt):
@@ -137,6 +154,11 @@ def main():
     if broken_links:
         sample = sorted(broken_links)[:10]
         fail(f'{len(broken_links)} broken internal links, sample: {sample}')
+    if missing_imgs:
+        sample = sorted(missing_imgs)[:10]
+        fail(f'{len(missing_imgs)} missing local image files (img src/srcset/data-full), sample: {sample}')
+    else:
+        print('All local <img> src/srcset/data-full references resolve to files in the build.')
     if args.check_img_hashes and unhashed_imgs:
         fail(f'{unhashed_imgs} /img/ URLs missing ?v= content hash')
 

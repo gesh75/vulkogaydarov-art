@@ -1496,7 +1496,7 @@ _llms=f"""# Vulko Gaydarov Archive (vulkogaydarov.art)
 
 ## Key Verified Facts
 - Artist: Вълко Гайдаров (Vulko Gaydarov), born 27.01.1937 (Devin), died 07.02.2009 (Sofia), buried 09.02.2009 (Devin).
-- Art Gallery – Smolyan: involved from founding (1964), curator (1964/1967 per archival sources), longtime director until 2003.
+- Art Gallery – Smolyan: involved from founding (1964), curator from 1 July 1964, director 1971–2003.
 - Mandatory press credit: Regional Library "Nikolay Vranchev" – Smolyan (РБ „Николай Вранчев“ – Смолян).
 - Original paintings are NOT for sale. No Patreon and no AdSense ads.
 - Permanent catalog numbers: `VG-XXXX` (e.g. `VG-0001` -> `/kartini/0001/` and `/en/paintings/0001/`).

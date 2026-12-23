@@ -306,7 +306,7 @@ mark{background:#f1d58a}
 .crit-first{margin-bottom:28px}.ensec{line-height:1.9}
 
 /* ===== Zoom viewer ===== */
-.vz{position:fixed;inset:0;height:100dvh;z-index:90;background:#0e0c0a;color:#eee;display:flex;flex-direction:column;touch-action:none}
+.vz{position:fixed;inset:0;height:100dvh;z-index:100;background:#0e0c0a;color:#eee;display:flex;flex-direction:column;touch-action:none}
 .vz .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;font:14px Inter,sans-serif;flex-wrap:wrap}.vz .bar .cap{flex:1;min-width:140px;opacity:.85}
 .vz button{font:600 16px Inter,sans-serif;background:var(--wall2);color:#fff;border:1px solid #5a5043;min-width:40px;height:40px;cursor:pointer;border-radius:2px}.vz button:hover{background:#3a3128}.vz button[hidden],.vz .vz-foot[hidden]{display:none}
 .vz .stage{flex:1;min-height:0;overflow:hidden;position:relative;cursor:grab}.vz .stage.drag{cursor:grabbing}.vz img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
