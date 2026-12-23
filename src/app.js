@@ -226,13 +226,14 @@ function openVZ(list,idx){
   const isArt=()=>(list[st.i]?.dataset?.full||"").includes("/img/a/");
   const maxScale=()=>isArt()?fit*1.55:8*fit+1;
   const apply=()=>img.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.s})`;
-  const box=()=>{const bh=($(".bar",o)?.offsetHeight)||0,fh=(foot&&!foot.hidden)?foot.offsetHeight:0;return [window.innerWidth,Math.max(50,window.innerHeight-bh-fh)]};
+  let atFit=true;
+  const box=()=>{const bh=($(".bar",o)?.offsetHeight)||0,fh=(foot&&!foot.hidden)?foot.offsetHeight:0;const vh=(window.visualViewport&&visualViewport.height)?visualViewport.height:window.innerHeight;return [window.innerWidth,Math.max(50,vh-bh-fh)]};
   const clamp=()=>{const [W,H]=box(),w=nw*st.s,hh=nh*st.s;st.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,st.x));st.y=hh<=H?(H-hh)/2:Math.min(0,Math.max(H-hh,st.y))};
-  const zoomAt=(f,cx,cy)=>{const n=Math.min(maxScale(),Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
-  const doFit=()=>{if(nw<1||nh<1)return;const [W,H]=box();stg.style.height=H+"px";fit=Math.min(W/nw,H/nh);st.s=fit;clamp();apply()};
-  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility="";requestAnimationFrame(()=>requestAnimationFrame(()=>doFit()))};img.src=it.dataset.full};
-  const onResize=()=>{if(V)doFit()};addEventListener("orientationchange",onResize);if(window.visualViewport)visualViewport.addEventListener("resize",onResize);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(V)doFit()});
-  const close=()=>{o.remove();document.body.style.overflow="";document.removeEventListener("keydown",key);removeEventListener("resize",onResize);V=null;if(opener&&typeof opener.focus==="function")opener.focus()};
+  const zoomAt=(f,cx,cy)=>{atFit=false;const n=Math.min(maxScale(),Math.max(fit,st.s*f)),r=n/st.s;st.x=cx-(cx-st.x)*r;st.y=cy-(cy-st.y)*r;st.s=n;clamp();apply()};
+  const doFit=()=>{if(nw<1||nh<1)return;const [W,H]=box();stg.style.height=H+"px";let f=Math.min(W/nw,H/nh);const sw=stg.clientWidth,sh=stg.clientHeight;if(sw>10&&sh>10)f=Math.min(f,sw/nw,sh/nh);fit=f;st.s=f;atFit=true;clamp();apply()};
+  const load=i=>{st.i=(i+list.length)%list.length;const it=list[st.i],art=isArt();if(oneBtn)oneBtn.hidden=art;if(foot){foot.hidden=!art;if(art)foot.textContent=L("© Наследство на Вълко Гайдаров · vulkogaydarov.art · Преглед за екран; за печат и лиценз: archive@vulkogaydarov.art","© Estate of Vulko Gaydarov · vulkogaydarov.art · Screen preview; prints & licensing: archive@vulkogaydarov.art")}cap.textContent=(it.dataset.cap||"")+(list.length>1?`  (${st.i+1}/${list.length})`:"");img.style.visibility="hidden";img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;doFit();img.style.visibility="";requestAnimationFrame(()=>requestAnimationFrame(()=>doFit()))};img.src=it.dataset.full;if(img.decode)img.decode().then(()=>doFit()).catch(()=>{})};
+  const onResize=()=>{if(V&&atFit)doFit()};addEventListener("orientationchange",onResize);if(window.visualViewport)visualViewport.addEventListener("resize",onResize);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(V&&atFit)doFit()});const ro=("ResizeObserver"in window)?new ResizeObserver(()=>{if(atFit)doFit()}):null;if(ro){ro.observe($(".bar",o));ro.observe(stg)}
+  const close=()=>{o.remove();if(ro)ro.disconnect();document.body.style.overflow="";document.removeEventListener("keydown",key);removeEventListener("resize",onResize);V=null;if(opener&&typeof opener.focus==="function")opener.focus()};
   const key=e=>{
     if(e.key==="Escape")close();
     else if(e.key==="Tab"){
@@ -353,7 +354,7 @@ if(sres){
       /* hydrate full OCR press text asynchronously for deep full-text matches */
       fetch("/search-index-full.json").then(r=>r.ok?r.json():null).then(fullMap=>{
         if(!fullMap)return;
-        ix.forEach(d=>{if(fullMap[d.u])d.x=fullMap[d.u]});
+        ix.forEach(d=>{if(fullMap[d.u])d.x=fullMap[d.u];if(d.ue&&fullMap[d.ue])d.xe=fullMap[d.ue]});
         runSearch(ix);
       }).catch(()=>{});
     }).catch(()=>{info.textContent=L("Търсенето не можа да се зареди. Опитайте отново след малко.","Could not load search. Please try again shortly.");sres.innerHTML=`<div class="nores">${help}</div>`});
