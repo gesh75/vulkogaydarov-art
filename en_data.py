@@ -33,7 +33,7 @@ NOTES={
 'Снимките са от обява в Bazar.bg (частна собственост), ноември 2026.':'The photographs come from a listing on Bazar.bg (private property), November 2026.',
 'Снимка на платното, добавена в архива през ноември 2026 г. Заглавието е работно и описва само мотива.':'Photograph of the canvas, added to the archive in November 2026. The title is a working title and describes only the motif.',
 }
-PX_EN={'p0500':'Size: <b>67/52 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-36/" hreflang="bg">Catalogue “Vulko Gaydarov. Painting” (Union of Bulgarian Artists, 1987), captions under the reproductions</a>. Identified by the title “Portrait of a Child” (<span lang="bg">„Детски портрет“</span>), oil on canvas, ratio 52:67 = 0.776 (the scan is 0.776).'}
+PX_EN={'p0500':'Size: <b>67/52 cm</b> (oil paint on canvas) · per <a href="/en/press/rb-smolyan-36/">Catalogue “Vulko Gaydarov. Painting” (Union of Bulgarian Artists, 1987), captions under the reproductions</a>. Identified by the title “Portrait of a Child” (<span lang="bg">„Детски портрет“</span>), oil on canvas, ratio 52:67 = 0.776 (the scan is 0.776).'}
 PRESS={
 'fam-1999-galeriya-35-godini':'The Art Gallery celebrates 35 years since its founding',
 'fam-1980-kurdov-cvyat':'Colour, a Symbol of Light',
@@ -120,7 +120,7 @@ NOTES.update({'Заглавието, техниката и размерът са
  'Title, technique and size are from the catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005). Previous working title: “Winter in Srednogortsi”.',
 'Заглавието, техниката и размерът са по каталога „Колекция в СПА хотел „Орфей“ – Девин. Избрани творби“ (2005), където техниката е „м.б., платно“ (маслени бои). Досегашно работно заглавие: „Есенна гора“; техниката беше записана като акрил, без източник.':
  'Title, technique and size are from the catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005), where the technique is given as oil paint on canvas. Previous working title: “Autumn Forest”; the technique had been recorded as acrylic, without a source.'})
-_ORF='<a href="/presa/fam-2005-katalog-orfey/" hreflang="bg">Catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005), caption under the reproduction</a>'
+_ORF='<a href="/en/press/fam-2005-katalog-orfey/">Catalogue “Collection in the Orfey spa hotel – Devin. Selected works” (2005), caption under the reproduction</a>'
 PX_EN.update({'p0514':'Size: <b>46×55 cm</b> (acrylic on canvas) · per '+_ORF+'. Identified by visual comparison of the reproduction with the painting (composition and colours) and the caption “Winter, 46x55, acrylic, canvas”; ratio 46:55 = 0.84 (the scan is 0.83).',
 'p0552':'Size: <b>46×55 cm</b> (oil paint on canvas) · per '+_ORF+'. Identified by visual comparison of the reproduction with the painting (composition and colours) and the caption “Autumn, 46x55, oil paint, canvas”; ratio 46:55 = 0.84 (the scan is 0.85).'})
 # batch 2026-11-23 (library shipment 7)
@@ -184,7 +184,7 @@ TITLES.update({
 NOTES.update({
     'Снимка на платното от семейния архив (Vulko_Suzi_Archive), добавена през ноември 2026 г. Идентифицирана с публикацията в сп. „Европа“, бр. 3, 2008 г. (81×65 см, маслени бои, платно).': 'Photograph of the canvas from the family archive (Vulko_Suzi_Archive), added in November 2026. Identified with the reproduction published in Evropa magazine, no. 3, 2008 (81×65 cm, oil on canvas).',
 })
-PX_EN['p0227'] = 'Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/presa/rb-smolyan-116/" hreflang="bg">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.75).'
+PX_EN['p0227'] = 'Size: <b>81×65 cm</b> (oil paint on canvas) · per <a href="/en/press/rb-smolyan-116/">“Evropa” magazine, no. 3, 2008, captions under the reproductions</a>. Identified by the title “Night Window” (<span lang="bg">„Нощен прозорец“</span>), oil on canvas, ratio 65:81 = 0.80 (the canvas photograph is 0.75).'
 
 # --- 92 Stage 1 Photos-1-001 paintings added 2026-11 ---
 TITLES.update({
