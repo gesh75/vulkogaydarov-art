@@ -4,7 +4,7 @@
 |---|---|
 | Publication | Service reference (typescript, family archive) |
 | Date | 1985 (the document is undated; drawn up no earlier than 1985) |
-| Author | podpisali: Sh. Musorlieva, A. Kisyov, Ev. Gerzilov |
+| Author | signed by: Sh. Musorlieva, A. Kisyov, Ev. Gerzilov |
 | Source | Family archive |
 | Status | verified |
 

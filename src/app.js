@@ -392,13 +392,23 @@ if(gfBar&&ggrid){
         if(pos>=0){
           const pid=ctx.ids[(pos-1+len)%len],nid=ctx.ids[(pos+1)%len];
           const pUrl=base+pid+"/",nUrl=base+nid+"/";
-          $$("[data-nav-prev]").forEach(el=>{el.href=pUrl});
-          $$("[data-nav-next]").forEach(el=>{el.href=nUrl});
+          const pTitle=ctx.titles?.[pid]||("VG-"+pid),nTitle=ctx.titles?.[nid]||("VG-"+nid);
+          $$("[data-nav-prev]").forEach(el=>{
+            el.href=pUrl;el.classList.remove("is-dis");el.removeAttribute("aria-disabled");
+            if(el.hasAttribute("aria-label"))el.setAttribute("aria-label",L("Предишна творба: ","Previous work: ")+pTitle+" (VG-"+pid+")");
+          });
+          $$("[data-nav-next]").forEach(el=>{
+            el.href=nUrl;el.classList.remove("is-dis");el.removeAttribute("aria-disabled");
+            if(el.hasAttribute("aria-label"))el.setAttribute("aria-label",L("Следваща творба: ","Next work: ")+nTitle+" (VG-"+nid+")");
+          });
           const posEl=$("[data-nav-pos]");if(posEl)posEl.textContent=(pos+1)+" / "+len;
           const pf=$("[data-nav-prev-foot]"),nf=$("[data-nav-next-foot]");
-          if(pf){pf.href=pUrl;pf.textContent="← "+(ctx.titles?.[pid]||("VG-"+pid))}
-          if(nf){nf.href=nUrl;nf.textContent=(ctx.titles?.[nid]||("VG-"+nid))+" →"}
+          if(pf){pf.href=pUrl;pf.textContent=`← ${pTitle} (VG-${pid})`}
+          if(nf){nf.href=nUrl;nf.textContent=`${nTitle} (VG-${nid}) →`}
         }
+      }else if(ctx.ids&&ctx.ids.length===1&&ctx.ids[0]===artId){
+        const posEl=$("[data-nav-pos]");if(posEl)posEl.textContent="1 / 1";
+        $$("[data-nav-prev],[data-nav-next]").forEach(el=>{el.classList.add("is-dis");el.setAttribute("aria-disabled","true")});
       }
     }
   }
@@ -738,9 +748,14 @@ const savePCtx=c=>{try{sessionStorage.setItem(PCTX_KEY,JSON.stringify(c))}catch{
 if($(".pf")){
   const st={t:"",d:"",y:"",q:""},cards=$$(".cards .card[data-type]"),cnt=$("#pcount"),pq=$("#pq"),pyear=$("#pyear");
   const cardId=c=>{const m=(c.getAttribute("href")||"").match(/\/(?:presa|en\/press)\/([^/]+)\//);return m?m[1]:""};
+  const activeDecForYear=y=>y?(y==="nd"?"nd":String(Math.floor(Number(y)/10)*10)):st.d;
+  const syncDecChips=()=>{
+    const ad=activeDecForYear(st.y);
+    $$(".pf button[data-g='d']").forEach(x=>x.classList.toggle("on",x.dataset.v===ad));
+  };
   const syncUI=()=>{
     $$(".pf button[data-g='t']").forEach(x=>x.classList.toggle("on",x.dataset.v===st.t));
-    $$(".pf button[data-g='d']").forEach(x=>x.classList.toggle("on",x.dataset.v===st.d));
+    syncDecChips();
     if(pq&&pq.value!==st.q)pq.value=st.q;
     if(pyear&&pyear.value!==st.y)pyear.value=st.y;
   };
@@ -772,7 +787,8 @@ if($(".pf")){
   });
   if(pyear)pyear.addEventListener("change",()=>{
     st.y=pyear.value;
-    if(st.y){st.d="";$$(".pf button[data-g='d']").forEach(x=>x.classList.toggle("on",x.dataset.v===""))}
+    if(st.y)st.d="";
+    syncDecChips();
     up();
   });
   if(pq){let tm;pq.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=pq.value;up()},120)})}
