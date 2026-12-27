@@ -1,22 +1,9 @@
 {
-  "og_img": "/img/og/hero-9019.jpg",
+  "og_img": "/img/og/hero-9890.jpg",
   "audio_src": "src/audio/gymnopedie-no1.mp3",
   "audio_credit": "Ерик Сати — Gymnopédie No. 1 (1888), обществен домейн; запис: Michael Laucke, Wikimedia Commons (public domain)",
   "audio_credit_en": "Erik Satie — Gymnopédie No. 1 (1888), public domain; recording by Michael Laucke via Wikimedia Commons (public domain)",
   "works": [
-    {
-      "work_id": "p9019",
-      "display_title": {
-        "bg": "Родопска есен (III)",
-        "en": "Rhodope Autumn (III)"
-      },
-      "focus_x_pct": 58,
-      "focus_y_pct": 47,
-      "hero_img": "/img/hero/9019-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1583,
-      "og_img": "/img/og/hero-9019.jpg"
-    },
     {
       "work_id": "p9890",
       "display_title": {
@@ -26,9 +13,22 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9890-hero.webp",
-      "hero_width": 1929,
-      "hero_height": 1406,
+      "hero_width": 1600,
+      "hero_height": 1166,
       "og_img": "/img/og/hero-9890.jpg"
+    },
+    {
+      "work_id": "p9019",
+      "display_title": {
+        "bg": "Родопска есен (III)",
+        "en": "Rhodope Autumn (III)"
+      },
+      "focus_x_pct": 58,
+      "focus_y_pct": 47,
+      "hero_img": "/img/hero/9019-hero.webp",
+      "hero_width": 1600,
+      "hero_height": 1266,
+      "og_img": "/img/og/hero-9019.jpg"
     },
     {
       "work_id": "p9891",
@@ -39,8 +39,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9891-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1669,
+      "hero_width": 1600,
+      "hero_height": 1335,
       "og_img": "/img/og/hero-9891.jpg"
     },
     {
@@ -52,8 +52,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9892-hero.webp",
-      "hero_width": 1732,
-      "hero_height": 1227,
+      "hero_width": 1600,
+      "hero_height": 1133,
       "og_img": "/img/og/hero-9892.jpg"
     },
     {
@@ -78,8 +78,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9894-hero.webp",
-      "hero_width": 1952,
-      "hero_height": 1462,
+      "hero_width": 1600,
+      "hero_height": 1198,
       "og_img": "/img/og/hero-9894.jpg"
     },
     {
@@ -91,8 +91,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9007-hero.webp",
-      "hero_width": 1846,
-      "hero_height": 1423,
+      "hero_width": 1600,
+      "hero_height": 1233,
       "og_img": "/img/og/hero-9007.jpg"
     },
     {
@@ -104,8 +104,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/0356-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1444,
+      "hero_width": 1600,
+      "hero_height": 1156,
       "og_img": "/img/og/hero-0356.jpg"
     },
     {
@@ -117,8 +117,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9130-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1631,
+      "hero_width": 1600,
+      "hero_height": 1305,
       "og_img": "/img/og/hero-9130.jpg"
     },
     {
@@ -130,8 +130,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9619-hero.webp",
-      "hero_width": 1977,
-      "hero_height": 1359,
+      "hero_width": 1600,
+      "hero_height": 1100,
       "og_img": "/img/og/hero-9619.jpg"
     },
     {
@@ -143,8 +143,8 @@
       "focus_x_pct": 50,
       "focus_y_pct": 50,
       "hero_img": "/img/hero/9109-hero.webp",
-      "hero_width": 2000,
-      "hero_height": 1553,
+      "hero_width": 1600,
+      "hero_height": 1243,
       "og_img": "/img/og/hero-9109.jpg"
     }
   ]

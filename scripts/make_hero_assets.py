@@ -86,7 +86,8 @@ def make_audio():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--work-id', help='e.g. p9019 (default: data/featured.json work_id)')
-    ap.add_argument('--width', type=int, default=2000, help='hero derivative width px (default 2000)')
+    ap.add_argument('--width', type=int, default=1600, help='hero derivative width px (default 1600)')
+    ap.add_argument('--quality', type=int, default=72, help='hero WebP quality (default 72)')
     ap.add_argument('--focus-x', type=int, help='zoom focus x %% (default: featured.json)')
     ap.add_argument('--focus-y', type=int, help='zoom focus y %% (default: featured.json)')
     ap.add_argument('--skip-og', action='store_true')
@@ -121,7 +122,7 @@ def main():
     hero = im.copy(); hero.thumbnail((a.width, a.width), Image.Resampling.LANCZOS)
     hero_rel = f'assets-extra/img/hero/{num}-hero.webp'
     os.makedirs(os.path.dirname(os.path.join(ROOT, hero_rel)), exist_ok=True)
-    watermark(hero).save(os.path.join(ROOT, hero_rel), format='WEBP', quality=80, method=4, exif=exif_bytes())
+    watermark(hero).save(os.path.join(ROOT, hero_rel), format='WEBP', quality=a.quality, method=6, exif=exif_bytes())
     print(f'hero {hero_rel} {hero.size} {os.path.getsize(os.path.join(ROOT, hero_rel))} bytes')
 
     og_rel = f'assets-extra/img/og/hero-{num}.jpg'

@@ -80,7 +80,7 @@ def main():
         is_en = '<html lang="en">' in txt
 
         # Language-aware font preload check
-        if is_en and 'YrXtKgS4.woff2' in txt:
+        if is_en and 'YrXtKky2F7i6C.woff2' in txt:
             cyr_preload_on_en += 1
         if 'og:locale:alternate' not in txt:
             missing_og_alt += 1
