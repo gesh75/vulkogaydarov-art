@@ -750,8 +750,12 @@ function openWork(id){
   state.barrier=null;
   var seq=++state.loadSeq;
 
-  if(picker)picker.hidden=true;
-  if(studio)studio.hidden=false;
+  if(state.cw&&state.ch){
+    pCtx.fillStyle='#FFFFFF';
+    pCtx.fillRect(0,0,state.cw,state.ch);
+    sCtx.clearRect(0,0,state.cw,state.ch);
+    lCtx.clearRect(0,0,state.cw,state.ch);
+  }
   if(clearConfirm)clearConfirm.hidden=true;
   if(titleEl)titleEl.textContent=w.title;
   if(promptEl)promptEl.textContent=w.prompt;
@@ -759,16 +763,48 @@ function openWork(id){
     catLinkEl.href=w.url;
     catLinkEl.textContent=(en?'Catalogue ':'Каталог ')+w.catNo+' →';
   }
-  var origSrc=w.orig||w.thumb;
-  if(origImg)origImg.src=origSrc;
-  if(origImg)origImg.alt=w.title;
+  var fastSrc=w.thumb||w.orig;
+  if(origImg){
+    origImg.alt=w.title;
+    if(origImg.getAttribute('src')!==fastSrc){
+      origImg.src=fastSrc;
+    }
+    if(origImg.complete&&origImg.naturalWidth>0){
+      origImg.classList.remove('is-loading');
+    }else{
+      origImg.classList.add('is-loading');
+      var doneOrig=function(){
+        if(seq!==state.loadSeq)return;
+        origImg.classList.remove('is-loading');
+      };
+      origImg.addEventListener('load',doneOrig,{once:true});
+      origImg.addEventListener('error',doneOrig,{once:true});
+    }
+    if(window.innerWidth>980&&w.orig&&w.orig!==fastSrc){
+      var hi=new Image();
+      hi.onload=function(){
+        if(seq!==state.loadSeq)return;
+        if(window.innerWidth>980&&origImg){
+          origImg.src=w.orig;
+        }
+      };
+      hi.src=w.orig;
+    }
+  }
   if(origTitle)origTitle.textContent=w.title;
   if(origMeta)origMeta.textContent=(w.tech?w.tech+' · ':'')+w.catNo;
   if(origLink)origLink.href=w.url;
+  renderCompass([]);
+  if(origDot)origDot.hidden=true;
   setPickingOrig(false);
   setOrigVisible(true);
-  analyzeOriginal(w.thumb||origSrc);
-  if(loadingEl)loadingEl.hidden=false;
+  if(loadingEl){
+    loadingEl.textContent=en?'Loading outline…':'Зареждане на контура…';
+    loadingEl.hidden=false;
+  }
+  if(picker)picker.hidden=true;
+  if(studio)studio.hidden=false;
+  analyzeOriginal(fastSrc);
 
   var img=new Image();
   img.crossOrigin='anonymous';

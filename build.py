@@ -937,7 +937,7 @@ def kids_studio_page(lang):
         f'</div>'
         f'<div class="ks-orig-media">'
         f'<div class="ks-orig-img-wrap" id="ks-orig-img-wrap">'
-        f'<img id="ks-orig-img" src="{first_ourl}" alt="" decoding="async">'
+        f'<img id="ks-orig-img" src="{first_turl}" alt="" decoding="sync">'
         f'<span class="ks-orig-dot" id="ks-orig-dot" hidden aria-hidden="true"></span>'
         f'</div>'
         f'<div class="ks-orig-info">'
