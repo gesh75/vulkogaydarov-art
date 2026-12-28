@@ -77,7 +77,7 @@ const CAP_SWAP_MS=520;
 const VEIL_MS=1400;
 const CURTAIN_FADE_MS=820;
 const CHAPTER_BONUS_SEC=4.5;
-const IDLE_MS=3500;
+const IDLE_MS=5000;
 const TARGET_VOL=0.28;
 const AUDIO_XFADE_MS=1800;
 
@@ -254,7 +254,7 @@ const refitAll=()=>{
 const stopLayerAnim=i=>{
   if(kbAnims[i]){kbAnims[i].cancel();kbAnims[i]=null}
   const im=layers[i]&&layers[i].querySelector(".vr-img");
-  if(im)im.style.transform="";
+  if(im)im.style.transform="none";
 };
 const stopAllAnims=()=>{
   stopLayerAnim(0);
@@ -466,10 +466,12 @@ const updateMotionUI=()=>{
   else motionBtn.textContent=motionOn?L("Движение: вкл.","Motion: on"):L("Движение: изкл.","Motion: off");
 };
 const updateMusicUI=()=>{
-  if(!musicBtn)return;
-  musicBtn.setAttribute("aria-pressed",String(musicOn));
-  if(isCompact())musicBtn.textContent=musicOn?"\u266a "+L("Вкл.","On"):"\u266a "+L("Музика","Music");
-  else musicBtn.textContent=musicOn?L("\u266a Музика: вкл.","\u266a Music: on"):L("\u266a Музика","\u266a Music");
+  if(musicBtn){
+    musicBtn.setAttribute("aria-pressed",String(musicOn));
+    if(isCompact())musicBtn.textContent=musicOn?"\u266a "+L("Вкл.","On"):"\u266a "+L("Изкл.","Off");
+    else musicBtn.textContent=musicOn?L("\u266a Музика: вкл.","\u266a Music: on"):L("\u266a Музика: изкл.","\u266a Music: off");
+  }
+  if(creditEl)creditEl.hidden=!musicOn;
 };
 const updateCredit=idx=>{
   if(!creditEl)return;
@@ -536,7 +538,9 @@ const crossfadeToTrack=(idx,fadeMs)=>{
   const go=()=>{
     activeAuIdx=nextIdx;
     curTrackIdx=nextT;
+    musicOn=true;
     updateCredit(nextT);
+    updateMusicUI();
     fadeDual(newAu,TARGET_VOL,(oldAu&&!oldAu.paused)?oldAu:null,fadeMs||AUDIO_XFADE_MS);
   };
   if(pr&&pr.then){
@@ -566,12 +570,12 @@ const stopMusic=()=>{
 };
 const toggleMusic=()=>{
   if(!tracks.length||audioEls.length<2)return;
-  musicOn=!musicOn;
-  updateMusicUI();
   if(musicOn){
+    stopMusic();
+  }else{
     const targetCh=curCh>=0?curCh:0;
     crossfadeToTrack(curTrackIdx>=0?curTrackIdx:targetCh,1400);
-  }else stopMusic();
+  }
 };
 audioEls.forEach((au,i)=>{
   au.addEventListener("ended",()=>{
@@ -759,6 +763,7 @@ const openRoom=(startIdx=0,wantFs=false,trigger=null)=>{
   open=true;
   curCh=-1;
   paused=reduced;
+  musicOn=false;
   room.hidden=false;
   document.body.classList.add("vr-open");
   updatePauseUI();
@@ -824,9 +829,7 @@ root.querySelectorAll("[data-vr-item]").forEach(el=>{
   });
 });
 
-if(prevBtn)prevBtn.addEventListener("click",()=>{dismissCurtain(true);show(cur-1,true);clearIdle()});
-if(nextBtn)nextBtn.addEventListener("click",()=>{dismissCurtain(true);show(cur+1,true);clearIdle()});
-if(pauseBtn)pauseBtn.addEventListener("click",()=>{
+const togglePause=()=>{
   paused=!paused;
   updatePauseUI();
   if(kbAnims[activeLayer]){paused?kbAnims[activeLayer].pause():kbAnims[activeLayer].play()}
@@ -834,6 +837,15 @@ if(pauseBtn)pauseBtn.addEventListener("click",()=>{
   else if(!paused)startSlideProg(curSlideSec);
   schedule(curSlideSec);
   clearIdle();
+};
+if(prevBtn)prevBtn.addEventListener("click",()=>{dismissCurtain(true);show(cur-1,true);clearIdle()});
+if(nextBtn)nextBtn.addEventListener("click",()=>{dismissCurtain(true);show(cur+1,true);clearIdle()});
+if(pauseBtn)pauseBtn.addEventListener("click",togglePause);
+room.addEventListener("click",e=>{
+  if(e.detail>0&&e.target&&e.target.closest){
+    const btn=e.target.closest(".vr-bar button, .vr-top button");
+    if(btn&&typeof btn.blur==="function")btn.blur();
+  }
 });
 if(paceSel)paceSel.addEventListener("change",()=>{
   paceSec=Number(paceSel.value||12);
@@ -863,7 +875,10 @@ if(motionBtn)motionBtn.addEventListener("click",()=>{
       const nh=(im&&im.naturalHeight)||Number(ly.dataset.h||it.h);
       const {boxW,boxH,stageW,stageH}=fitLayer(ly,nw,nh);
       startLayerCamera(activeLayer,it,nw,nh,boxW,boxH,stageW,stageH,curSlideSec);
-    }else stopLayerAnim(activeLayer);
+    }else{
+      stopLayerAnim(activeLayer);
+      refitAll();
+    }
   }
   clearIdle();
 });
@@ -892,8 +907,6 @@ if(fitBtn)fitBtn.addEventListener("click",()=>{
 if(musicBtn)musicBtn.addEventListener("click",()=>{toggleMusic();clearIdle()});
 if(nextTrkBtn)nextTrkBtn.addEventListener("click",()=>{
   if(!tracks.length)return;
-  musicOn=true;
-  updateMusicUI();
   crossfadeToTrack((curTrackIdx>=0?curTrackIdx+1:1)%tracks.length,AUDIO_XFADE_MS);
   clearIdle();
 });
@@ -962,10 +975,10 @@ document.addEventListener("keydown",e=>{
     dismissCurtain(true);
     show(cur-1,true);
   }else if(e.key===" "||e.code==="Space"){
-    if(tag==="BUTTON"||tag==="A"||tag==="SELECT"||tag==="INPUT")return;
+    if(tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA")return;
     e.preventDefault();
     if(curtainOpen)dismissCurtain(true);
-    if(pauseBtn)pauseBtn.click();
+    togglePause();
   }else if((e.key==="f"||e.key==="F"||e.code==="KeyF")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
     e.preventDefault();
     toggleFs();

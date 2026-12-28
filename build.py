@@ -298,8 +298,9 @@ css=_min_css(open(R+'src/fonts.css',encoding='utf-8').read()+'\n'+open(R+'src/st
 open(D+'assets/style.css','w',encoding='utf-8').write(css)
 open(D+'assets/app.js','w',encoding='utf-8').write(_min_js(open(R+'src/app.js',encoding='utf-8').read()))
 open(D+'assets/viewing-room.js','w',encoding='utf-8').write(_min_js(open(R+'src/viewing-room.js',encoding='utf-8').read()))
+open(D+'assets/kids-studio.js','w',encoding='utf-8').write(_min_js(open(R+'src/kids-studio.js',encoding='utf-8').read()))
 def ver(f):return hashlib.md5(open(D+f,'rb').read()).hexdigest()[:8]
-CSSV,JSV,VRV=ver('assets/style.css'),ver('assets/app.js'),ver('assets/viewing-room.js')
+CSSV,JSV,VRV,KSV=ver('assets/style.css'),ver('assets/app.js'),ver('assets/viewing-room.js'),ver('assets/kids-studio.js')
 
 # Crisp SVG favicon + vector-drawn PNG icons (apple-touch-icon & 32x32)
 open(D+'favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#235375"/><rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#BBD4E6" stroke-opacity=".45" stroke-width="1.5"/><text x="32" y="43" font-family="Georgia,serif" font-size="29" font-weight="700" text-anchor="middle" fill="#FCFBF9">ВГ</text></svg>')
@@ -493,9 +494,9 @@ WD_URL='https://www.wikidata.org/wiki/Q141796012'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
 NAV=[('/kartini/','Картини'),('/zala/','Виртуална зала'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
-ARCH_NAV=[('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
+ARCH_NAV=[('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/atelie/','Малко ателие'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
 ARCH_GROUPS=[
-    ('Изследвания и история',[('/yubiley-2027/','90 години · Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко')]),
+    ('Изследвания и история',[('/yubiley-2027/','90 години · Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/atelie/','Малко ателие'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко')]),
     ('Принтове и партньори',[('/printove/','Музейни принтове')]),
     ('Подкрепа и контакт',[('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]),
 ]
@@ -625,6 +626,10 @@ try:
     VR=json.load(open(R+'data/viewing-room.json',encoding='utf-8'))
 except Exception:
     VR={'chapters':[]}
+try:
+    KS=json.load(open(R+'data/kids-studio.json',encoding='utf-8'))
+except Exception:
+    KS={'palette':[],'works':[]}
 _FEAT_BY_ID={str(_w.get('work_id','')):_w for _w in FEAT_WORKS if _w.get('work_id')}
 def vr_stage_img(a):
     n=a['id'][1:]
@@ -691,13 +696,17 @@ def viewing_room_page(lang):
             full_u,fw,fh=vr_stage_img(a)
             href=f'{base_url}{n}/'
             _zattr=f' data-zoom="{_zoom:.2f}"' if _zoom>0 else ''
+            _start_lbl=('Start tour from this painting' if en else 'Започни разходката от тази картина')
+            _tmeta=(f'{tech} · VG-{n}' if tech else f'VG-{n}')
             thumbs.append(
-                f'<a class="vr-thumb" href="{href}" data-vr-item data-idx="{gidx}" data-ch-idx="{cidx}" '
+                f'<button type="button" class="vr-thumb" data-vr-item data-idx="{gidx}" data-ch-idx="{cidx}" '
                 f'data-id="VG-{n}" data-title="{E(t)}" data-tech="{E(tech)}" data-year="{E(yr_s)}" '
                 f'data-href="{href}" data-full="{full_u}" data-w="{fw}" data-h="{fh}" data-alt="{E(alt)}" '
-                f'data-cam="{E(_cam)}" data-fx="{_fx:.3f}" data-fy="{_fy:.3f}"{_zattr}>'
+                f'data-cam="{E(_cam)}" data-fx="{_fx:.3f}" data-fy="{_fy:.3f}"{_zattr} '
+                f'title="{E(_start_lbl)}" aria-label="{E(_start_lbl+": "+t)}">'
                 f'<span class="vr-thumb-img" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" width="{a["w"]}" height="{a["h"]}" alt="{E(alt)}" loading="lazy" decoding="async" draggable="false"></span>'
-                f'<span class="vr-thumb-cap">{E(t)}</span></a>'
+                f'<span class="vr-thumb-cap">{E(t)}</span>'
+                f'<span class="vr-thumb-meta">{E(_tmeta)}</span></button>'
             )
             list_items.append({
                 "@type":"ListItem","position":gidx+1,
@@ -742,13 +751,13 @@ def viewing_room_page(lang):
     skip_lbl='Skip' if en else 'Пропусни'
     hint='Keyboard: ← / → change · Space pause · F full screen · Esc exit · Swipe on mobile.' if en else 'Клавиатура: ← / → смяна · Space пауза · F цял екран · Esc изход · Плъзгане на мобилен.'
     pace_opts=''.join(f'<option value="{p}"{" selected" if p==def_pace else ""}>{p} {"sec" if en else "сек."}</option>' for p in paces)
-    music_lbl='\u266a Music' if en else '\u266a Музика'
+    music_lbl='\u266a Music: off' if en else '\u266a Музика: изкл.'
     next_trk_lbl='Next piece' if en else 'Следваща пиеса'
     audio_html=(f'<button type="button" class="vr-btn" data-vr-music aria-pressed="false">{music_lbl}</button>'
                 f'<button type="button" class="vr-btn vr-track-next" data-vr-track-next aria-label="{next_trk_lbl}" title="{next_trk_lbl}">&#9197;</button>'
                 f'<audio data-vr-audio="0" preload="none"></audio>'
                 f'<audio data-vr-audio="1" preload="none"></audio>')
-    credit_html=f'<p class="vr-credit" data-vr-credit>{E(first_credit)}</p>'
+    credit_html=f'<p class="vr-credit" data-vr-credit hidden>{E(first_credit)}</p>'
     lobby=(f'<div class="vr-lobby" data-vr-root>'
            f'<div class="page-head"><p class="crumb"><a href="{"/en/" if en else "/"}">← {"Home" if en else "Начало"}</a></p>'
            f'<span class="kick">{E(kick)}</span><h1>{E(h1)}</h1><p class="sub">{E(intro)}</p>'
@@ -801,6 +810,186 @@ def viewing_room_page(lang):
     ]
     simgs=[SITE+all_works[0][1]] if all_works else []
     return title,desc,lobby,og,ld,simgs
+def kids_studio_page(lang):
+    en=(lang=='en')
+    page_url='/en/kids-studio/' if en else '/atelie/'
+    h1='Kids’ Studio' if en else 'Малко ателие'
+    intro=(
+        'Online colouring studio and printable A4 sheets inspired by 12 paintings of Vulko Gaydarov. Colour directly with a bucket fill, soft watercolour, or brush — or print a clean black-and-white outline for crayons and pencils.'
+        if en else
+        'Онлайн ателие за оцветяване и черно-бели листове за печат на A4 по 12 картини на Вълко Гайдаров. Оцветявайте с кофичка, мек акварел или четка — или принтирайте чист контур за моливи и пастели.'
+    )
+    kick='For children & families · Interactive studio' if en else 'За деца и семейства · Интерактивно ателие'
+    diff_labels=(
+        {'easy':'Easy','medium':'Medium','detailed':'Detailed'}
+        if en else
+        {'easy':'Лесна','medium':'Средна','detailed':'Детайлна'}
+    )
+    works_cfg=KS.get('works') or []
+    valid=[]
+    for w in works_cfg:
+        a=art_by_id.get(str(w.get('id','')))
+        if not a:continue
+        n=a['id'][1:]
+        lp=f'/img/atelie/{n}-line.png'
+        if not os.path.exists(D+lp.lstrip('/')):continue
+        lw,lh=a['w'],a['h']
+        try:
+            with Image.open(D+lp.lstrip('/')) as _lim:lw,lh=_lim.size
+        except Exception:pass
+        valid.append((w,a,n,imgv(lp),lw,lh))
+    total=len(valid)
+    cnt_e=sum(1 for w,_,_,_,_,_ in valid if w.get('difficulty')=='easy')
+    cnt_m=sum(1 for w,_,_,_,_,_ in valid if w.get('difficulty')=='medium')
+    cnt_d=sum(1 for w,_,_,_,_,_ in valid if w.get('difficulty')=='detailed')
+    cards_html=[]
+    list_items=[]
+    for idx,(w,a,n,lurl,lw,lh) in enumerate(valid):
+        t_bg=a['title']
+        t_disp=title_en(a) if en else t_bg
+        raw_tech=str(a.get('technique') or '').strip()
+        tech_disp=(EN.TECH.get(raw_tech,raw_tech) if en else raw_tech) if raw_tech else ''
+        prompt=str(w.get('prompt_en') if en else w.get('prompt_bg') or '')
+        diff=str(w.get('difficulty') or 'medium')
+        dlbl=diff_labels.get(diff,diff)
+        cat_no=str(w.get('cat_no') or f'VG-{n}')
+        art_url=str(w.get('en_url') if en else w.get('bg_url') or (f'/en/paintings/{n}/' if en else f'/kartini/{n}/'))
+        thumb_url=ai(a,480)
+        orig_url=ai(a,1000)
+        btn_col='Colour here' if en else 'Оцвети тук'
+        btn_pr='Print A4' if en else 'Принтирай A4'
+        cards_html.append(
+            f'<article class="ks-card" data-id="{a["id"]}" data-num="{n}" data-cat="{E(cat_no)}"'
+            f' data-title="{E(t_disp)}" data-tech="{E(tech_disp)}" data-prompt="{E(prompt)}"'
+            f' data-diff="{E(diff)}" data-url="{E(art_url)}" data-line="{E(lurl)}"'
+            f' data-thumb="{E(thumb_url)}" data-orig="{E(orig_url)}" data-w="{lw}" data-h="{lh}">'
+            f'<div class="ks-card-vis" data-ks-open="{a["id"]}" role="button" tabindex="0" aria-label="{E(btn_col+": "+t_disp)}">'
+            f'<div class="ks-vis-half ks-vis-orig"><img src="{thumb_url}" width="{a["w"]}" height="{a["h"]}" alt="{E(t_disp)}" loading="lazy" decoding="async" draggable="false"></div>'
+            f'<div class="ks-vis-half ks-vis-line"><img src="{lurl}" width="{lw}" height="{lh}" alt="" loading="lazy" decoding="async" draggable="false"></div>'
+            f'</div>'
+            f'<div class="ks-card-body">'
+            f'<div class="ks-card-meta"><span class="ks-diff ks-diff-{E(diff)}">{E(dlbl)}</span><span class="ks-cat">{E(cat_no)}</span></div>'
+            f'<h2>{E(t_disp)}</h2>'
+            f'<p>{E(prompt)}</p>'
+            f'<div class="ks-card-acts">'
+            f'<button type="button" class="btn ks-btn-col" data-ks-open="{a["id"]}">{btn_col}</button>'
+            f'<button type="button" class="btn alt ks-btn-pr" data-ks-print-card="{a["id"]}">{btn_pr}</button>'
+            f'</div></div></article>'
+        )
+        list_items.append({"@type":"ListItem","position":idx+1,"name":t_disp,"url":SITE+art_url})
+    swatches_html=''.join(
+        f'<button type="button" class="ks-swatch" data-ks-color="{E(sw["hex"])}" data-ks-name="{E(sw["en"] if en else sw["bg"])}"'
+        f' title="{E(sw["en"] if en else sw["bg"])}" aria-label="{E(sw["en"] if en else sw["bg"])}" aria-pressed="false"'
+        f' style="background:{E(sw["hex"])}"></button>'
+        for sw in (KS.get('palette') or [])
+    )
+    ic_bucket='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6 8 8-6 6-8-8z"/><path d="M19 15s2 2.4 2 3.8a2 2 0 1 1-4 0c0-1.4 2-3.8 2-3.8z"/><path d="M8 8L6 4"/></svg>'
+    ic_wc='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.8 4.6-6.5 8-6.5 11a6.5 6.5 0 0 0 13 0c0-3-2.7-6.4-6.5-11z"/></svg>'
+    ic_brush='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8l-9.2 9.2-3.5.7.7-3.5 9.2-9.2z"/><path d="M5 19c0-2 1.2-3.3 3-3.3 1.4 0 2.5 1 2.5 2.4 0 1.8-1.8 2.9-5.5 2.9 0-.6 0-1.3 0-2z"/></svg>'
+    ic_eraser='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7l-4-4 11-11 7 7-5 5"/><path d="M9.5 9.5l5 5"/></svg>'
+    first_lurl=valid[0][3] if valid else ''
+    first_turl=ai(valid[0][1],480) if valid else ''
+    first_ourl=ai(valid[0][1],1000) if valid else ''
+    crumbs_html=(
+        f'<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> › {h1}</nav>'
+        if en else
+        f'<nav class="crumb" aria-label="Навигация"><a href="/">Начало</a> › {h1}</nav>'
+    )
+    body=(
+        f'<style id="ks-page-orient">@page{{size:A4 landscape;margin:10mm}}</style>'
+        f'{crumbs_html}<span class="kick">{kick}</span><h1>{h1}</h1><p class="sub">{intro}</p>'
+        f'<div class="ks-root" id="ks-root" data-lang="{lang}">'
+        f'<section class="ks-picker" id="ks-picker" aria-label="{"Choose a painting" if en else "Избери картина"}">'
+        f'<div class="ks-filter-row">'
+        f'<div class="filters" role="group" aria-label="{"Filter by difficulty" if en else "Филтър по трудност"}">'
+        f'<button type="button" class="on" data-ks-diff="" aria-pressed="true">{"All" if en else "Всички"} ({total})</button>'
+        f'<button type="button" data-ks-diff="easy" aria-pressed="false">{"Easy" if en else "Лесни"} ({cnt_e})</button>'
+        f'<button type="button" data-ks-diff="medium" aria-pressed="false">{"Medium" if en else "Средни"} ({cnt_m})</button>'
+        f'<button type="button" data-ks-diff="detailed" aria-pressed="false">{"Detailed" if en else "Детайлни"} ({cnt_d})</button>'
+        f'</div>'
+        f'<p class="meta ks-count" id="ks-count" role="status" aria-live="polite">{"Showing "+str(total)+" of "+str(total)+" artworks" if en else "Показани "+str(total)+" от "+str(total)+" картини"}</p>'
+        f'</div>'
+        f'<div class="ks-grid">{"".join(cards_html)}</div>'
+        f'</section>'
+        f'<section class="ks-studio" id="ks-studio" hidden aria-label="{"Colouring workspace" if en else "Работно ателие"}">'
+        f'<div class="ks-topbar">'
+        f'<button type="button" class="btn alt ks-back" id="ks-back">← {"All 12 paintings" if en else "Всички 12 картини"}</button>'
+        f'<div class="ks-st-head"><h2 id="ks-st-title"></h2><p id="ks-st-prompt"></p></div>'
+        f'<div class="ks-top-acts">'
+        f'<button type="button" class="ks-act-btn ks-orig-btn" id="ks-orig-btn" aria-expanded="false" aria-controls="ks-orig-panel">{"See original" if en else "Виж оригинала"}</button>'
+        f'<a class="ks-cat-link" id="ks-st-cat" href="/kartini/"></a>'
+        f'</div>'
+        f'</div>'
+        f'<div class="ks-workspace">'
+        f'<div class="ks-stage-area">'
+        f'<div class="ks-orig-panel" id="ks-orig-panel" hidden>'
+        f'<button type="button" class="ks-orig-close" id="ks-orig-close" aria-label="{"Close" if en else "Затвори"}">×</button>'
+        f'<img id="ks-orig-img" src="{first_ourl}" alt="" loading="lazy" decoding="async">'
+        f'<div class="ks-orig-cap"><b id="ks-orig-title"></b><span id="ks-orig-meta"></span><a id="ks-orig-link" href="/kartini/">{"Open in catalogue →" if en else "Отвори в каталога →"}</a></div>'
+        f'</div>'
+        f'<div class="ks-stage">'
+        f'<div class="ks-canvas-wrap" id="ks-canvas-wrap">'
+        f'<canvas id="ks-paint" aria-label="{"Colouring canvas" if en else "Платно за оцветяване"}"></canvas>'
+        f'<canvas id="ks-stroke" class="ks-stroke-layer" aria-hidden="true"></canvas>'
+        f'<canvas id="ks-lines" class="ks-lines-layer" aria-hidden="true"></canvas>'
+        f'<div class="ks-loading" id="ks-loading" hidden>{"Loading outline…" if en else "Зареждане на контура…"}</div>'
+        f'</div></div>'
+        f'</div>'
+        f'<aside class="ks-tools" aria-label="{"Tools and palette" if en else "Инструменти и палитра"}">'
+        f'<div class="ks-tool-sec"><span class="ks-sec-lbl">{"Tool" if en else "Инструмент"}</span>'
+        f'<div class="ks-tool-grid">'
+        f'<button type="button" class="ks-tool-btn on" data-ks-tool="bucket" aria-pressed="true">{ic_bucket}<span>{"Tap to fill" if en else "Запълни елемент"}</span></button>'
+        f'<button type="button" class="ks-tool-btn" data-ks-tool="watercolour" aria-pressed="false">{ic_wc}<span>{"Watercolour" if en else "Акварел"}</span></button>'
+        f'<button type="button" class="ks-tool-btn" data-ks-tool="brush" aria-pressed="false">{ic_brush}<span>{"Brush" if en else "Четка"}</span></button>'
+        f'<button type="button" class="ks-tool-btn" data-ks-tool="eraser" aria-pressed="false">{ic_eraser}<span>{"Eraser" if en else "Гумичка"}</span></button>'
+        f'</div></div>'
+        f'<div class="ks-tool-sec"><span class="ks-sec-lbl">{"Brush size" if en else "Размер"}</span>'
+        f'<div class="ks-sizes">'
+        f'<button type="button" class="ks-sz-btn" data-ks-size="s" aria-pressed="false">S</button>'
+        f'<button type="button" class="ks-sz-btn on" data-ks-size="m" aria-pressed="true">M</button>'
+        f'<button type="button" class="ks-sz-btn" data-ks-size="l" aria-pressed="false">L</button>'
+        f'</div></div>'
+        f'<div class="ks-tool-sec"><div class="ks-pal-head"><span class="ks-sec-lbl">{"Vulko’s Palette" if en else "Палитрата на Вълко"}</span><span class="ks-color-name" id="ks-color-name"></span></div>'
+        f'<div class="ks-palette">{swatches_html}'
+        f'<label class="ks-swatch ks-custom" title="{"Custom colour" if en else "Собствен цвят"}" aria-label="{"Custom colour" if en else "Собствен цвят"}">'
+        f'<input type="color" id="ks-custom-color" value="#235375"><span aria-hidden="true">+</span></label>'
+        f'</div></div>'
+        f'<div class="ks-tool-sec ks-hist-acts">'
+        f'<button type="button" class="ks-act-btn" id="ks-undo" disabled>↶ {"Undo" if en else "Назад"}</button>'
+        f'<button type="button" class="ks-act-btn" id="ks-redo" disabled>↷ {"Redo" if en else "Напред"}</button>'
+        f'<button type="button" class="ks-act-btn ks-act-clear" id="ks-clear">{"Clear" if en else "Изчисти"}</button>'
+        f'</div>'
+        f'<div class="ks-clear-confirm" id="ks-clear-confirm" hidden role="alertdialog" aria-label="{"Clear canvas" if en else "Изчистване"}">'
+        f'<span>{"Clear the whole drawing?" if en else "Да изчистя ли цялата рисунка?"}</span>'
+        f'<div><button type="button" class="btn ks-yes" id="ks-clear-yes">{"Yes, clear" if en else "Да, изчисти"}</button>'
+        f'<button type="button" class="btn alt ks-no" id="ks-clear-no">{"Cancel" if en else "Отказ"}</button></div></div>'
+        f'</aside>'
+        f'<div class="ks-export-area">'
+        f'<div class="ks-bottom-bar">'
+        f'<label class="ks-artist-lbl" for="ks-artist">{"Young artist’s name (optional)" if en else "Име на малкия художник (по избор)"}'
+        f'<input id="ks-artist" type="text" maxlength="40" placeholder="{"e.g. Elena" if en else "напр. Елена"}" autocomplete="off"></label>'
+        f'<div class="ks-export-acts">'
+        f'<button type="button" class="btn" id="ks-save">{"Save artwork (PNG)" if en else "Запази рисунката (PNG)"}</button>'
+        f'<button type="button" class="btn alt" id="ks-print">{"Print A4 sheet" if en else "Принтирай лист A4"}</button>'
+        f'</div></div>'
+        f'<p class="ks-privacy-note">{"Your drawing and name stay only inside your browser and are never uploaded anywhere." if en else "Рисунката и името остават само във вашия браузър и не се изпращат никъде."}</p>'
+        f'</div>'
+        f'</div></section></div>'
+        f'<section class="ks-print-sheet" id="ks-print-sheet" aria-hidden="true">'
+        f'<div class="ks-pr-head"><h2 id="ks-print-title"></h2><img id="ks-print-orig" src="{first_turl}" alt=""></div>'
+        f'<div class="ks-pr-body"><img id="ks-print-line" src="{first_lurl}" alt=""></div>'
+        f'<p class="ks-pr-foot" id="ks-print-foot">{"Kids’ Studio" if en else "Малко ателие"} · vulkogaydarov.art</p>'
+        f'</section>'
+    )
+    og=str(KS.get('og_img') or '/img/og/a-9893.jpg')
+    if not os.path.exists(D+og.lstrip('/')):og='/img/og/a-9893.jpg' if os.path.exists(D+'img/og/a-9893.jpg') else FEAT_OG
+    title='Kids’ Studio – Online Colouring & A4 Print – Vulko Gaydarov' if en else 'Малко ателие – онлайн оцветяване и печат A4 – Вълко Гайдаров'
+    ld=[
+        {"@context":"https://schema.org","@type":"CollectionPage","name":h1,"description":intro,"url":SITE+page_url,"inLanguage":lang,"about":{"@id":PERSON_ID},"numberOfItems":total,"mainEntity":{"@type":"ItemList","numberOfItems":total,"itemListElement":list_items}},
+        crumbs(('Home','/en/'),(h1,page_url)) if en else crumbs(('Начало','/'),(h1,page_url))
+    ]
+    simgs=[SITE+first_lurl] if first_lurl else []
+    return title,intro,body,og,ld,simgs
 def home_hero_html(lang):
     en=(lang=='en')
     works=[]
@@ -949,7 +1138,7 @@ json.dump([r for r,_a in zip(gd_rows,PAINTINGS) if _a.get('collection')=='hg-smo
 GSV=ver('assets/gallery-smolyan-data.json')
 
 # BG -> EN counterparts (EN pages are generated by build_en.py)
-EN_EXACT={'/':'/en/','/zala/':'/en/viewing-room/','/kartini/':'/en/paintings/','/kartini/katalog/':'/en/paintings/catalogue/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/zima/':'/en/paintings/winter/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/mesta/':'/en/places/','/yubiley-2027/':'/en/90th-anniversary/','/yubiley-2027/press-kit/':'/en/90th-anniversary/press-kit/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kontakt/':'/en/contact/','/kritici/':'/en/critics/','/poveritelnost/':'/en/privacy/','/search/':'/en/search/','/mcp/':'/en/mcp/'}
+EN_EXACT={'/':'/en/','/zala/':'/en/viewing-room/','/atelie/':'/en/kids-studio/','/kartini/':'/en/paintings/','/kartini/katalog/':'/en/paintings/catalogue/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/zima/':'/en/paintings/winter/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/mesta/':'/en/places/','/yubiley-2027/':'/en/90th-anniversary/','/yubiley-2027/press-kit/':'/en/90th-anniversary/press-kit/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kontakt/':'/en/contact/','/kritici/':'/en/critics/','/poveritelnost/':'/en/privacy/','/search/':'/en/search/','/mcp/':'/en/mcp/'}
 EN_PRESS_IDS={i['id'] for i in items if i.get('text_file') and os.path.exists(S+'texts-en/'+os.path.basename(i['text_file']))}
 def en_of(path):
     if path in EN_EXACT:return EN_EXACT[path],True
@@ -999,8 +1188,25 @@ vr_banner_bg=(f'<aside class="vr-banner" aria-label="Зала за съзерц�
     f'<h2>Зала за съзерцание</h2>'
     f'<p>Тиха пълноекранна разходка с режисирана камера, архивни цитати от критиката и четири класически китарни пиеси.</p>'
     f'<a class="btn vr-banner-btn" href="/zala/">Влез в Залата за съзерцание →</a></div></aside>')
+_ks_pv=art_by_id.get('p9893') or art_by_id.get('p0356')
+_ks_pv_n=_ks_pv['id'][1:] if _ks_pv else '9893'
+_ks_pv_lp=imgv(f'/img/atelie/{_ks_pv_n}-line.png') if os.path.exists(D+f'img/atelie/{_ks_pv_n}-line.png') else ''
+_ks_cnt=sum(1 for w in (KS.get('works') or []) if w.get('id') in art_by_id)
+_ks_home_vis=(
+    f'<a class="ks-home-vis" href="/atelie/" tabindex="-1" aria-hidden="true">'
+    f'<img src="{ai(_ks_pv,480)}" width="{_ks_pv["w"]}" height="{_ks_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">'
+    f'<img src="{_ks_pv_lp}" width="{_ks_pv["w"]}" height="{_ks_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">'
+    f'</a>'
+    if _ks_pv and _ks_pv_lp else ''
+)
+ks_home_bg=(f'<aside class="ks-home-card" aria-label="Малко ателие">'
+    f'{_ks_home_vis}'
+    f'<div class="ks-home-body"><span class="kick">За деца и семейства · {_ks_cnt} картини · Печат A4</span>'
+    f'<h2>Малко ателие</h2>'
+    f'<p>Оцветете онлайн с кофичка, акварел или четка в палитрата на Вълко — или принтирайте чисти черно-бели листове A4 за вкъщи.</p>'
+    f'<a class="btn" href="/atelie/">Отвори Малкото ателие →</a></div></aside>')
 feat=[byid['rb-smolyan-'+n] for n in('1','19','39','96','114','120')]
-body=(themes_bg+vr_banner_bg+jub_bar+artist_quote_html('bg')
+body=(themes_bg+vr_banner_bg+ks_home_bg+jub_bar+artist_quote_html('bg')
  +f'<div class="sec-head"><h2>Избрани картини</h2><p class="more"><a href="/kartini/">Всички {NP} картини →</a></p></div><div class="grid">{"".join(fig(a,uniform_badge=True) for a in curated_art)}</div>'
  +f'<div class="sec-head"><h2>Избрано от пресата</h2><p class="more"><a href="/presa/">Всички {len(items)} материала →</a></p></div><div class="cards featured">{"".join(card(i) for i in feat)}</div>'
  +collectors_call_bg+partners_strip_bg)
@@ -1999,6 +2205,9 @@ write('/mcp/',shell('/mcp/','MCP сървър за достъп до архив�
 _vr_t,_vr_d,_vr_b,_vr_og,_vr_ld,_vr_imgs=viewing_room_page('bg')
 write('/zala/',shell('/zala/',_vr_t,_vr_d,_vr_b,og=_vr_og,ld=_vr_ld,active='/zala/',extra_scripts=(f'/assets/viewing-room.js?v={VRV}',)),_vr_imgs,lastmod=src_lastmod('build.py','data/viewing-room.json','data/paintings.json','src/viewing-room.js'))
 
+_ks_t,_ks_d,_ks_b,_ks_og,_ks_ld,_ks_imgs=kids_studio_page('bg')
+write('/atelie/',shell('/atelie/',_ks_t,_ks_d,_ks_b,og=_ks_og,ld=_ks_ld,active='/atelie/',extra_scripts=(f'/assets/kids-studio.js?v={KSV}',)),_ks_imgs,lastmod=src_lastmod('build.py','data/kids-studio.json','data/paintings.json','src/kids-studio.js'))
+
 # ---------- search page ----------
 sb='<h1>Търсене</h1><form class="sform" action="/search/" method="get"><input id="sq" name="q" type="search" placeholder="Име, издание, дума от текста…" aria-label="Търсене" autofocus><button class="btn" type="submit">Търси</button></form><div class="filters" id="stype" role="group" aria-label="Тип резултат"><button class="on" data-tk="" data-label="Всички">Всички</button><button data-tk="a" data-label="Картини">Картини</button><button data-tk="p" data-label="Преса">Преса</button><button data-tk="c" data-label="Страници">Страници</button></div><p class="meta" id="sinfo" role="status" aria-live="polite"></p><div id="sres" class="cards"></div><noscript><p>За търсенето е нужен JavaScript.</p></noscript>'
 write('/search/',shell('/search/','Търсене в архива – Вълко Гайдаров','Пълнотекстово търсене в статиите и картините на Вълко Гайдаров.',sb,robots='noindex,follow'),index=False)
@@ -2020,6 +2229,7 @@ for y,b,u in FILMS:
     _fe=EN.FILMS_EN.get(vid,{}) if 'EN' in globals() else {}
     search.append({'u':'/filmi/','ue':'/en/films/','t':f'{y} – {b}','te':f'{y} – {_fe.get("line",b)}','p':'Филм','pe':'Film','y':y,'x':FILMD[vid]['title']+' '+FILMD[vid]['desc'],'xe':(_fe.get('title','')+' '+_fe.get('desc','')).strip(),'k':'c'})
 search.append({'u':'/zala/','ue':'/en/viewing-room/','t':'Зала за съзерцание','te':'Viewing Room','p':'Курирана изложба','pe':'Curated Exhibition','y':'','x':f'Зала за съзерцание курирана дигитална изложба {_vr_cnt} картини Ерик Сати 4 глави пълноекранна разходка','xe':f'Viewing Room curated digital exhibition {_vr_cnt} paintings Erik Satie 4 chapters fullscreen tour','k':'c'})
+search.append({'u':'/atelie/','ue':'/en/kids-studio/','t':'Малко ателие','te':'Kids’ Studio','p':'За деца и семейства','pe':'For Children & Families','y':'','x':f'Малко ателие оцветяване онлайн деца семейства {_ks_cnt} картини акварел кофичка печат A4','xe':f'Kids Studio online colouring children families {_ks_cnt} paintings watercolour fill print A4','k':'c'})
 _search_full={}
 _search_lite=[]
 for _se in search:
@@ -2066,6 +2276,7 @@ _llms=f"""# Vulko Gaydarov Archive (vulkogaydarov.art)
 - Home (BG/EN): {SITE}/ | {SITE}/en/
 - Gallery (BG/EN): {SITE}/kartini/ | {SITE}/en/paintings/
 - Viewing Room (curated exhibition, BG/EN): {SITE}/zala/ | {SITE}/en/viewing-room/
+- Kids' Studio (online colouring & A4 print, BG/EN): {SITE}/atelie/ | {SITE}/en/kids-studio/
 - 90th Anniversary (27.01.2027): {SITE}/yubiley-2027/ | {SITE}/en/90th-anniversary/
 - Press Kit (printable PDF): {SITE}/yubiley-2027/press-kit/ | {SITE}/en/90th-anniversary/press-kit/
 - Places Map (BG/EN): {SITE}/mesta/ | {SITE}/en/places/

@@ -84,6 +84,7 @@ ENSITE='Vulko Gaydarov Archive'
 PAIR={
     '/':'/en/',
     '/zala/':'/en/viewing-room/',
+    '/atelie/':'/en/kids-studio/',
     '/kartini/':'/en/paintings/',
     '/kartini/katalog/':'/en/paintings/catalogue/',
     '/kartini/rodopi/':'/en/paintings/rhodopes/',
@@ -122,9 +123,9 @@ for _i in items:
 EN2BG={v:k for k,v in PAIR.items()}
 
 NAV_EN=[('/en/paintings/','Paintings'),('/en/viewing-room/','Viewing Room'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About the Archive'),('/en/contact/','Contact & Contribute')]
+ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/kids-studio/','Kids’ Studio'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About the Archive'),('/en/contact/','Contact & Contribute')]
 ARCH_GROUPS_EN=[
-    ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
+    ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/kids-studio/','Kids’ Studio'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
     ('Prints & Partners',[('/en/prints/','Museum Prints')]),
     ('Support & Contact',[('/en/support/','Support the Archive'),('/en/about/','About the Archive'),('/en/contact/','Contact & Contribute')]),
 ]
@@ -253,7 +254,20 @@ vr_banner_en=(f'<aside class="vr-banner" aria-label="Viewing Room">'
     f'<h2>Viewing Room</h2>'
     f'<p>A quiet full-screen tour with directed camera motion, archival quotes from art critics, and four classical guitar pieces.</p>'
     f'<a class="btn vr-banner-btn" href="/en/viewing-room/">Enter the Viewing Room →</a></div></aside>')
-body=(themes_en+vr_banner_en+jub_bar_en+artist_quote_html('en')
+_ks_home_vis_en=(
+    f'<a class="ks-home-vis" href="/en/kids-studio/" tabindex="-1" aria-hidden="true">'
+    f'<img src="{ai(_ks_pv,480)}" width="{_ks_pv["w"]}" height="{_ks_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">'
+    f'<img src="{_ks_pv_lp}" width="{_ks_pv["w"]}" height="{_ks_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">'
+    f'</a>'
+    if _ks_pv and _ks_pv_lp else ''
+)
+ks_home_en=(f'<aside class="ks-home-card" aria-label="Kids’ Studio">'
+    f'{_ks_home_vis_en}'
+    f'<div class="ks-home-body"><span class="kick">For children &amp; families · {_ks_cnt} paintings · A4 print</span>'
+    f'<h2>Kids’ Studio</h2>'
+    f'<p>Colour online with bucket fill, watercolour, or brush using Vulko’s palette — or print clean black-and-white A4 sheets to enjoy at home.</p>'
+    f'<a class="btn" href="/en/kids-studio/">Open Kids’ Studio →</a></div></aside>')
+body=(themes_en+vr_banner_en+ks_home_en+jub_bar_en+artist_quote_html('en')
  +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a,uniform_badge=True) for a in curated_art)}</div>'
  +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>'
  +collectors_call_en+partners_strip_en)
@@ -1157,6 +1171,9 @@ write('/en/mcp/',en_shell('/en/mcp/','MCP Server for Archive Access – Vulko Ga
 
 _vr_te,_vr_de,_vr_be,_vr_oge,_vr_lde,_vr_imgse=viewing_room_page('en')
 write('/en/viewing-room/',en_shell('/en/viewing-room/',_vr_te,_vr_de,_vr_be,og=_vr_oge,ld=_vr_lde,active='/en/viewing-room/',extra_scripts=(f'/assets/viewing-room.js?v={VRV}',)),_vr_imgse,lastmod=src_lastmod('build_en.py','data/viewing-room.json','data/paintings.json','src/viewing-room.js'))
+
+_ks_te,_ks_de,_ks_be,_ks_oge,_ks_lde,_ks_imgse=kids_studio_page('en')
+write('/en/kids-studio/',en_shell('/en/kids-studio/',_ks_te,_ks_de,_ks_be,og=_ks_oge,ld=_ks_lde,active='/en/kids-studio/',extra_scripts=(f'/assets/kids-studio.js?v={KSV}',)),_ks_imgse,lastmod=src_lastmod('build_en.py','data/kids-studio.json','data/paintings.json','src/kids-studio.js'))
 
 write('/en/search/',en_shell('/en/search/','Search the Archive – Vulko Gaydarov','Full-text search across paintings, press items, and the timeline of Vulko Gaydarov.',sbe,robots='noindex,follow'),index=False)
 

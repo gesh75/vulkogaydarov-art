@@ -158,10 +158,16 @@ if(drop&&dropBtn){
 /* search modal */
 const sm=$("#smodal"),sopen=$(".search-open"),sclose=$(".smodal-x"),smin=$("#smodal-q");
 if(sm&&sopen){
+  const closeSm=()=>{if(!sm.hidden)sm.hidden=true};
   const toggleModal=open=>{sm.hidden=!open;if(open&&smin){smin.focus();smin.select()}else if(!open){sopen.focus()}};
   sopen.addEventListener("click",()=>toggleModal(true));
   if(sclose)sclose.addEventListener("click",()=>toggleModal(false));
   sm.addEventListener("click",e=>{if(e.target===sm)toggleModal(false)});
+  const sform=$(".smodal-form",sm);
+  if(sform)sform.addEventListener("submit",closeSm);
+  sm.querySelectorAll(".smodal-tags a").forEach(a=>a.addEventListener("click",closeSm));
+  window.addEventListener("pageshow",closeSm);
+  window.addEventListener("popstate",closeSm);
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&!sm.hidden){toggleModal(false)}
     else if(e.key==="/"&&sm.hidden&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault();toggleModal(true)}

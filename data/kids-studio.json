@@ -1,0 +1,143 @@
+{
+  "og_img": "/img/og/a-9893.jpg",
+  "palette": [
+    { "hex": "#235375", "bg": "Родопско синьо", "en": "Rhodope Blue" },
+    { "hex": "#6FA8DC", "bg": "Небесносиньо", "en": "Sky Blue" },
+    { "hex": "#2D5A3D", "bg": "Борово зелено", "en": "Pine Green" },
+    { "hex": "#78A65A", "bg": "Ливадно зелено", "en": "Meadow Green" },
+    { "hex": "#D49B35", "bg": "Златна охра", "en": "Golden Ochre" },
+    { "hex": "#C4492E", "bg": "Керемидено червено", "en": "Terracotta Red" },
+    { "hex": "#8E2E4A", "bg": "Пурпурно", "en": "Crimson" },
+    { "hex": "#F2C94C", "bg": "Слънчево жълто", "en": "Sun Yellow" },
+    { "hex": "#7B6B9E", "bg": "Лилав здрач", "en": "Twilight Violet" },
+    { "hex": "#6E4730", "bg": "Кестеняво", "en": "Chestnut Brown" },
+    { "hex": "#F3D5B5", "bg": "Светъл телесен", "en": "Light Skin Tone" },
+    { "hex": "#D4A07A", "bg": "Топъл телесен", "en": "Warm Skin Tone" },
+    { "hex": "#E38DA2", "bg": "Розово", "en": "Flower Pink" },
+    { "hex": "#E8D8B8", "bg": "Пясъчно", "en": "Warm Sand" },
+    { "hex": "#FFFFFF", "bg": "Снежно бяло", "en": "Snow White" },
+    { "hex": "#2C3238", "bg": "Графитено", "en": "Graphite" }
+  ],
+  "works": [
+    {
+      "id": "p0356",
+      "cat_no": "VG-0356",
+      "difficulty": "easy",
+      "category": "houses",
+      "prompt_bg": "Оцвети заснежените покриви, родопските къщи и сините зимни сенки.",
+      "prompt_en": "Colour the snowy roofs, Rhodope houses, and cool blue winter shadows.",
+      "bg_url": "/kartini/0356/",
+      "en_url": "/en/paintings/0356/"
+    },
+    {
+      "id": "p9189",
+      "cat_no": "VG-9189",
+      "difficulty": "easy",
+      "category": "sea",
+      "prompt_bg": "Нарисувай пъстри рибарски лодки върху спокойно морско синьо.",
+      "prompt_en": "Paint colourful fishing boats resting on calm blue sea water.",
+      "bg_url": "/kartini/9189/",
+      "en_url": "/en/paintings/9189/"
+    },
+    {
+      "id": "p9615",
+      "cat_no": "VG-9615",
+      "difficulty": "easy",
+      "category": "flowers",
+      "prompt_bg": "Избери най-слънчевите цветове за букета и нежните листенца.",
+      "prompt_en": "Pick your brightest colours for the bouquet and soft petals.",
+      "bg_url": "/kartini/9615/",
+      "en_url": "/en/paintings/9615/"
+    },
+    {
+      "id": "p9231",
+      "cat_no": "VG-9231",
+      "difficulty": "easy",
+      "category": "flowers",
+      "prompt_bg": "Оживи вазата с цветя с топли акварелни и пастелни тонове.",
+      "prompt_en": "Bring the vase of flowers to life with warm watercolour and pastel shades.",
+      "bg_url": "/kartini/9231/",
+      "en_url": "/en/paintings/9231/"
+    },
+    {
+      "id": "p9892",
+      "cat_no": "VG-9892",
+      "difficulty": "medium",
+      "category": "houses",
+      "prompt_bg": "Оцвети зелените родопски хълмове и сгушените къщички сред тях.",
+      "prompt_en": "Colour the green Rhodope hills and the cosy houses nestled among them.",
+      "bg_url": "/kartini/9892/",
+      "en_url": "/en/paintings/9892/"
+    },
+    {
+      "id": "p9893",
+      "cat_no": "VG-9893",
+      "difficulty": "medium",
+      "category": "houses",
+      "prompt_bg": "Оцвети червените покриви, тихата уличка и топлите стени на къщите.",
+      "prompt_en": "Colour the red roofs, quiet street, and warm house walls.",
+      "bg_url": "/kartini/9893/",
+      "en_url": "/en/paintings/9893/"
+    },
+    {
+      "id": "p9130",
+      "cat_no": "VG-9130",
+      "difficulty": "medium",
+      "category": "houses",
+      "prompt_bg": "Създай свое родопско село с каменни дувари, дървета и планини.",
+      "prompt_en": "Create your own Rhodope village with stone walls, trees, and mountains.",
+      "bg_url": "/kartini/9130/",
+      "en_url": "/en/paintings/9130/"
+    },
+    {
+      "id": "p0143",
+      "cat_no": "VG-0143",
+      "difficulty": "medium",
+      "category": "houses",
+      "prompt_bg": "Пробвай меката акварелна четка за старите родопски къщи и небето.",
+      "prompt_en": "Try the soft watercolour brush on the old Rhodope houses and sky.",
+      "bg_url": "/kartini/0143/",
+      "en_url": "/en/paintings/0143/"
+    },
+    {
+      "id": "p9056",
+      "cat_no": "VG-9056",
+      "difficulty": "medium",
+      "category": "flowers",
+      "prompt_bg": "Подреди топли и студени цветове върху тихия натюрморт на масата.",
+      "prompt_en": "Balance warm and cool colours across the quiet tabletop still life.",
+      "bg_url": "/kartini/9056/",
+      "en_url": "/en/paintings/9056/"
+    },
+    {
+      "id": "p9178",
+      "cat_no": "VG-9178",
+      "difficulty": "medium",
+      "category": "flowers",
+      "prompt_bg": "Оцвети стъклените бутилки и светлите отблясъци по техните форми.",
+      "prompt_en": "Colour the glass bottles and the bright reflections along their shapes.",
+      "bg_url": "/kartini/9178/",
+      "en_url": "/en/paintings/9178/"
+    },
+    {
+      "id": "p0150",
+      "cat_no": "VG-0150",
+      "difficulty": "medium",
+      "category": "portraits",
+      "prompt_bg": "Оцвети портрета на родопското момиче с нежни тонове и шарена носия.",
+      "prompt_en": "Colour the Rhodope girl’s portrait with gentle tones and folk patterns.",
+      "bg_url": "/kartini/0150/",
+      "en_url": "/en/paintings/0150/"
+    },
+    {
+      "id": "p9026",
+      "cat_no": "VG-9026",
+      "difficulty": "detailed",
+      "category": "portraits",
+      "prompt_bg": "Вдъхни живот на портрета с топли телесни нюанси, светлина и сенки.",
+      "prompt_en": "Bring the portrait to life with warm skin tones, light, and gentle shadows.",
+      "bg_url": "/kartini/9026/",
+      "en_url": "/en/paintings/9026/"
+    }
+  ]
+}
