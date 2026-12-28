@@ -1,8 +1,8 @@
 {
   "og_img": "/img/og/hero-9890.jpg",
-  "audio_src": "src/audio/gymnopedie-no1.mp3",
-  "audio_credit": "Ерик Сати — Gymnopédie No. 1 (китара: Michael Laucke, обществено достояние, Wikimedia Commons)",
-  "audio_credit_en": "Erik Satie — Gymnopédie No. 1 (1888), public domain; recording by Michael Laucke via Wikimedia Commons (public domain)",
+  "audio_src": "src/audio/vr-ch3-tarrega-alhambra.mp3",
+  "audio_credit": "Франсиско Тарега — Recuerdos de la Alhambra (китара: Carlo Alberto Boni, CC BY-SA 3.0, Wikimedia Commons)",
+  "audio_credit_en": "Francisco Tárrega — Recuerdos de la Alhambra (guitar: Carlo Alberto Boni, CC BY-SA 3.0, Wikimedia Commons)",
   "works": [
     {
       "work_id": "p9890",

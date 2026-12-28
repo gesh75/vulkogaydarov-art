@@ -1029,6 +1029,7 @@ def home_hero_html(lang):
     st_lbls=('paintings','articles and documents','publications') if en else ('картини','статии и документи','публикации')
     slides_html=[]
     first_title='';first_meta='';first_path=cta_p[1]
+    _cams=('deep-reveal','slow-push','pan-lr','pan-rl')
     for i,(_w,a) in enumerate(works):
         n=a['id'][1:];path=f'/en/paintings/{n}/' if en else f'/kartini/{n}/'
         title=(_w.get('display_title') or {}).get(lang) or (title_en(a) if en else a['title'])
@@ -1040,23 +1041,27 @@ def home_hero_html(lang):
         _fw=int(_w.get('hero_width') or a['w']);_fh=int(_w.get('hero_height') or a['h'])
         _hero_u=imgv(str(_w['hero_img']))
         _u1000=ai(a,1000);_u480=ai(a,480)
-        _dir='in' if i%2==0 else 'out'
+        _cam=_cams[i%len(_cams)]
+        _fx=int(_w.get('focus_x_pct',50))
+        _fy=int(_w.get('focus_y_pct',50))
+        _amb=f'<img class="wc-amb" src="{_u480}" width="{a["w"]}" height="{a["h"]}" alt="" aria-hidden="true" draggable="false" loading="{"eager" if i==0 else "lazy"}" decoding="async">'
         if i==0:
             first_title=title;first_meta=meta_s;first_path=path
-            _img=f'<img src="{_u1000}" srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 96vw,1060px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="eager" fetchpriority="high" decoding="async">'
+            _img=f'<img class="wc-fg" src="{_u1000}" srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 95vw,1360px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="eager" fetchpriority="high" decoding="async">'
         else:
-            _img=f'<img src="{_u480}" data-src="{_u1000}" data-srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 96vw,1060px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async">'
-        slides_html.append(f'<a class="wc-slide{" on" if i==0 else ""}" href="{path}" data-title="{E(title)}" data-meta="{E(meta_s)}" data-href="{path}" data-dir="{_dir}"><span class="wc-kb">{_img}</span></a>')
+            _img=f'<img class="wc-fg" src="{_u480}" data-src="{_u1000}" data-srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 95vw,1360px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async">'
+        slides_html.append(f'<a class="wc-slide{" on" if i==0 else ""}" href="{path}" data-title="{E(title)}" data-meta="{E(meta_s)}" data-href="{path}" data-cam="{_cam}" data-fx="{_fx}" data-fy="{_fy}">{_amb}<span class="wc-kb">{_img}</span></a>')
     prev_l='Previous painting' if en else 'Предишна картина'
     next_l='Next painting' if en else 'Следваща картина'
     pause_l='Pause slideshow' if en else 'Пауза на слайдшоуто'
+    motion_lbl='Motion: on' if en else 'Движение: вкл.'
     audio_html='';credit_html=''
     if _feat_audio_v:
         credit=str(FEAT.get('audio_credit_en' if en else 'audio_credit',''))
-        btn_lbl='\u266a Music' if en else '\u266a Музика'
+        btn_lbl='\u266a Music: off' if en else '\u266a Музика: изкл.'
         audio_html=(f'<button type="button" class="wc-btn wc-music" data-wc-music aria-pressed="false">{btn_lbl}</button>'
                     f'<audio data-wc-audio preload="none" loop src="/assets/audio/{_feat_audio_fn}?v={_feat_audio_v}"></audio>')
-        if credit:credit_html=f'<p class="wc-credit">{E(credit)}</p>'
+        if credit:credit_html=f'<p class="wc-credit" data-wc-credit hidden>{E(credit)}</p>'
     showcase=''
     if slides_html:
         showcase=(f'<div class="wc-showcase" data-wc-showcase>'
@@ -1068,6 +1073,7 @@ def home_hero_html(lang):
                   f'<button type="button" class="wc-btn" data-wc-pause aria-pressed="false" aria-label="{pause_l}" title="{pause_l}">&#10074;&#10074;</button>'
                   f'<span class="wc-count" data-wc-count aria-live="polite">1 / {len(works)}</span>'
                   f'<button type="button" class="wc-btn" data-wc-next aria-label="{next_l}">&#8250;</button>'
+                  f'<button type="button" class="wc-btn wc-motion" data-wc-motion aria-pressed="true">{motion_lbl}</button>'
                   f'{audio_html}'
                   f'</div></div>'
                   f'{credit_html}'

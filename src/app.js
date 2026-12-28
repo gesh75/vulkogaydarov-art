@@ -2,7 +2,7 @@
 const EN=document.documentElement.lang==="en",L=(b,e)=>EN?e:b;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* White Cube museum showcase: crossfade + alternating Ken Burns + pause/play + smooth audio fade */
+/* White Cube museum showcase: crossfade + dynamic camera choreography + motion/pause controls + smooth atmospheric audio fade */
 (function(){
   const root=$("[data-wc-showcase]");
   if(!root)return;
@@ -10,40 +10,68 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
   const slides=$$(".wc-slide",root);
   if(!slides.length)return;
   const linkEl=$("[data-wc-link]",root),metaEl=$("[data-wc-meta]",root),cntEl=$("[data-wc-count]",root);
-  const prevBtn=$("[data-wc-prev]",root),nextBtn=$("[data-wc-next]",root),pauseBtn=$("[data-wc-pause]",root);
-  const INTERVAL=8500,KB_DUR=9800,FADE_MS=1300;
+  const prevBtn=$("[data-wc-prev]",root),nextBtn=$("[data-wc-next]",root),pauseBtn=$("[data-wc-pause]",root),motionBtn=$("[data-wc-motion]",root);
+  const INTERVAL=7000,KB_DUR=8400,FADE_MS=1400,MOTION_KEY="vgHomeMotion";
+  let savedMotion=null;
+  try{savedMotion=localStorage.getItem(MOTION_KEY)}catch{}
+  let motionOn=reduced?false:(savedMotion==="0"?false:true);
   let cur=0,timer=null,paused=reduced,kbAnim=null,prevTimer=null;
 
   const hydrate=idx=>{
     const s=slides[(idx+slides.length)%slides.length];
     if(!s)return;
-    const im=$("img",s);
+    const amb=$(".wc-amb",s);
+    if(amb&&amb.loading==="lazy")amb.loading="eager";
+    const im=$(".wc-fg",s)||$("img",s);
     if(!im)return;
     if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}
     if(im.dataset.srcset){im.srcset=im.dataset.srcset;delete im.dataset.srcset}
     if(im.loading==="lazy")im.loading="eager";
   };
-  const startKB=slide=>{
+  const clearKB=slide=>{
     if(kbAnim){kbAnim.cancel();kbAnim=null}
-    if(reduced)return;
+    if(slide){
+      const el=$(".wc-kb",slide);
+      if(el)el.style.transform="";
+    }
+  };
+  const startKB=slide=>{
+    clearKB(slide);
+    if(!motionOn||paused)return;
     const el=$(".wc-kb",slide);
     if(!el||typeof el.animate!=="function")return;
-    const zoomIn=slide.dataset.dir!=="out";
-    const frames=zoomIn
-      ?[{transform:"translate3d(0%,0%,0) scale(1)"},{transform:"translate3d(-2.2%,-1.3%,0) scale(1.16)"}]
-      :[{transform:"translate3d(2.2%,-1.1%,0) scale(1.16)"},{transform:"translate3d(0%,0%,0) scale(1)"}];
-    kbAnim=el.animate(frames,{duration:KB_DUR,easing:"ease-in-out",fill:"forwards"});
-    if(paused)kbAnim.pause();
+    const fx=(parseFloat(slide.dataset.fx)||50)/100;
+    const fy=(parseFloat(slide.dataset.fy)||50)/100;
+    const bx=Math.max(-5.5,Math.min(5.5,(0.5-fx)*18));
+    const by=Math.max(-3.5,Math.min(3.5,(0.5-fy)*14));
+    const cam=slide.dataset.cam||"slow-push";
+    let frames;
+    if(cam==="deep-reveal"){
+      frames=[{transform:`translate3d(${(bx+2.4).toFixed(2)}%,${(by-1.6).toFixed(2)}%,0) scale(1.26)`},{transform:"translate3d(0%,0%,0) scale(1.03)"}];
+    }else if(cam==="pan-lr"){
+      frames=[{transform:"translate3d(5.2%,-1.4%,0) scale(1.20)"},{transform:"translate3d(-5.2%,1.4%,0) scale(1.14)"}];
+    }else if(cam==="pan-rl"){
+      frames=[{transform:"translate3d(-4.8%,1.6%,0) scale(1.18)"},{transform:"translate3d(4.8%,-1.6%,0) scale(1.24)"}];
+    }else{
+      frames=[{transform:"translate3d(0%,0%,0) scale(1.02)"},{transform:`translate3d(${(bx-3.6).toFixed(2)}%,${(by-2.0).toFixed(2)}%,0) scale(1.25)`}];
+    }
+    kbAnim=el.animate(frames,{duration:KB_DUR,easing:"cubic-bezier(0.25, 0.1, 0.25, 1)",fill:"forwards"});
   };
   const schedule=()=>{
     if(timer){clearTimeout(timer);timer=null}
-    if(!paused&&!reduced&&slides.length>1)timer=setTimeout(()=>show(cur+1,true),INTERVAL);
+    if(!paused&&slides.length>1)timer=setTimeout(()=>show(cur+1,true),INTERVAL);
   };
   const updatePauseUI=()=>{
     if(!pauseBtn)return;
     pauseBtn.setAttribute("aria-pressed",String(paused));
     pauseBtn.innerHTML=paused?"&#9654;":"&#10074;&#10074;";
     pauseBtn.setAttribute("aria-label",paused?L("Продължи слайдшоуто","Resume slideshow"):L("Пауза на слайдшоуто","Pause slideshow"));
+    pauseBtn.setAttribute("title",paused?L("Продължи слайдшоуто","Resume slideshow"):L("Пауза на слайдшоуто","Pause slideshow"));
+  };
+  const updateMotionUI=()=>{
+    if(!motionBtn)return;
+    motionBtn.setAttribute("aria-pressed",String(motionOn));
+    motionBtn.textContent=motionOn?L("Движение: вкл.","Motion: on"):L("Движение: изкл.","Motion: off");
   };
   const show=(idx,animate)=>{
     const next=(idx+slides.length)%slides.length;
@@ -68,23 +96,42 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
   if(prevBtn)prevBtn.addEventListener("click",()=>show(cur-1,true));
   if(nextBtn)nextBtn.addEventListener("click",()=>show(cur+1,true));
   if(pauseBtn){
-    if(reduced)pauseBtn.hidden=true;
     updatePauseUI();
     pauseBtn.addEventListener("click",()=>{
       paused=!paused;
       updatePauseUI();
-      if(kbAnim){paused?kbAnim.pause():kbAnim.play()}
+      if(paused){
+        if(kbAnim)kbAnim.pause();
+      }else{
+        if(kbAnim)kbAnim.play();
+        else if(motionOn)startKB(slides[cur]);
+      }
       schedule();
+    });
+  }
+  if(motionBtn){
+    updateMotionUI();
+    motionBtn.addEventListener("click",()=>{
+      motionOn=!motionOn;
+      try{localStorage.setItem(MOTION_KEY,motionOn?"1":"0")}catch{}
+      updateMotionUI();
+      if(!motionOn)clearKB(slides[cur]);
+      else if(!paused)startKB(slides[cur]);
     });
   }
   show(0,false);
 
-  /* Smooth Satie background music fade-in / fade-out (user gesture only) */
-  const mBtn=$("[data-wc-music]",root),au=$("[data-wc-audio]",root);
+  /* Smooth atmospheric guitar fade-in / fade-out (user gesture only, credit hidden when stopped) */
+  const mBtn=$("[data-wc-music]",root),au=$("[data-wc-audio]",root),creditEl=$("[data-wc-credit]",root);
   if(mBtn&&au){
-    const TARGET_VOL=0.28;
+    const TARGET_VOL=0.26;
     let playing=false,fadeRaf=null;
     const cancelFade=()=>{if(fadeRaf){cancelAnimationFrame(fadeRaf);fadeRaf=null}};
+    const setMusicUI=on=>{
+      mBtn.setAttribute("aria-pressed",String(on));
+      mBtn.textContent=on?L("\u266a Музика: вкл.","\u266a Music: on"):L("\u266a Музика: изкл.","\u266a Music: off");
+      if(creditEl)creditEl.hidden=!on;
+    };
     const fadeTo=(target,dur,onDone)=>{
       cancelFade();
       const start=au.volume,t0=performance.now();
@@ -96,18 +143,32 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
       };
       fadeRaf=requestAnimationFrame(step);
     };
+    setMusicUI(false);
+    au.addEventListener("pause",()=>{
+      if(playing){playing=false;cancelFade();setMusicUI(false)}
+    });
     mBtn.addEventListener("click",()=>{
-      playing=!playing;
-      mBtn.setAttribute("aria-pressed",String(playing));
-      if(playing){
-        mBtn.textContent=L("\u266a Музика: вкл.","\u266a Music: on");
+      if(!playing){
         au.volume=0;
         const p=au.play();
-        if(p&&p.then)p.then(()=>fadeTo(TARGET_VOL,1400)).catch(()=>{playing=false;mBtn.setAttribute("aria-pressed","false");mBtn.textContent=L("\u266a Музика","\u266a Music")});
-        else fadeTo(TARGET_VOL,1400);
+        if(p&&p.then){
+          p.then(()=>{
+            playing=true;
+            setMusicUI(true);
+            fadeTo(TARGET_VOL,2000);
+          }).catch(()=>{
+            playing=false;
+            setMusicUI(false);
+          });
+        }else{
+          playing=true;
+          setMusicUI(true);
+          fadeTo(TARGET_VOL,2000);
+        }
       }else{
-        mBtn.textContent=L("\u266a Музика","\u266a Music");
-        fadeTo(0,800,()=>{au.pause()});
+        playing=false;
+        setMusicUI(false);
+        fadeTo(0,900,()=>{au.pause()});
       }
     });
   }
