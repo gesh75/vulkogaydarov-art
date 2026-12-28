@@ -818,7 +818,7 @@ KQ_EN.update({
 ('fam-2008-katalog-tekstove', 'Вълко Гайдаров е от ония майстори'):'Vulko Gaydarov is of those masters of landscape who paint not so much nature as the feeling for its soul.',
 ('fam-2008-katalog-tekstove', 'Ако има художник'):'If there is an artist who metaphorically could be called “The Singer of the Rhodopes”, this is Vulko Gaydarov.',
 ('fam-2008-katalog-tekstove', 'Нагънатите терени'):'The folded terrains, the trees, the old wooden houses, the white walls are shown with much love and warmth.',
-('fam-1997-diplyana-zhivopis', 'Вълко Гайдаров е от редкия'):'Vulko Gaydarov is of the today rare type of artists who instinctively and consciously, with feeling and reason express in their paintings the poetry of nature.',
+('fam-1997-diplyana-zhivopis', 'Вълко Гайдаров е от редкия'):'Vulko Gaydarov belongs to a type of artist, rare today, who instinctively and consciously, with feeling and reason, expresses the poetry of nature in his paintings.',
 ('fam-1997-diplyana-zhivopis', 'Пейзажите на Вълко Гайдаров не са бегли'):"Vulko Gaydarov's landscapes are not fleeting impressions or momentary perceptions, but lasting spiritual states, experienced sincerely and deeply.",
 ('fam-2008-katalog-tekstove', 'Преминала през годините'):"Having passed through the years under the enchanting magic of the silvery Spanish gammes, Gaydarov's painting marks new signs in its own dimensions.",
 ('fam-2008-katalog-tekstove', 'Тази живопис е идентична'):"This painting is identical with the creator's inner world – modest, delicate and devoted.",

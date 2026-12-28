@@ -297,8 +297,9 @@ def _min_js(s):
 css=_min_css(open(R+'src/fonts.css',encoding='utf-8').read()+'\n'+open(R+'src/style.css',encoding='utf-8').read())
 open(D+'assets/style.css','w',encoding='utf-8').write(css)
 open(D+'assets/app.js','w',encoding='utf-8').write(_min_js(open(R+'src/app.js',encoding='utf-8').read()))
+open(D+'assets/viewing-room.js','w',encoding='utf-8').write(_min_js(open(R+'src/viewing-room.js',encoding='utf-8').read()))
 def ver(f):return hashlib.md5(open(D+f,'rb').read()).hexdigest()[:8]
-CSSV,JSV=ver('assets/style.css'),ver('assets/app.js')
+CSSV,JSV,VRV=ver('assets/style.css'),ver('assets/app.js'),ver('assets/viewing-room.js')
 
 # Crisp SVG favicon + vector-drawn PNG icons (apple-touch-icon & 32x32)
 open(D+'favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#235375"/><rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#BBD4E6" stroke-opacity=".45" stroke-width="1.5"/><text x="32" y="43" font-family="Georgia,serif" font-size="29" font-weight="700" text-anchor="middle" fill="#FCFBF9">ВГ</text></svg>')
@@ -388,7 +389,7 @@ def art_alt(a):
         adj=[lbl for k,lbl in _TH_ADJ_BG if k in th][:2]
         kind=(' '.join(adj)+' пейзаж') if adj else 'пейзаж'
     bits=[kind]
-    if tech_known(a):bits.append(a['technique'])
+    if tech_known(a):bits.append('смесена техника' if a['technique']=='смесена' else a['technique'])
     if a.get('year'):bits.append(f'{a["year"]} г.')
     return f'{_qbg(a["title"])} – {", ".join(bits)} от българския художник Вълко Гайдаров (1937–2009), Кат. № VG-{a["id"][1:]}'
 def tech_display(a):
@@ -492,7 +493,7 @@ WD_URL='https://www.wikidata.org/wiki/Q141796012'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
 NAV=[('/kartini/','Картини'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
-ARCH_NAV=[('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
+ARCH_NAV=[('/zala/','Зала за съзерцание'),('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
 ARCH_GROUPS=[
     ('Изследвания и история',[('/yubiley-2027/','90 години · Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко')]),
     ('Принтове и партньори',[('/printove/','Музейни принтове')]),
@@ -538,12 +539,13 @@ def _wrap_page_head(body):
     if not m:return body
     return '<div class="page-head">'+m.group(1)+'</div>'+body[m.end():]
 
-def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,extra='',active=None,bodyclass='',og_type='website'):
+def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,extra='',active=None,bodyclass='',og_type='website',extra_scripts=()):
     if not hero and 'dark-page' not in bodyclass:body=_wrap_page_head(body)
     act=active or path
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if (act.startswith(h) and not any(act.startswith(h2) and len(h2)>len(h) for h2,_ in NAV)) else ""}>{t}</a>' for h,t in NAV)
     arch_on=any(act.startswith(h) for h in ARCH_PATHS)
-    sub=''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in glinks) for gl,glinks in ARCH_GROUPS)
+    feat_sub=f'<a href="/zala/" role="menuitem" class="nav-feat{" on" if act.startswith("/zala/") else ""}">&#10022; Зала за съзерцание</a>'
+    sub=feat_sub+''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in glinks) for gl,glinks in ARCH_GROUPS)
     _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">ЧЕРНОВА · предварителен преглед · не е публикуван</div>' if PREVIEW else ''
@@ -552,10 +554,11 @@ def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,e
     smodal='''<div class="smodal" id="smodal" hidden role="dialog" aria-modal="true" aria-labelledby="smodal-title"><div class="smodal-box"><div class="smodal-hd"><b id="smodal-title">Търсене в архива</b><button type="button" class="smodal-x" aria-label="Затвори">✕</button></div><form class="smodal-form" action="/search/" method="get" role="search"><input id="smodal-q" name="q" type="search" placeholder="Картина, издание, година…" aria-label="Търсене в архива" autocomplete="off"><button class="btn" type="submit">Търси</button></form><p class="smodal-tags">Опитайте: <a href="/search/?q=%D0%9A%D1%80%D0%B0%D0%B9+%D0%94%D0%B5%D0%B2%D0%B8%D0%BD">Край Девин</a><a href="/search/?q=%D0%94%D0%B5%D0%B2%D0%B8%D0%BD">Девин</a><a href="/search/?q=%D0%97%D0%BB%D0%B0%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D0%B4">Златоград</a><a href="/search/?q=%D0%B0%D0%BA%D0%B2%D0%B0%D1%80%D0%B5%D0%BB">акварел</a></p></div></div>'''
     ft_links=NAV+ARCH_NAV
     ft='''<footer><div class="ft-grid"><div><p class="ft-h">Архив „Вълко Гайдаров“</p><p>Създава се със съдействието на <b>Регионална библиотека „Николай Вранчев“ – Смолян</b> (библиографска справка № 37/2026), материали от <b>Художествена галерия – Смолян</b>, <b>Държавен архив – Смолян</b> и семейния архив.</p></div><div><p class="ft-h">Раздели</p><ul>'''+''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in ft_links)+f'''</ul></div><div><p class="ft-h">Достъп и контакти</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/kontakt/">Връзка с архива</a> · <a href="/poveritelnost/">Поверителност</a></p><p><a href="{enp}" hreflang="en" lang="en">English version</a> · <a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a> · <a href="{YT_URL}" rel="noopener" target="_blank">YouTube</a></p><p><button type="button" class="link-btn" data-consent>Настройки за бисквитките</button></p></div></div><div class="ft-copy"><span>Дигитален архив на творчеството на Вълко Гайдаров (27.01.1937 – 7.02.2009)</span><span>{COPY}</span></div></footer>'''
+    xjs=''.join(f'<script src="{s}" defer></script>' for s in extra_scripts)
     return head(title,desc,path,og,ld,robots,extra=extra,og_type=og_type)+f'''<body class="{bodyclass}"><a class="skip" href="#main">Към съдържанието</a>{banner}
 <header class="top"><a href="/" class="brand">Вълко Гайдаров <span>1937–2009</span></a><nav id="site-nav" aria-label="Основно меню">{nav}</nav><div class="top-acts"><button type="button" class="icon-btn search-open" aria-label="Търсене в архива" title="Търсене (/)">⌕</button><a class="lang" href="{enp}" hreflang="en" lang="en" title="English version">EN</a><button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">☰</button></div></header>
 {smodal}{hero}<main id="main">{body}</main>{ft}
-<script src="/assets/app.js?v={JSV}" defer></script></body></html>'''
+<script src="/assets/app.js?v={JSV}" defer></script>{xjs}</body></html>'''
 
 def write(path,content,images=(),index=True,lastmod=None):
     fp=D+path.lstrip('/')
@@ -619,6 +622,186 @@ for _w in FEAT_WORKS:
 FEAT_OG=(FEAT.get('og_img') or (FEAT_WORKS[0].get('og_img') if FEAT_WORKS else '') or '/img/og/home.jpg') if feat_a is not None else '/img/og/home.jpg'
 _feat_audio_fn=os.path.basename(str(FEAT.get('audio_src','gymnopedie-no1.mp3')))
 _feat_audio_v=ver('assets/audio/'+_feat_audio_fn) if os.path.exists(D+'assets/audio/'+_feat_audio_fn) else ''
+try:
+    VR=json.load(open(R+'data/viewing-room.json',encoding='utf-8'))
+except Exception:
+    VR={'chapters':[]}
+_FEAT_BY_ID={str(_w.get('work_id','')):_w for _w in FEAT_WORKS if _w.get('work_id')}
+def vr_stage_img(a):
+    n=a['id'][1:]
+    hp=f'/img/hero/{n}-hero.webp'
+    fw=_FEAT_BY_ID.get(a['id'])
+    if fw and os.path.exists(D+hp.lstrip('/')):
+        return imgv(hp),int(fw.get('hero_width') or a['w']),int(fw.get('hero_height') or a['h'])
+    if os.path.exists(D+hp.lstrip('/')):
+        with Image.open(D+hp.lstrip('/')) as _him:
+            _hw,_hh=_him.size
+        return imgv(hp),_hw,_hh
+    vp=f'/img/vr/{n}-vr.webp'
+    if os.path.exists(D+vp.lstrip('/')):
+        with Image.open(D+vp.lstrip('/')) as _vim:
+            _vw,_vh=_vim.size
+        return imgv(vp),_vw,_vh
+    fp=D+f'img/a/{n}-full.webp'
+    if os.path.exists(fp):
+        with Image.open(fp) as _fim:
+            _fw,_fh=_fim.size
+        return ai(a,'full'),_fw,_fh
+    return ai(a,'full'),a['w'],a['h']
+def viewing_room_page(lang):
+    en=(lang=='en')
+    chs=VR.get('chapters') or []
+    paces=VR.get('paces') or [8,12,18]
+    def_pace=int(VR.get('default_pace') or 12)
+    base_url='/en/paintings/' if en else '/kartini/'
+    page_url='/en/viewing-room/' if en else '/zala/'
+    all_works=[]
+    ch_cards=[]
+    ch_pills=[]
+    list_items=[]
+    first_credit=''
+    gidx=0
+    for cidx,ch in enumerate(chs):
+        cid=str(ch.get('id') or f'ch-{cidx+1}')
+        cnum=str(ch.get('num') or cidx+1)
+        ctitle=(ch.get('title') or {}).get(lang,'')
+        csub=(ch.get('subtitle') or {}).get(lang,'')
+        qobj=ch.get('quote') or {}
+        qtxt=(qobj.get('text') or {}).get(lang,'')
+        qauth=(qobj.get('author') or {}).get(lang,'')
+        qyr=str(qobj.get('year') or '')
+        qsrc=str(qobj.get('source_id') or '')
+        qhref=(f'/en/press/{qsrc}/' if en else f'/presa/{qsrc}/') if qsrc else ''
+        raw_works=ch.get('works') or [{'id':wid} for wid in (ch.get('work_ids') or [])]
+        wentries=[]
+        for _rw in raw_works:
+            _wid=_rw['id'] if isinstance(_rw,dict) else str(_rw)
+            if _wid not in art_by_id:continue
+            _cam=str(_rw.get('camera') or 'slow-push') if isinstance(_rw,dict) else 'slow-push'
+            _foc=_rw.get('focus') if (isinstance(_rw,dict) and isinstance(_rw.get('focus'),list) and len(_rw['focus'])==2) else [0.5,0.5]
+            _zoom=float(_rw['zoom']) if (isinstance(_rw,dict) and _rw.get('zoom')) else 0.0
+            wentries.append((art_by_id[_wid],_cam,float(_foc[0]),float(_foc[1]),_zoom))
+        if not wentries:continue
+        thumbs=[]
+        for a,_cam,_fx,_fy,_zoom in wentries:
+            n=a['id'][1:]
+            t=title_en(a) if en else a['title']
+            tech=(tech_en(a) if en else (('смесена техника' if a.get('technique')=='смесена' else a.get('technique','')) if tech_known(a) else ''))
+            yr_s=str(a['year']) if a.get('year') else ''
+            alt=en_alt(a) if en else art_alt(a)
+            full_u,fw,fh=vr_stage_img(a)
+            href=f'{base_url}{n}/'
+            _zattr=f' data-zoom="{_zoom:.2f}"' if _zoom>0 else ''
+            thumbs.append(
+                f'<a class="vr-thumb" href="{href}" data-vr-item data-idx="{gidx}" data-ch-idx="{cidx}" '
+                f'data-id="VG-{n}" data-title="{E(t)}" data-tech="{E(tech)}" data-year="{E(yr_s)}" '
+                f'data-href="{href}" data-full="{full_u}" data-w="{fw}" data-h="{fh}" data-alt="{E(alt)}" '
+                f'data-cam="{E(_cam)}" data-fx="{_fx:.3f}" data-fy="{_fy:.3f}"{_zattr}>'
+                f'<span class="vr-thumb-img" style="{lqip(ai(a,480))}"><img src="{ai(a,480)}" width="{a["w"]}" height="{a["h"]}" alt="{E(alt)}" loading="lazy" decoding="async" draggable="false"></span>'
+                f'<span class="vr-thumb-cap">{E(t)}</span></a>'
+            )
+            list_items.append({
+                "@type":"ListItem","position":gidx+1,
+                "item":{
+                    "@type":"VisualArtwork","name":t,"url":SITE+href,"image":SITE+full_u,
+                    "creator":{"@type":"Person","@id":PERSON_ID,"name":"Vulko Gaydarov" if en else NAME},
+                    **({"artMedium":tech} if tech else {}),
+                    **({"dateCreated":yr_s} if yr_s else {})
+                }
+            })
+            all_works.append((a,full_u))
+            gidx+=1
+        cnt_lbl=(f'{len(wentries)} paintings' if en else f'{len(wentries)} картини')
+        start_lbl=(f'Begin Chapter {cnum}' if en else f'Започни от Глава {cnum}')
+        q_cite=f'<a href="{qhref}">{E(qauth)}</a>' if (qhref and qauth) else E(qauth)
+        q_html=(f'<blockquote class="vr-ch-quote"><p>{("“" if en else "„")+E(qtxt)+("”" if en else "“")}</p>'
+                f'<footer>— {q_cite}{(" ("+E(qyr)+")") if qyr else ""}</footer></blockquote>') if qtxt else ''
+        au_obj=ch.get('audio') or {}
+        au_fn=os.path.basename(str(au_obj.get('file') or ''))
+        au_url=f'/assets/audio/{au_fn}?v={ver("assets/audio/"+au_fn)}' if (au_fn and os.path.exists(D+'assets/audio/'+au_fn)) else ''
+        au_cred=str((au_obj.get('credit') or {}).get(lang,''))
+        if au_url and not first_credit:first_credit=au_cred
+        ch_cards.append(
+            f'<section class="vr-ch-card" id="chapter-{E(cid)}" data-vr-chapter data-ch-idx="{cidx}" '
+            f'data-ch-id="{E(cid)}" data-ch-num="{E(cnum)}" data-ch-title="{E(ctitle)}" '
+            f'data-ch-quote="{E(qtxt)}" data-ch-author="{E(qauth)}" data-ch-year="{E(qyr)}" '
+            f'data-ch-audio="{E(au_url)}" data-ch-credit="{E(au_cred)}">'
+            f'<div class="vr-ch-head"><div><span class="kick">{("Chapter " if en else "Глава ")}{E(cnum)} · {cnt_lbl}</span>'
+            f'<h2>{E(ctitle)}</h2><p class="vr-ch-sub">{E(csub)}</p></div>'
+            f'<button type="button" class="btn alt vr-ch-btn" data-vr-ch-start="{cidx}">{start_lbl} →</button></div>'
+            f'{q_html}<div class="vr-ch-grid">{"".join(thumbs)}</div></section>'
+        )
+        ch_pills.append(f'<button type="button" class="vr-ch-pill" data-vr-ch-pill="{cidx}" aria-label="{E(cnum+". "+ctitle)}"><span class="vr-ch-num">{E(cnum)}</span><span class="vr-ch-name">. {E(ctitle)}</span></button>')
+    total=len(all_works)
+    kick='Curated digital exhibition · 4 chapters' if en else 'Курирана дигитална изложба · 4 глави'
+    h1='Viewing Room' if en else 'Зала за съзерцание'
+    intro=(f'A quiet, full-screen walk through {total} selected paintings and watercolours by Vulko Gaydarov, arranged in four thematic chapters with archival critical notes and four classical guitar pieces.'
+           if en else
+           f'Тиха пълноекранна разходка сред {total} подбрани картини и акварели на Вълко Гайдаров, подредени в четири кураторски глави с архивни цитати от критиката и четири класически китарни пиеси.')
+    btn_start='Begin the walk' if en else 'Започни разходката'
+    btn_fs='Full screen' if en else 'На цял екран'
+    skip_lbl='Skip' if en else 'Пропусни'
+    hint='Keyboard: ← / → change · Space pause · F full screen · Esc exit · Swipe on mobile.' if en else 'Клавиатура: ← / → смяна · Space пауза · F цял екран · Esc изход · Плъзгане на мобилен.'
+    pace_opts=''.join(f'<option value="{p}"{" selected" if p==def_pace else ""}>{p} {"sec" if en else "сек."}</option>' for p in paces)
+    music_lbl='\u266a Music' if en else '\u266a Музика'
+    next_trk_lbl='Next piece' if en else 'Следваща пиеса'
+    audio_html=(f'<button type="button" class="vr-btn" data-vr-music aria-pressed="false">{music_lbl}</button>'
+                f'<button type="button" class="vr-btn vr-track-next" data-vr-track-next aria-label="{next_trk_lbl}" title="{next_trk_lbl}">&#9197;</button>'
+                f'<audio data-vr-audio="0" preload="none"></audio>'
+                f'<audio data-vr-audio="1" preload="none"></audio>')
+    credit_html=f'<p class="vr-credit" data-vr-credit>{E(first_credit)}</p>'
+    lobby=(f'<div class="vr-lobby" data-vr-root>'
+           f'<div class="page-head"><p class="crumb"><a href="{"/en/" if en else "/"}">← {"Home" if en else "Начало"}</a></p>'
+           f'<span class="kick">{E(kick)}</span><h1>{E(h1)}</h1><p class="sub">{E(intro)}</p>'
+           f'<div class="vr-hero-acts">'
+           f'<button type="button" class="btn" data-vr-start>{btn_start} →</button>'
+           f'<button type="button" class="btn alt" data-vr-fs-start>&#x26F6; {btn_fs}</button>'
+           f'</div><p class="meta vr-hint">{E(hint)}</p></div>'
+           f'<div class="vr-chapters">{"".join(ch_cards)}</div>'
+           f'<div class="vr-room dark-wall" id="vr-room" hidden role="dialog" aria-modal="true" aria-label="{E(h1)}" tabindex="-1">'
+           f'<div class="vr-stage" data-vr-stage>'
+           f'<div class="vr-layer" aria-hidden="false"><img class="vr-amb" alt="" aria-hidden="true" draggable="false"><div class="vr-frame"><img class="vr-img" alt="" draggable="false"></div></div>'
+           f'<div class="vr-layer" aria-hidden="false"><img class="vr-amb" alt="" aria-hidden="true" draggable="false"><div class="vr-frame"><img class="vr-img" alt="" draggable="false"></div></div>'
+           f'</div>'
+           f'<div class="vr-curtain" data-vr-curtain role="status" aria-live="polite" hidden>'
+           f'<div class="vr-curtain-inner">'
+           f'<span class="kick" data-vr-il-kicker></span><p class="vr-il-title" data-vr-il-title></p>'
+           f'<p class="vr-il-quote" data-vr-il-quote></p><p class="vr-il-meta" data-vr-il-meta></p>'
+           f'<button type="button" class="vr-btn vr-curtain-skip" data-vr-curtain-skip>{skip_lbl} →</button>'
+           f'</div></div>'
+           f'<div class="vr-top">'
+           f'<button type="button" class="vr-btn vr-exit" data-vr-exit>← {"Exit" if en else "Изход"}</button>'
+           f'<div class="vr-ch-nav" role="tablist" aria-label="{"Chapters" if en else "Глави"}">{"".join(ch_pills)}</div>'
+           f'<span class="vr-top-cnt" data-vr-count aria-live="polite">1 / {total}</span>'
+           f'<div class="vr-progress" aria-hidden="true"><span data-vr-progress></span></div>'
+           f'</div>'
+           f'<div class="vr-bar">'
+           f'<div class="vr-slide-prog" aria-hidden="true"><span data-vr-slide-prog></span></div>'
+           f'<div class="vr-cap"><span class="vr-cap-ch" data-vr-cap-ch></span>'
+           f'<a class="vr-cap-title" data-vr-cap-title href="{base_url}"></a>'
+           f'<span class="vr-cap-meta" data-vr-cap-meta></span></div>'
+           f'<div class="vr-ctrls">'
+           f'<button type="button" class="vr-btn" data-vr-prev aria-label="{"Previous painting" if en else "Предишна картина"}">&#8249;</button>'
+           f'<button type="button" class="vr-btn" data-vr-pause aria-pressed="false">&#10074;&#10074; {"Pause" if en else "Пауза"}</button>'
+           f'<button type="button" class="vr-btn" data-vr-next aria-label="{"Next painting" if en else "Следваща картина"}">&#8250;</button>'
+           f'<select class="vr-btn vr-pace" data-vr-pace aria-label="{"Slide pace" if en else "Темпо на смяна"}">{pace_opts}</select>'
+           f'<button type="button" class="vr-btn" data-vr-motion aria-pressed="true">{"Motion: on" if en else "Движение: вкл."}</button>'
+           f'<button type="button" class="vr-btn" data-vr-wall aria-pressed="false">{"Light wall" if en else "Светла стена"}</button>'
+           f'<button type="button" class="vr-btn" data-vr-fit aria-pressed="false">{"Fill screen" if en else "Запълни екрана"}</button>'
+           f'{audio_html}'
+           f'<button type="button" class="vr-btn" data-vr-fs aria-pressed="false">{btn_fs}</button>'
+           f'</div>{credit_html}</div>'
+           f'</div></div>')
+    og=str(VR.get('og_img') or '/img/og/hero-9892.jpg')
+    if not os.path.exists(D+og.lstrip('/')):og='/img/og/a-9892.jpg' if os.path.exists(D+'img/og/a-9892.jpg') else FEAT_OG
+    title='Viewing Room – Curated Exhibition – Vulko Gaydarov' if en else 'Зала за съзерцание – курирана изложба – Вълко Гайдаров'
+    desc=intro
+    ld=[
+        {"@context":"https://schema.org","@type":"CollectionPage","name":h1,"description":desc,"url":SITE+page_url,"inLanguage":lang,"about":{"@id":PERSON_ID},"numberOfItems":total,"mainEntity":{"@type":"ItemList","numberOfItems":total,"itemListElement":list_items}},
+        crumbs(('Home','/en/'),('Viewing Room',page_url)) if en else crumbs(('Начало','/'),('Зала за съзерцание',page_url))
+    ]
+    simgs=[SITE+all_works[0][1]] if all_works else []
+    return title,desc,lobby,og,ld,simgs
 def home_hero_html(lang):
     en=(lang=='en')
     works=[]
@@ -767,7 +950,7 @@ json.dump([r for r,_a in zip(gd_rows,PAINTINGS) if _a.get('collection')=='hg-smo
 GSV=ver('assets/gallery-smolyan-data.json')
 
 # BG -> EN counterparts (EN pages are generated by build_en.py)
-EN_EXACT={'/':'/en/','/kartini/':'/en/paintings/','/kartini/katalog/':'/en/paintings/catalogue/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/zima/':'/en/paintings/winter/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/mesta/':'/en/places/','/yubiley-2027/':'/en/90th-anniversary/','/yubiley-2027/press-kit/':'/en/90th-anniversary/press-kit/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kontakt/':'/en/contact/','/kritici/':'/en/critics/','/poveritelnost/':'/en/privacy/','/search/':'/en/search/','/mcp/':'/en/mcp/'}
+EN_EXACT={'/':'/en/','/zala/':'/en/viewing-room/','/kartini/':'/en/paintings/','/kartini/katalog/':'/en/paintings/catalogue/','/kartini/rodopi/':'/en/paintings/rhodopes/','/kartini/esen/':'/en/paintings/autumn/','/kartini/zima/':'/en/paintings/winter/','/kartini/more/':'/en/paintings/sea/','/kartini/risunki/':'/en/paintings/drawings/','/kartini/portreti/':'/en/paintings/portraits/','/kartini/galeriya-smolyan/':'/en/paintings/smolyan-gallery/','/mesta/':'/en/places/','/yubiley-2027/':'/en/90th-anniversary/','/yubiley-2027/press-kit/':'/en/90th-anniversary/press-kit/','/biografiya/':'/en/biography/','/galeriya-smolyan/':'/en/smolyan-gallery/','/izlozhbi/':'/en/exhibitions/','/hronologia/':'/en/timeline/','/presa/':'/en/press/','/filmi/':'/en/films/','/printove/':'/en/prints/','/podkrepi/':'/en/support/','/za-arhiva/':'/en/about/','/kontakt/':'/en/contact/','/kritici/':'/en/critics/','/poveritelnost/':'/en/privacy/','/search/':'/en/search/','/mcp/':'/en/mcp/'}
 EN_PRESS_IDS={i['id'] for i in items if i.get('text_file') and os.path.exists(S+'texts-en/'+os.path.basename(i['text_file']))}
 def en_of(path):
     if path in EN_EXACT:return EN_EXACT[path],True
@@ -808,8 +991,16 @@ partners_strip_bg=('<aside class="partners-strip" aria-label="Архивни м�
     '<a href="https://librarysm.com/" target="_blank" rel="noopener">Регионална библиотека „Николай Вранчев“ – Смолян&nbsp;↗</a>'
     '<a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Държавен архив – Смолян&nbsp;↗</a>'
     '</div></aside>')
+_vr_thumbs_bg=''.join(f'<img src="{ai(art_by_id[w],480)}" width="{art_by_id[w]["w"]}" height="{art_by_id[w]["h"]}" alt="" loading="lazy" decoding="async" draggable="false">' for w in ('p9892','p9890','p0356') if w in art_by_id)
+_vr_cnt=sum(len([(_w['id'] if isinstance(_w,dict) else _w) for _w in (c.get('works') or c.get('work_ids') or []) if (_w['id'] if isinstance(_w,dict) else _w) in art_by_id]) for c in (VR.get('chapters') or []))
+vr_banner_bg=(f'<aside class="vr-banner" aria-label="Зала за съзерцание">'
+    f'<div class="vr-banner-thumbs">{_vr_thumbs_bg}</div>'
+    f'<div class="vr-banner-body"><span class="kick">Курирана изложба · 4 глави · {_vr_cnt} картини</span>'
+    f'<h2>Зала за съзерцание</h2>'
+    f'<p>Тиха пълноекранна разходка с режисирана камера, архивни цитати от критиката и класическа китара.</p>'
+    f'<a class="btn" href="/zala/">Влез в Залата за съзерцание →</a></div></aside>')
 feat=[byid['rb-smolyan-'+n] for n in('1','19','39','96','114','120')]
-body=(themes_bg+jub_bar+artist_quote_html('bg')
+body=(themes_bg+vr_banner_bg+jub_bar+artist_quote_html('bg')
  +f'<div class="sec-head"><h2>Избрани картини</h2><p class="more"><a href="/kartini/">Всички {NP} картини →</a></p></div><div class="grid">{"".join(fig(a,uniform_badge=True) for a in curated_art)}</div>'
  +f'<div class="sec-head"><h2>Избрано от пресата</h2><p class="more"><a href="/presa/">Всички {len(items)} материала →</a></p></div><div class="cards featured">{"".join(card(i) for i in feat)}</div>'
  +collectors_call_bg+partners_strip_bg)
@@ -826,7 +1017,7 @@ genre_labels=[('landscape','Пейзажи'),('drawing','Рисунки и гр�
 g_counts={gk:sum(1 for a in PAINTINGS if art_genre(a)==gk) for gk,_ in genre_labels}
 gallery_sub=f'{NP} картини и рисунки на Вълко Гайдаров от семейния архив и частни колекции. Натиснете творба за голям мащаб и каталожни данни.'
 tech_opts=''.join(f'<option value="{E(t)}">{E(t[:1].upper()+t[1:])} ({sum(1 for a in PAINTINGS if tech_bucket(a)==t)})</option>' for t in techs)+(f'<option value="unspecified">Неуточнена техника ({unspec_cnt})</option>' if unspec_cnt else '')
-gb=(f'<div class="gal-head"><h1>Картини</h1><p class="sub">{gallery_sub}</p></div><div class="filter-bar gf">'
+gb=(f'<div class="gal-head"><h1>Картини</h1><p class="sub">{gallery_sub}</p><p class="gal-vr-link">Тиха разходка на цял екран: <a href="/zala/">Зала за съзерцание ({_vr_cnt} подбрани картини) →</a></p></div><div class="filter-bar gf">'
     f'<div class="filters" role="group" aria-label="Филтър по жанр"><button class="on" data-gg="">Всички ({NP})</button>'
     +''.join(f'<button data-gg="{gk}">{gl} ({g_counts[gk]})</button>' for gk,gl in genre_labels if g_counts[gk])+'</div>'
     f'<div class="filters" role="group" aria-label="Тематични албуми"><button class="on" data-gth="">Всички теми</button>'
@@ -1805,6 +1996,9 @@ mcpb="""<h1>MCP сървър за достъп до архива</h1><div class=
 </div>"""
 write('/mcp/',shell('/mcp/','MCP сървър за достъп до архива – Вълко Гайдаров','Read-only MCP endpoint за каталога на картините, биографията и хронологията на Вълко Гайдаров: search_paintings, get_painting, featured_work, biography, chronology, anniversary.',mcpb,og='/img/og/home.jpg',ld=[{"@context":"https://schema.org","@type":"WebPage","name":"MCP сървър за достъп до архива – Вълко Гайдаров","url":SITE+"/mcp/","inLanguage":"bg","about":{"@id":PERSON_ID}},crumbs(('Начало','/'),('MCP достъп','/mcp/'))],active='/mcp/'),[],lastmod=src_lastmod('build.py'))
 
+_vr_t,_vr_d,_vr_b,_vr_og,_vr_ld,_vr_imgs=viewing_room_page('bg')
+write('/zala/',shell('/zala/',_vr_t,_vr_d,_vr_b,og=_vr_og,ld=_vr_ld,active='/zala/',extra_scripts=(f'/assets/viewing-room.js?v={VRV}',)),_vr_imgs,lastmod=src_lastmod('build.py','data/viewing-room.json','data/paintings.json','src/viewing-room.js'))
+
 # ---------- search page ----------
 sb='<h1>Търсене</h1><form class="sform" action="/search/" method="get"><input id="sq" name="q" type="search" placeholder="Име, издание, дума от текста…" aria-label="Търсене" autofocus><button class="btn" type="submit">Търси</button></form><div class="filters" id="stype" role="group" aria-label="Тип резултат"><button class="on" data-tk="" data-label="Всички">Всички</button><button data-tk="a" data-label="Картини">Картини</button><button data-tk="p" data-label="Преса">Преса</button><button data-tk="c" data-label="Страници">Страници</button></div><p class="meta" id="sinfo" role="status" aria-live="polite"></p><div id="sres" class="cards"></div><noscript><p>За търсенето е нужен JavaScript.</p></noscript>'
 write('/search/',shell('/search/','Търсене в архива – Вълко Гайдаров','Пълнотекстово търсене в статиите и картините на Вълко Гайдаров.',sb,robots='noindex,follow'),index=False)
@@ -1825,6 +2019,7 @@ for y,b,u in FILMS:
     vid=u.rsplit('/',1)[1]
     _fe=EN.FILMS_EN.get(vid,{}) if 'EN' in globals() else {}
     search.append({'u':'/filmi/','ue':'/en/films/','t':f'{y} – {b}','te':f'{y} – {_fe.get("line",b)}','p':'Филм','pe':'Film','y':y,'x':FILMD[vid]['title']+' '+FILMD[vid]['desc'],'xe':(_fe.get('title','')+' '+_fe.get('desc','')).strip(),'k':'c'})
+search.append({'u':'/zala/','ue':'/en/viewing-room/','t':'Зала за съзерцание','te':'Viewing Room','p':'Курирана изложба','pe':'Curated Exhibition','y':'','x':f'Зала за съзерцание курирана дигитална изложба {_vr_cnt} картини Ерик Сати 4 глави пълноекранна разходка','xe':f'Viewing Room curated digital exhibition {_vr_cnt} paintings Erik Satie 4 chapters fullscreen tour','k':'c'})
 _search_full={}
 _search_lite=[]
 for _se in search:
@@ -1870,6 +2065,7 @@ _llms=f"""# Vulko Gaydarov Archive (vulkogaydarov.art)
 ## Canonical Pages
 - Home (BG/EN): {SITE}/ | {SITE}/en/
 - Gallery (BG/EN): {SITE}/kartini/ | {SITE}/en/paintings/
+- Viewing Room (curated exhibition, BG/EN): {SITE}/zala/ | {SITE}/en/viewing-room/
 - 90th Anniversary (27.01.2027): {SITE}/yubiley-2027/ | {SITE}/en/90th-anniversary/
 - Press Kit (printable PDF): {SITE}/yubiley-2027/press-kit/ | {SITE}/en/90th-anniversary/press-kit/
 - Places Map (BG/EN): {SITE}/mesta/ | {SITE}/en/places/

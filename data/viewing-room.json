@@ -1,0 +1,174 @@
+{
+  "og_img": "/img/og/hero-9892.jpg",
+  "default_pace": 12,
+  "paces": [8, 12, 18],
+  "chapters": [
+    {
+      "id": "rhodope-light",
+      "num": "I",
+      "title": {
+        "bg": "Светлината на Родопите",
+        "en": "Light of the Rhodopes"
+      },
+      "subtitle": {
+        "bg": "Пролетни хълмове, бистро планинско небе и живата светлина над родопските долини.",
+        "en": "Spring hills, clear mountain skies, and living light across the Rhodope valleys."
+      },
+      "audio": {
+        "file": "vr-ch1-bach-bourree.mp3",
+        "credit": {
+          "bg": "Й. С. Бах — Bourrée and Double (китара: Michael Laucke, обществено достояние, Wikimedia Commons)",
+          "en": "J. S. Bach — Bourrée and Double (guitar: Michael Laucke, Public Domain, Wikimedia Commons)"
+        }
+      },
+      "quote": {
+        "source_id": "rb-smolyan-46",
+        "author": {
+          "bg": "проф. д-р Атанас Божков",
+          "en": "Prof. Dr Atanas Bozhkov"
+        },
+        "year": "1988",
+        "text": {
+          "bg": "Неговите любими изгледи от Родопите, където той е роден и израснал, са озарени както от деликатните преливания на избистрените тонове, така и от разумен възторг.",
+          "en": "His beloved views of the Rhodopes, where he was born and grew up, are lit both by the delicate transitions of clarified tones and by reasoned rapture."
+        }
+      },
+      "works": [
+        { "id": "p9892", "camera": "pan-lr", "focus": [0.36, 0.56] },
+        { "id": "p9044", "camera": "deep-reveal", "focus": [0.48, 0.54] },
+        { "id": "p9156", "camera": "slow-push", "focus": [0.50, 0.50], "zoom": 1.22 },
+        { "id": "p0017", "camera": "pan-rl", "focus": [0.46, 0.66] },
+        { "id": "p9387", "camera": "diagonal-drift", "focus": [0.55, 0.48] },
+        { "id": "p9274", "camera": "deep-reveal", "focus": [0.45, 0.36] },
+        { "id": "p9248", "camera": "pan-lr", "focus": [0.50, 0.45] },
+        { "id": "p9247", "camera": "slow-push", "focus": [0.35, 0.64] },
+        { "id": "p9139", "camera": "diagonal-drift", "focus": [0.42, 0.48] }
+      ]
+    },
+    {
+      "id": "golden-autumn",
+      "num": "II",
+      "title": {
+        "bg": "Златна есен",
+        "en": "Golden Autumn"
+      },
+      "subtitle": {
+        "bg": "Пламтящи охри, червени гори и топли есенни залези по родопските склонове.",
+        "en": "Glowing ochres, crimson forests, and warm autumn sunsets across the Rhodope slopes."
+      },
+      "audio": {
+        "file": "vr-ch2-granados-andaluza.mp3",
+        "credit": {
+          "bg": "Енрике Гранадос — Spanish Dance No. 5 „Andaluza“ (китара: Sharon Isbin, обществено достояние, Wikimedia Commons)",
+          "en": "Enrique Granados — Spanish Dance No. 5 “Andaluza” (guitar: Sharon Isbin, Public Domain, Wikimedia Commons)"
+        }
+      },
+      "quote": {
+        "source_id": "fam-2008-katalog-tekstove",
+        "author": {
+          "bg": "акад. Светлин Русев",
+          "en": "Acad. Svetlin Rusev"
+        },
+        "year": "1998",
+        "text": {
+          "bg": "Нежна и сурова, сребристосива, огненочервена или наситена и дълбока като нощта, тази живопис, преди да стане картина, е носена с много любов и обич в душата на художника.",
+          "en": "Tender and severe, silvery-grey, fiery-red or saturated and deep like the night, this art of painting, before becoming a picture, was carried with much love and affection in the artist’s soul."
+        }
+      },
+      "works": [
+        { "id": "p9890", "camera": "deep-reveal", "focus": [0.56, 0.46] },
+        { "id": "p9019", "camera": "diagonal-drift", "focus": [0.58, 0.47] },
+        { "id": "p9007", "camera": "slow-push", "focus": [0.48, 0.46] },
+        { "id": "p9891", "camera": "deep-reveal", "focus": [0.40, 0.56] },
+        { "id": "p9619", "camera": "pan-lr", "focus": [0.42, 0.68] },
+        { "id": "p9310", "camera": "slow-push", "focus": [0.52, 0.48] },
+        { "id": "p9386", "camera": "pan-rl", "focus": [0.54, 0.50] },
+        { "id": "p0005", "camera": "deep-reveal", "focus": [0.46, 0.68] },
+        { "id": "p9304", "camera": "diagonal-drift", "focus": [0.52, 0.52] },
+        { "id": "p9459", "camera": "slow-push", "focus": [0.50, 0.55] }
+      ]
+    },
+    {
+      "id": "watercolour-states",
+      "num": "III",
+      "title": {
+        "bg": "Акварелни състояния",
+        "en": "Watercolour Moods"
+      },
+      "subtitle": {
+        "bg": "Ефирни разливания на цвета, светлина върху хартията и мимолетни лирични настроения.",
+        "en": "Luminous washes of colour, light across paper, and intimate lyrical moods."
+      },
+      "audio": {
+        "file": "vr-ch3-tarrega-alhambra.mp3",
+        "credit": {
+          "bg": "Франсиско Тарега — Recuerdos de la Alhambra (китара: Carlo Alberto Boni, CC BY-SA 3.0, Wikimedia Commons)",
+          "en": "Francisco Tárrega — Recuerdos de la Alhambra (guitar: Carlo Alberto Boni, CC BY-SA 3.0, Wikimedia Commons)"
+        }
+      },
+      "quote": {
+        "source_id": "fam-1986-akvarel-dobrev",
+        "author": {
+          "bg": "д-р Марин Добрев",
+          "en": "Dr Marin Dobrev"
+        },
+        "year": "1986",
+        "text": {
+          "bg": "Десетките пейзажи на Вълко Гайдаров са като сонети на влюбения. Те се леят с лекотата на обичащия, който е останал сляп за стотици условности и правила, творящ по законите на своите чувства.",
+          "en": "Dozens of Vulko Gaydarov’s landscapes are like sonnets of a lover. They flow with the lightness of one in love, who has remained blind to hundreds of conventions and rules, creating by the laws of his feelings."
+        }
+      },
+      "works": [
+        { "id": "p0051", "camera": "pan-lr", "focus": [0.68, 0.68] },
+        { "id": "p9140", "camera": "slow-push", "focus": [0.50, 0.50], "zoom": 1.22 },
+        { "id": "p9525", "camera": "diagonal-drift", "focus": [0.50, 0.52] },
+        { "id": "p9538", "camera": "deep-reveal", "focus": [0.54, 0.72] },
+        { "id": "p9540", "camera": "pan-rl", "focus": [0.48, 0.50] },
+        { "id": "p9463", "camera": "diagonal-drift", "focus": [0.46, 0.48] },
+        { "id": "p9144", "camera": "slow-push", "focus": [0.50, 0.50], "zoom": 1.22 }
+      ]
+    },
+    {
+      "id": "stone-and-stillness",
+      "num": "IV",
+      "title": {
+        "bg": "Камък, село и тишина",
+        "en": "Stone, Village and Stillness"
+      },
+      "subtitle": {
+        "bg": "Старинни родопски къщи, калдъръмени улички, утринна мъгла и зимно безмълвие.",
+        "en": "Old Rhodope stone houses, cobblestone lanes, morning mist, and winter silence."
+      },
+      "audio": {
+        "file": "vr-ch4-satie-gymnopedie3.mp3",
+        "credit": {
+          "bg": "Ерик Сати — Gymnopédie No. 3 (китара: Michael Laucke, обществено достояние, Wikimedia Commons)",
+          "en": "Erik Satie — Gymnopédie No. 3 (guitar: Michael Laucke, Public Domain, Wikimedia Commons)"
+        }
+      },
+      "quote": {
+        "source_id": "fam-1997-diplyana-zhivopis",
+        "author": {
+          "bg": "Димитър Грозданов",
+          "en": "Dimitar Grozdanov"
+        },
+        "year": "1997",
+        "text": {
+          "bg": "Вълко Гайдаров е от редкия днес тип художници, които инстинктивно и съзнателно, с чувство и разум изразяват в картините си поезията на натурата.",
+          "en": "Vulko Gaydarov belongs to a type of artist, rare today, who instinctively and consciously, with feeling and reason, expresses the poetry of nature in his paintings."
+        }
+      },
+      "works": [
+        { "id": "p9130", "camera": "deep-reveal", "focus": [0.34, 0.56] },
+        { "id": "p9893", "camera": "diagonal-drift", "focus": [0.58, 0.66] },
+        { "id": "p9146", "camera": "slow-push", "focus": [0.50, 0.48] },
+        { "id": "p9408", "camera": "deep-reveal", "focus": [0.46, 0.52] },
+        { "id": "p9671", "camera": "diagonal-drift", "focus": [0.44, 0.62] },
+        { "id": "p9109", "camera": "deep-reveal", "focus": [0.50, 0.50] },
+        { "id": "p9894", "camera": "diagonal-drift", "focus": [0.52, 0.46] },
+        { "id": "p0022", "camera": "slow-push", "focus": [0.50, 0.50], "zoom": 1.22 },
+        { "id": "p0356", "camera": "deep-reveal", "focus": [0.50, 0.52] }
+      ]
+    }
+  ]
+}
