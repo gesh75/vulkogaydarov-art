@@ -492,8 +492,8 @@ YT_URL='https://www.youtube.com/channel/UCYi4FE1b-arrIQo_4w691Nw'
 WD_URL='https://www.wikidata.org/wiki/Q141796012'
 COPY='© Архив „Вълко Гайдаров“'
 SOCIAL=f'<p class="social"><a href="{FB_URL}" rel="noopener" target="_blank">Facebook</a> · <a href="{IG_URL}" rel="noopener" target="_blank">Instagram</a></p>'
-NAV=[('/kartini/','Картини'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
-ARCH_NAV=[('/zala/','Зала за съзерцание'),('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
+NAV=[('/kartini/','Картини'),('/zala/','Виртуална зала'),('/kartini/galeriya-smolyan/','Галерия Смолян'),('/biografiya/','Биография'),('/izlozhbi/','Изложби'),('/presa/','Преса')]
+ARCH_NAV=[('/yubiley-2027/','Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко'),('/printove/','Музейни принтове'),('/podkrepi/','Подкрепи архива'),('/za-arhiva/','За архива'),('/kontakt/','Контакт и принос')]
 ARCH_GROUPS=[
     ('Изследвания и история',[('/yubiley-2027/','90 години · Юбилей 2027'),('/mesta/','Местата на Вълко'),('/hronologia/','Хронология'),('/kritici/','Критици'),('/filmi/','Филми'),('/galeriya-smolyan/','История на ХГ – Смолян'),('/otlichiya/','Отличия'),('/arhivni-snimki/','Архивни снимки'),('/kolekciya/','От колекцията на Вълко')]),
     ('Принтове и партньори',[('/printove/','Музейни принтове')]),
@@ -544,8 +544,7 @@ def shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',robots=None,e
     act=active or path
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if (act.startswith(h) and not any(act.startswith(h2) and len(h2)>len(h) for h2,_ in NAV)) else ""}>{t}</a>' for h,t in NAV)
     arch_on=any(act.startswith(h) for h in ARCH_PATHS)
-    feat_sub=f'<a href="/zala/" role="menuitem" class="nav-feat{" on" if act.startswith("/zala/") else ""}">&#10022; Зала за съзерцание</a>'
-    sub=feat_sub+''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in glinks) for gl,glinks in ARCH_GROUPS)
+    sub=''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{h}" role="menuitem"{" class=on" if act.startswith(h) else ""}>{t}</a>' for h,t in glinks) for gl,glinks in ARCH_GROUPS)
     _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Архив ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">ЧЕРНОВА · предварителен преглед · не е публикуван</div>' if PREVIEW else ''
@@ -991,14 +990,15 @@ partners_strip_bg=('<aside class="partners-strip" aria-label="Архивни м�
     '<a href="https://librarysm.com/" target="_blank" rel="noopener">Регионална библиотека „Николай Вранчев“ – Смолян&nbsp;↗</a>'
     '<a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Държавен архив – Смолян&nbsp;↗</a>'
     '</div></aside>')
-_vr_thumbs_bg=''.join(f'<img src="{ai(art_by_id[w],480)}" width="{art_by_id[w]["w"]}" height="{art_by_id[w]["h"]}" alt="" loading="lazy" decoding="async" draggable="false">' for w in ('p9892','p9890','p0356') if w in art_by_id)
+_vr_pv=art_by_id.get('p9892') or art_by_id.get('p9890')
+_vr_pv_img=(f'<img src="{ai(_vr_pv,1000)}" srcset="{ai(_vr_pv,480)} 480w,{ai(_vr_pv,1000)} 1000w" sizes="(max-width:780px) 100vw,440px" width="{_vr_pv["w"]}" height="{_vr_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">' if _vr_pv else '')
 _vr_cnt=sum(len([(_w['id'] if isinstance(_w,dict) else _w) for _w in (c.get('works') or c.get('work_ids') or []) if (_w['id'] if isinstance(_w,dict) else _w) in art_by_id]) for c in (VR.get('chapters') or []))
 vr_banner_bg=(f'<aside class="vr-banner" aria-label="Зала за съзерцание">'
-    f'<div class="vr-banner-thumbs">{_vr_thumbs_bg}</div>'
+    f'<a class="vr-banner-media" href="/zala/" tabindex="-1" aria-hidden="true">{_vr_pv_img}</a>'
     f'<div class="vr-banner-body"><span class="kick">Курирана изложба · 4 глави · {_vr_cnt} картини</span>'
     f'<h2>Зала за съзерцание</h2>'
-    f'<p>Тиха пълноекранна разходка с режисирана камера, архивни цитати от критиката и класическа китара.</p>'
-    f'<a class="btn" href="/zala/">Влез в Залата за съзерцание →</a></div></aside>')
+    f'<p>Тиха пълноекранна разходка с режисирана камера, архивни цитати от критиката и четири класически китарни пиеси.</p>'
+    f'<a class="btn vr-banner-btn" href="/zala/">Влез в Залата за съзерцание →</a></div></aside>')
 feat=[byid['rb-smolyan-'+n] for n in('1','19','39','96','114','120')]
 body=(themes_bg+vr_banner_bg+jub_bar+artist_quote_html('bg')
  +f'<div class="sec-head"><h2>Избрани картини</h2><p class="more"><a href="/kartini/">Всички {NP} картини →</a></p></div><div class="grid">{"".join(fig(a,uniform_badge=True) for a in curated_art)}</div>'

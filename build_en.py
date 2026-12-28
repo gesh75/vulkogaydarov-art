@@ -121,8 +121,8 @@ for _i in items:
         PAIR[f"/presa/{_i['id']}/"]=f"/en/press/{_i['id']}/";EN_PRESS_IDS.add(_i['id'])
 EN2BG={v:k for k,v in PAIR.items()}
 
-NAV_EN=[('/en/paintings/','Paintings'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
-ARCH_NAV_EN=[('/en/viewing-room/','Viewing Room'),('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About the Archive'),('/en/contact/','Contact & Contribute')]
+NAV_EN=[('/en/paintings/','Paintings'),('/en/viewing-room/','Viewing Room'),('/en/paintings/smolyan-gallery/','Smolyan Gallery'),('/en/biography/','Biography'),('/en/exhibitions/','Exhibitions'),('/en/press/','Press')]
+ARCH_NAV_EN=[('/en/90th-anniversary/','90th Anniversary 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection'),('/en/prints/','Museum Prints'),('/en/support/','Support the Archive'),('/en/about/','About the Archive'),('/en/contact/','Contact & Contribute')]
 ARCH_GROUPS_EN=[
     ('Research & History',[('/en/90th-anniversary/','90th Anniversary · 2027'),('/en/places/','Places Map'),('/en/timeline/','Timeline'),('/en/critics/','Critics'),('/en/films/','Films'),('/en/smolyan-gallery/','Smolyan Gallery History'),('/en/awards/','Awards'),('/en/archive-photos/','Archive photos'),('/en/collection/','From Vulko’s Collection')]),
     ('Prints & Partners',[('/en/prints/','Museum Prints')]),
@@ -156,8 +156,7 @@ def en_shell(path,title,desc,body,og='/img/og/home.jpg',ld=(),hero='',active=Non
     h=head(title,desc,path,og,ld,robots,extra=alt,lang='en')
     nav=''.join(f'<a href="{u}"{" class=on aria-current=page" if (act.startswith(u) and not any(act.startswith(u2) and len(u2)>len(u) for u2,_ in NAV_EN)) else ""}>{t}</a>' for u,t in NAV_EN)
     arch_on=any(act.startswith(u) for u in ARCH_PATHS_EN)
-    feat_sub=f'<a href="/en/viewing-room/" role="menuitem" class="nav-feat{" on" if act.startswith("/en/viewing-room/") else ""}">&#10022; Viewing Room</a>'
-    sub=feat_sub+''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in glinks) for gl,glinks in ARCH_GROUPS_EN)
+    sub=''.join(f'<span class="nav-grp" role="presentation">{gl}</span>'+''.join(f'<a href="{u}" role="menuitem"{" class=on" if act.startswith(u) else ""}>{t}</a>' for u,t in glinks) for gl,glinks in ARCH_GROUPS_EN)
     _arch_st=' style="color:var(--accent)"' if (arch_on and 'dark-page' not in bodyclass) else ''
     nav+=f'<div class="nav-drop"><button type="button" class="nav-more" aria-expanded="false" aria-haspopup="true"{_arch_st}>Archive ▾</button><div class="nav-sub" role="menu">{sub}</div></div>'
     banner='<div class="draft">DRAFT · preview · not published</div>' if PREVIEW else ''
@@ -249,11 +248,11 @@ partners_strip_en=('<aside class="partners-strip" aria-label="Archival materials
     '<a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">State Archives – Smolyan&nbsp;↗</a>'
     '</div></aside>')
 vr_banner_en=(f'<aside class="vr-banner" aria-label="Viewing Room">'
-    f'<div class="vr-banner-thumbs">{_vr_thumbs_bg}</div>'
-    f'<div class="vr-banner-body"><span class="kick">Curated Exhibition · 4 Chapters · {_vr_cnt} Paintings</span>'
+    f'<a class="vr-banner-media" href="/en/viewing-room/" tabindex="-1" aria-hidden="true">{_vr_pv_img}</a>'
+    f'<div class="vr-banner-body"><span class="kick">Curated Exhibition · 4 Chapters · {_vr_cnt} Works</span>'
     f'<h2>Viewing Room</h2>'
-    f'<p>A quiet full-screen tour with directed camera motion, verified critical notes, and classical guitar music.</p>'
-    f'<a class="btn" href="/en/viewing-room/">Enter the Viewing Room →</a></div></aside>')
+    f'<p>A quiet full-screen tour with directed camera motion, archival quotes from art critics, and four classical guitar pieces.</p>'
+    f'<a class="btn vr-banner-btn" href="/en/viewing-room/">Enter the Viewing Room →</a></div></aside>')
 body=(themes_en+vr_banner_en+jub_bar_en+artist_quote_html('en')
  +f'<div class="sec-head"><h2>Selected Paintings</h2><p class="more"><a href="/en/paintings/">All {NP} paintings →</a></p></div><div class="grid">{"".join(fig_en(a,uniform_badge=True) for a in curated_art)}</div>'
  +f'<div class="sec-head"><h2>Selected Press</h2><p class="more"><a href="/en/press/">All {len(items)} items →</a></p></div><div class="cards featured">'+''.join(card_en(byid['rb-smolyan-'+n]) for n in('1','19','39','96','114','120'))+'</div>'

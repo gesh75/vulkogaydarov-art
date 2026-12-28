@@ -10,10 +10,10 @@ a{color:inherit}
 .draft{background:var(--accent);color:#fff;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:5px}
 
 /* ===== Sticky single-row museum header & drawer ===== */
-.top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;gap:20px;align-items:center;padding:12px 32px;background:rgba(252,251,249,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;gap:18px;align-items:center;padding:12px 28px;background:rgba(252,251,249,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
 .brand{font:600 23px/1.1 "Cormorant Garamond",Georgia,serif;text-decoration:none;white-space:nowrap;flex-shrink:0}
 .brand span{color:var(--muted);font-size:16px;margin-left:6px;font-weight:500}
-nav#site-nav{display:flex;align-items:center;gap:22px;margin-left:auto;font:500 13.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+nav#site-nav{display:flex;align-items:center;gap:18px;margin-left:auto;font:500 13px Inter,sans-serif;letter-spacing:.035em;text-transform:uppercase}
 nav#site-nav>a,.nav-more{text-decoration:none;color:var(--muted);padding:6px 0;white-space:nowrap;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 nav#site-nav>a.on,nav#site-nav>a:hover,.nav-more:hover,.nav-more[aria-expanded="true"]{color:var(--accent)}
 nav#site-nav>a.on{border-bottom:2px solid var(--accent)}
@@ -571,8 +571,8 @@ footer b{font-weight:600}
 .dark-page .ft-copy{border-color:#343E47}
 
 /* ===== Responsive ===== */
-@media(max-width:1120px){.top{padding:12px 20px;gap:14px}nav#site-nav{gap:15px}}
-@media(max-width:960px){
+@media(max-width:1200px){.top{padding:12px 18px;gap:12px}.brand{font-size:21px}.brand span{font-size:14.5px}nav#site-nav{gap:13px;font-size:12.5px;letter-spacing:.03em}}
+@media(max-width:1040px){
   .top{padding:10px 16px;gap:8px;min-height:56px}
   .top-acts{margin-left:auto}
   .menu-btn{display:inline-flex}
@@ -586,6 +586,8 @@ footer b{font-weight:600}
   .dark-page .nav-sub{background:transparent;border-color:var(--glow)}
   .nav-sub a{padding:5.5px 4px;font-size:13.5px}
   .nav-grp{padding:6px 4px 2px;margin-top:4px}
+}
+@media(max-width:960px){
   .wall-hero{padding:32px 18px 42px;min-height:0}
   .wall-hero .wrap{grid-template-columns:1fr;gap:28px}
   main{padding:24px 16px 50px}
@@ -679,21 +681,22 @@ body.has-cb{padding-bottom:112px}
 .text.prose code{overflow-wrap:anywhere}
 
 /* ===== Viewing Room („Зала за съзерцание“ / “Viewing Room”) ===== */
-.nav-sub a.nav-feat{background:var(--hero-bg);color:var(--accent);font-weight:600;border-bottom:1px solid var(--line);padding:7px 15px}
-.nav-sub a.nav-feat:hover,.nav-sub a.nav-feat:focus-visible,.nav-sub a.nav-feat.on{background:#DFE9EE;color:var(--accent)}
-
 .gal-vr-link{margin:0 0 8px;font:500 13.5px/1.4 Inter,sans-serif;color:var(--muted)}
 .gal-vr-link a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(35,83,117,.35);font-weight:600}
 .gal-vr-link a:hover{border-bottom-color:var(--accent)}
 
-.vr-banner{display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#EEF3F5 0%,#FFFFFF 58%,#FBF8F3 100%);border:1px solid var(--line);border-left:3px solid var(--accent);padding:20px 24px;margin:28px 0 8px;border-radius:2px}
-.vr-banner-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.vr-banner-thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--hero-bg);border:1px solid var(--line);box-shadow:0 6px 16px rgba(28,37,44,.10)}
-.vr-banner-body .kick{display:block;margin-bottom:4px}
-.vr-banner-body h2{margin:0 0 6px;font-size:29px;font-weight:500;line-height:1.15;color:var(--ink)}
-.vr-banner-body p{margin:0 0 12px;font-size:16px;line-height:1.5;color:#3A4953;max-width:60ch}
-.vr-banner-body .btn{margin:0}
-@media(max-width:780px){.vr-banner{grid-template-columns:1fr;gap:16px;padding:18px}.vr-banner-thumbs{max-width:340px}}
+.vr-banner{display:grid;grid-template-columns:minmax(260px,430px) 1fr;gap:30px;align-items:center;background:radial-gradient(ellipse 70% 85% at 24% 50%,rgba(139,193,232,.14) 0%,rgba(35,83,117,.08) 38%,rgba(20,23,26,0) 72%),#14171A;border:1px solid #262E35;padding:26px 30px;margin:30px 0 12px;border-radius:3px;color:#F7F9FB;box-shadow:0 20px 48px rgba(20,23,26,.18)}
+.vr-banner :focus-visible{outline-color:var(--glow)}
+.vr-banner-media{display:block;overflow:hidden;border-radius:2px;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 44px rgba(0,0,0,.55);background:#0E1114;line-height:0}
+.vr-banner-media img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;display:block;transition:transform .45s ease}
+.vr-banner-media:hover img{transform:scale(1.03)}
+.vr-banner-body{min-width:0}
+.vr-banner-body .kick{display:block;margin-bottom:6px;color:var(--glow)}
+.vr-banner-body h2{margin:0 0 10px;font-size:clamp(28px,3.2vw,36px);font-weight:500;line-height:1.12;color:#F7F9FB}
+.vr-banner-body p{margin:0 0 18px;font-size:16.5px;line-height:1.55;color:#CFD9E0;max-width:54ch}
+.vr-banner-btn{margin:0;background:#FCFBF9;color:#14171A;border:1px solid #FCFBF9;font-weight:600;transition:background .15s,border-color .15s,transform .15s}
+.vr-banner-btn:hover{background:#E8F1F6;border-color:#E8F1F6;filter:none;transform:translateY(-1px)}
+@media(max-width:780px){.vr-banner{grid-template-columns:1fr;gap:18px;padding:20px 18px}.vr-banner-media img{aspect-ratio:16/10}}
 
 body.vr-open{overflow:hidden}
 .vr-hero-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
