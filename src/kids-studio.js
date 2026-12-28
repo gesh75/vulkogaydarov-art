@@ -10,6 +10,7 @@ var en=(lang==='en');
 var picker=document.getElementById('ks-picker');
 var studio=document.getElementById('ks-studio');
 var countEl=document.getElementById('ks-count');
+var stageArea=document.getElementById('ks-stage-area');
 var stageWrap=document.getElementById('ks-canvas-wrap');
 var paintC=document.getElementById('ks-paint');
 var strokeC=document.getElementById('ks-stroke');
@@ -20,11 +21,16 @@ var promptEl=document.getElementById('ks-st-prompt');
 var catLinkEl=document.getElementById('ks-st-cat');
 var origPanel=document.getElementById('ks-orig-panel');
 var origBtn=document.getElementById('ks-orig-btn');
+var origImgWrap=document.getElementById('ks-orig-img-wrap');
 var origImg=document.getElementById('ks-orig-img');
+var origDot=document.getElementById('ks-orig-dot');
 var origTitle=document.getElementById('ks-orig-title');
 var origMeta=document.getElementById('ks-orig-meta');
 var origLink=document.getElementById('ks-orig-link');
 var origClose=document.getElementById('ks-orig-close');
+var pickOrigBtn=document.getElementById('ks-pick-orig');
+var pickHint=document.getElementById('ks-pick-hint');
+var compassWrap=document.getElementById('ks-compass-swatches');
 var undoBtn=document.getElementById('ks-undo');
 var redoBtn=document.getElementById('ks-redo');
 var clearBtn=document.getElementById('ks-clear');
@@ -95,7 +101,14 @@ var state={
   drawing:false,
   pts:[],
   activePtr:null,
-  loadSeq:0
+  loadSeq:0,
+  origOpen:true,
+  pickingOrig:false,
+  origSeq:0,
+  origSampleCtx:null,
+  origSampleW:0,
+  origSampleH:0,
+  dotTimer:null
 };
 
 var MAX_UNDO=25;
@@ -170,12 +183,18 @@ function setSize(sz){
   });
 }
 
+function rgbToHex(r,g,b){
+  function h2(v){var s=Math.max(0,Math.min(255,Math.round(v))).toString(16);return s.length<2?'0'+s:s;}
+  return '#'+h2(r)+h2(g)+h2(b);
+}
+
 function setColor(hex,name){
   state.color=hex;
   if(name)state.colorName=name;
   if(colorLabel)colorLabel.textContent=state.colorName||hex;
   var norm=hex.toLowerCase();
-  swatches.forEach(function(s){
+  var allSw=swatches.concat(compassWrap?Array.prototype.slice.call(compassWrap.querySelectorAll('.ks-swatch')):[]);
+  allSw.forEach(function(s){
     var on=(s.getAttribute('data-ks-color')||'').toLowerCase()===norm;
     s.classList.toggle('on',on);
     s.setAttribute('aria-pressed',on?'true':'false');
@@ -186,6 +205,165 @@ function setColor(hex,name){
   if(state.tool==='eraser'){
     setTool(state.prevPaintTool||'bucket');
   }
+}
+
+function setPickingOrig(on){
+  state.pickingOrig=!!on;
+  if(pickOrigBtn){
+    pickOrigBtn.classList.toggle('on',state.pickingOrig);
+    pickOrigBtn.setAttribute('aria-pressed',state.pickingOrig?'true':'false');
+  }
+  if(origImgWrap)origImgWrap.classList.toggle('is-picking',state.pickingOrig);
+  if(pickHint)pickHint.hidden=!state.pickingOrig;
+}
+
+function setOrigVisible(show){
+  state.origOpen=!!show;
+  if(origPanel)origPanel.hidden=!state.origOpen;
+  if(stageArea)stageArea.classList.toggle('orig-collapsed',!state.origOpen);
+  if(origBtn){
+    origBtn.classList.toggle('on',state.origOpen);
+    origBtn.setAttribute('aria-expanded',state.origOpen?'true':'false');
+    origBtn.textContent=state.origOpen?(en?'Hide original':'Сгъни оригинала'):(en?'Show original':'Покажи оригинала');
+  }
+  if(!state.origOpen)setPickingOrig(false);
+}
+
+function extractCompassColors(ctx,w,h){
+  var x0=Math.floor(w*0.06),y0=Math.floor(h*0.06);
+  var bw=Math.max(1,Math.floor(w*0.88)),bh=Math.max(1,Math.floor(h*0.88));
+  var data=ctx.getImageData(x0,y0,bw,bh).data;
+  var buckets={};
+  var i,r,g,b,mx,mn,sat,key,bk;
+  for(i=0;i<data.length;i+=4){
+    r=data[i];g=data[i+1];b=data[i+2];
+    mx=Math.max(r,g,b);mn=Math.min(r,g,b);
+    if(mx<26||mn>242)continue;
+    key=((r>>4)<<8)|((g>>4)<<4)|(b>>4);
+    bk=buckets[key];
+    if(!bk){bk={n:0,rs:0,gs:0,bs:0,sat:0};buckets[key]=bk;}
+    sat=mx>0?(mx-mn)/mx:0;
+    bk.n++;bk.rs+=r;bk.gs+=g;bk.bs+=b;bk.sat+=sat;
+  }
+  var list=[];
+  Object.keys(buckets).forEach(function(k){
+    var item=buckets[k];
+    if(item.n<4)return;
+    var avgSat=item.sat/item.n;
+    list.push({
+      r:item.rs/item.n,
+      g:item.gs/item.n,
+      b:item.bs/item.n,
+      score:item.n*(1+1.8*avgSat)
+    });
+  });
+  list.sort(function(a,b){return b.score-a.score;});
+  var picked=[];
+  function distSq(a,c){
+    var dr=a.r-c.r,dg=a.g-c.g,db=a.b-c.b;
+    return dr*dr+dg*dg+db*db;
+  }
+  [58*58,36*36,0].forEach(function(minD){
+    for(var j=0;j<list.length && picked.length<4;j++){
+      var cand=list[j],ok=true;
+      for(var m=0;m<picked.length;m++){
+        if(distSq(cand,picked[m])<minD){ok=false;break;}
+      }
+      if(ok)picked.push(cand);
+    }
+  });
+  return picked.map(function(c){return rgbToHex(c.r,c.g,c.b);});
+}
+
+function renderCompass(hexes){
+  if(!compassWrap)return;
+  while(compassWrap.firstChild)compassWrap.removeChild(compassWrap.firstChild);
+  hexes.forEach(function(hex,idx){
+    var btn=document.createElement('button');
+    var lbl=(en?'Original colour ':'Цвят от оригинала ')+(idx+1);
+    btn.type='button';
+    btn.className='ks-swatch ks-compass-sw';
+    btn.setAttribute('data-ks-color',hex);
+    btn.setAttribute('aria-label',lbl+' ('+hex+')');
+    btn.setAttribute('title',lbl+' ('+hex+')');
+    btn.setAttribute('aria-pressed',hex.toLowerCase()===state.color.toLowerCase()?'true':'false');
+    btn.style.background=hex;
+    if(hex.toLowerCase()===state.color.toLowerCase())btn.classList.add('on');
+    btn.addEventListener('click',function(){setColor(hex,lbl);});
+    compassWrap.appendChild(btn);
+  });
+}
+
+function analyzeOriginal(url){
+  var seq=++state.origSeq;
+  state.origSampleCtx=null;
+  state.origSampleW=0;
+  state.origSampleH=0;
+  if(!url)return;
+  var im=new Image();
+  im.crossOrigin='anonymous';
+  im.onload=function(){
+    if(seq!==state.origSeq)return;
+    var nw=im.naturalWidth||im.width,nh=im.naturalHeight||im.height;
+    if(!nw||!nh)return;
+    var sc=Math.min(1,160/Math.max(nw,nh));
+    var sw=Math.max(8,Math.round(nw*sc)),sh=Math.max(8,Math.round(nh*sc));
+    var off=document.createElement('canvas');
+    off.width=sw;off.height=sh;
+    var ctx=off.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(im,0,0,sw,sh);
+    state.origSampleCtx=ctx;
+    state.origSampleW=sw;
+    state.origSampleH=sh;
+    try{
+      renderCompass(extractCompassColors(ctx,sw,sh));
+    }catch(_e){}
+  };
+  im.src=url;
+}
+
+function sampleOriginalAt(ev){
+  if(!state.pickingOrig||!origImg||!state.origSampleCtx)return;
+  ev.preventDefault();
+  var rect=origImg.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  var fx=(ev.clientX-rect.left)/rect.width;
+  var fy=(ev.clientY-rect.top)/rect.height;
+  if(fx<0)fx=0;if(fx>1)fx=1;
+  if(fy<0)fy=0;if(fy>1)fy=1;
+  var sx=fx,sy=fy;
+  var cs=window.getComputedStyle?window.getComputedStyle(origImg):null;
+  if(cs&&cs.objectFit==='cover'&&state.origSampleW&&state.origSampleH){
+    var natR=state.origSampleW/state.origSampleH;
+    var renR=rect.width/rect.height;
+    if(renR>natR){
+      var visH=natR/renR;
+      sy=(1-visH)*0.5+fy*visH;
+    }else if(renR<natR){
+      var visW=renR/natR;
+      sx=(1-visW)*0.5+fx*visW;
+    }
+  }
+  var cx=Math.max(0,Math.min(state.origSampleW-1,Math.floor(sx*state.origSampleW)));
+  var cy=Math.max(0,Math.min(state.origSampleH-1,Math.floor(sy*state.origSampleH)));
+  var x0=Math.max(0,cx-1),y0=Math.max(0,cy-1);
+  var bw=Math.min(state.origSampleW-x0,3),bh=Math.min(state.origSampleH-y0,3);
+  try{
+    var d=state.origSampleCtx.getImageData(x0,y0,bw,bh).data;
+    var rs=0,gs=0,bs=0,cnt=bw*bh;
+    for(var i=0;i<d.length;i+=4){rs+=d[i];gs+=d[i+1];bs+=d[i+2];}
+    var hex=rgbToHex(rs/cnt,gs/cnt,bs/cnt);
+    setColor(hex,en?'From original':'От оригинала');
+    if(origDot){
+      origDot.style.left=(fx*100).toFixed(1)+'%';
+      origDot.style.top=(fy*100).toFixed(1)+'%';
+      origDot.style.background=hex;
+      origDot.hidden=false;
+      if(state.dotTimer)clearTimeout(state.dotTimer);
+      state.dotTimer=setTimeout(function(){origDot.hidden=true;},900);
+    }
+  }catch(_e){}
+  setPickingOrig(false);
 }
 
 function getBrushPx(){
@@ -581,11 +759,15 @@ function openWork(id){
     catLinkEl.href=w.url;
     catLinkEl.textContent=(en?'Catalogue ':'Каталог ')+w.catNo+' →';
   }
-  if(origImg)origImg.src=w.orig||w.thumb;
+  var origSrc=w.orig||w.thumb;
+  if(origImg)origImg.src=origSrc;
   if(origImg)origImg.alt=w.title;
   if(origTitle)origTitle.textContent=w.title;
   if(origMeta)origMeta.textContent=(w.tech?w.tech+' · ':'')+w.catNo;
   if(origLink)origLink.href=w.url;
+  setPickingOrig(false);
+  setOrigVisible(true);
+  analyzeOriginal(w.thumb||origSrc);
   if(loadingEl)loadingEl.hidden=false;
 
   var img=new Image();
@@ -793,18 +975,21 @@ if(clearNo){
 }
 if(origBtn&&origPanel){
   origBtn.addEventListener('click',function(){
-    var show=origPanel.hidden;
-    origPanel.hidden=!show;
-    origBtn.setAttribute('aria-expanded',show?'true':'false');
-    origBtn.classList.toggle('on',show);
+    setOrigVisible(!state.origOpen);
   });
 }
-if(origClose&&origPanel&&origBtn){
+if(origClose&&origPanel){
   origClose.addEventListener('click',function(){
-    origPanel.hidden=true;
-    origBtn.setAttribute('aria-expanded','false');
-    origBtn.classList.remove('on');
+    setOrigVisible(false);
   });
+}
+if(pickOrigBtn){
+  pickOrigBtn.addEventListener('click',function(){
+    setPickingOrig(!state.pickingOrig);
+  });
+}
+if(origImg){
+  origImg.addEventListener('click',sampleOriginalAt);
 }
 if(saveBtn)saveBtn.addEventListener('click',savePng);
 if(printBtn)printBtn.addEventListener('click',function(){if(state.active)printWork(state.active.id);});
@@ -835,6 +1020,7 @@ document.addEventListener('keydown',function(ev){
 
 setTool('bucket');
 setSize('m');
+setOrigVisible(true);
 setColor('#235375',en?'Rhodope Blue':'Родопско синьо');
 updateUndoRedoUI();
 })();

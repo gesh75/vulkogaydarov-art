@@ -4,11 +4,17 @@
 
 - **Launch Build & Deploy (Mac)**:
   ```bash
-  cd /Users/georgigaydarov/Projects/vulkogaydarov-art && rm -rf dist-launch && python3 build.py --mode launch --out dist-launch --site-url https://vulkogaydarov.art --gsc-token pkK0jA9WK-k_bTISHaqFVAJCGOHN3iQKrUOPG0ZLE_Q
+  cd /Users/georgigaydarov/Projects/vulkogaydarov-art && rm -rf dist-launch && /opt/homebrew/bin/python3.14 build.py --mode launch --out dist-launch --site-url https://vulkogaydarov.art --gsc-token pkK0jA9WK-k_bTISHaqFVAJCGOHN3iQKrUOPG0ZLE_Q
   (source ~/.secrets/cloudflare.env && cd /Users/georgigaydarov/Projects/vulkogaydarov-art && npx --yes wrangler deploy -c wrangler.launch.jsonc)
   ```
+  - Use `/opt/homebrew/bin/python3.14` (`Pillow 12.2.0`, `numpy 2.4.4`, `scipy 1.17.1`; `cv2`/`skimage` are not installed).
   - `pkK0jA9WK-k_bTISHaqFVAJCGOHN3iQKrUOPG0ZLE_Q` is a **public HTML meta verification token** (not a secret) and MUST always be passed on launch builds so Google Search Console verification never drops.
   - `~/.secrets/cloudflare.env` (`chmod 600`) holds `CLOUDFLARE_API_TOKEN`: source only inside a subshell `(...)`; **NEVER** print, echo, log, or commit its value.
+- **Strict CSP, Minifier & Asset Hygiene**:
+  - CSP (`_headers`) is `script-src 'self' https://static.cloudflareinsights.com` and `img-src 'self' data:` (no `blob:`). Keep **0** inline non-LD `<script>` tags across all generated HTML pages.
+  - `_min_js()` strips `/* ... */` blocks via regex; avoid `/*` inside JS strings or regex literals.
+  - Every `/img/` reference in HTML `src`/`data-full` must carry a content hash via `imgv()`. Run `chmod 644` on newly added `assets-extra/img/` files before deploying.
+  - Pre-deploy verification: `node --check src/app.js && node --check src/viewing-room.js && node --check src/kids-studio.js && /opt/homebrew/bin/python3.14 scripts/validate_build.py --dir dist-launch --check-img-hashes`.
 - **Cloudflare Worker & Zone Hardening**:
   - `wrangler.launch.jsonc` must keep `"workers_dev": false` and `"preview_urls": false` so `vulko-gaydarov-archive.geshfinance.workers.dev` stays HTTP 404 (prevents duplicate indexing).
   - Zone `vulkogaydarov.art` (`47f76f5fbf4de7ac390b32804c22e803`, account `ca1d6e4fa56b0d058771075b3d173916`): Registrar `auto_renew: true`, `locked: true` (expires `2027-11-10`), `ssl: strict`, `min_tls_version: 1.2`, `early_hints: on`, DNSSEC enabled, Email Routing active (`info@vulkogaydarov.art` → `georgy75@gmail.com`).
@@ -16,8 +22,11 @@
   - `_headers` marks `/assets/*` and `/img/*` as `immutable` (1 year). Every new or modified static asset (including `/assets/gallery-data.json?v={GDV}`) MUST include a content-hash query string (`imgv()` / `ver()` / `GDV`).
 - **Public Web Art Protection (Variant A)**:
   - `_protect_web_art()` in `build.py` (cached in gitignored `.web-img-cache/`) transforms only `dist-launch/img/a/*-full.webp` (`<=1200px`) and `*-1000.webp` (`<=1000px`) at `WebP q=80`, adds inset bottom-right `© vulkogaydarov.art` watermark + pure-ASCII EXIF (`33432` Copyright / `315` Artist), sets `srcset` to `1200w`, and scopes zoom cap (`fit*1.55`), hidden `100%` button, `.vz-foot` notice, and drag/contextmenu blocks strictly to `/img/a/`. Masters in `assets-base/`/`assets-extra/` and press scans in `/img/s/` (`3200w`, `100%` zoom) MUST remain untouched.
-- **SEO Theme Pages & Sitemap**:
-  - 5 bilingual curated theme pages (`/kartini/rodopi/`, `/esen/`, `/more/`, `/risunki/`, `/portreti/` + EN equivalents) and YouTube `sameAs` are active (`2159` URLs in `sitemap.xml`).
+- **Current Live Design, Navigation & Sitemap (`e74a137`, `2026-12-27`)**:
+  - Light "Sunny Watercolour" palette (`#FCFBF9`, `#EEF3F5`, `#235375`, `#C2762B`), `theme-color="#FCFBF9"`, local upright + italic WOFF2 fonts (`Source Serif 4`, `Cormorant Garamond`, `Inter`) with `font-feature-settings: "locl" 0`.
+  - 7-item single-row desktop nav (`КАРТИНИ`, `ВИРТУАЛНА ЗАЛА`, `ГАЛЕРИЯ СМОЛЯН`, `БИОГРАФИЯ`, `ИЗЛОЖБИ`, `ПРЕСА`, `АРХИВ ▾`; mobile drawer switches at `<= 1040px`).
+  - Live catalog: **`2358`** URLs in `sitemap.xml`, **`991`** artworks + `p0396`, **`156`** press items (`1968–2024`), 6 bilingual theme pages, `/zala/` + `/en/viewing-room/` (35 works, 4 guitar pieces), `/atelie/` + `/en/kids-studio/` (12 normalized illustrator outlines, Tap-to-fill region map, A4 print), `/kontakt/` + `/en/contact/`, `/mesta/` + `/en/places/`, `/yubiley-2027/` + `/en/90th-anniversary/`.
+  - Keep `"selected pictures/"` untracked locally (do NOT stage/commit).
 - **Obsidian Multi-Agent Hub**:
   - Log every action, deploy SHA, Worker Version ID, and idea at the top of `/Users/georgigaydarov/Documents/Obsidian Vault/02_Vulko_Art/Action_Log_and_Ideas.md` (and keep `Overview.md` + `Repos/vulkogaydarov-art.md` synced). Keep personal iCloud `Obsidian/Вълко` strictly read-only.
 - **EN/BG Build Parity & Git Hygiene**:
@@ -107,3 +116,33 @@
 - **Root Cause**: Painting files (`/img/a/`) and archival newspaper scans (`/img/s/`) share the lightbox viewer (`openVZ` in `src/app.js`), and repo masters (`assets-base/` / `assets-extra/`) must stay untouched for paid prints and the 2027 album.
 - **Anti-Pattern**: Overwriting source WebPs in `assets-base/`/`assets-extra/`, or removing `100%` zoom and full resolution for `/img/s/`.
 - **Better Way / Correct Solution**: Run `_protect_web_art()` inside `build.py` solely on `dist-launch/img/a/*-full.webp` (`<=1200px`) and `*-1000.webp` (`<=1000px`) using per-file `.sig` sidecar caching in gitignored `.web-img-cache/` before `imgv()` hashing, and gate `100%` hiding, `fit*1.55` zoom cap, `.vz-foot` notice, and `contextmenu`/`dragstart` blocks strictly on `(url || "").includes("/img/a/")`.
+
+### [2026-12-27] [Typography/Cyrillic] Bulgarian locl feature renders upright Source Serif 4 as italic-like glyphs
+- **Mistake / Failure Mode**: Body text on Biography, Press, Exhibitions, and Hero appeared slanted/cursive despite `font-style: normal`.
+- **Root Cause**: OpenType Bulgarian localized forms (`locl`) substitute upright Cyrillic lowercase glyphs with cursive-style forms in `Source Serif 4`, and missing separate upright/italic WOFF2 subsets compounded the mismatch.
+- **Anti-Pattern**: Relying on browser default `font-feature-settings` for Cyrillic `Source Serif 4` or bundling only a single variable/italic font file.
+- **Better Way / Correct Solution**: Host separate upright and italic local WOFF2 files in `src/fonts/` and apply `font-feature-settings: "locl" 0;` on `body` in `src/style.css`.
+
+### [2026-12-27] [Build/EN] Raw EN.TITLES.get(a['title']) misses dynamic Roman-numeral suffixes
+- **Mistake / Failure Mode**: On `/en/kids-studio/`, `VG-9615` displayed untranslated Bulgarian `Цветя (III)` instead of `Flowers (III)`.
+- **Root Cause**: `build.py` used `EN.TITLES.get(t_bg, t_bg)` directly, which cannot match titles carrying dynamic Roman-numeral suffixes like `(III)`.
+- **Anti-Pattern**: Looking up `a['title']` directly in `EN.TITLES` inside new page builders.
+- **Better Way / Correct Solution**: Always call `title_en(a)` so base titles translate cleanly via `EN.TITLES` while preserving dynamic suffixes.
+
+### [2026-12-27] [Viewing Room/WAAPI] Convex clampStage kinks cause EDGE-GAP; optimistic musicOn causes false pressed flash
+- **Mistake / Failure Mode**: Linearly interpolating Ken Burns keyframes across viewport-cover thresholds left 4–18 px edge gaps; toggling `musicOn = true` before `audio.play()` resolved flashed the active state on blocked autoplay; focused buttons swallowed `Space`.
+- **Root Cause**: `maxTx(s) = max(0, (boxW*s - stageW)/2)` has a convex kink at `s = stageW / boxW`; browser autoplay rejection happened asynchronously after UI update; native `<button>` click handlers kept focus and consumed `Space`.
+- **Anti-Pattern**: Interpolating camera keyframes without crossing knots, setting `aria-pressed="true"` optimistically before `play()` resolves, or skipping `Space` pause when `tag === "BUTTON"`.
+- **Better Way / Correct Solution**: Insert exact crossing knots via `crossUs()` and `sStart = 0.90` fallback when `maxSafe < 1.14`; set `musicOn = true` and show `.vr-credit` only inside `play().then(...)`; call `btn.blur()` on pointer clicks inside `.vr-bar`/`.vr-top` and allow global `Space` pause except inside `INPUT`/`TEXTAREA`/`SELECT`.
+
+### [2026-12-27] [Kids' Studio/Canvas] Int32Array region map with hidden 2 px closing + 2-pass bleed beats naive flood-fill
+- **Mistake / Failure Mode**: Naive per-click flood-fill can leak through 1–2 px gaps in hand-drawn outlines and leaves white anti-aliasing halos along black borders.
+- **Root Cause**: Anti-aliased line pixels act as partial barriers, and thickening visible lines degrades print aesthetics.
+- **Anti-Pattern**: Running raw pixel flood-fill on unsealed lines or mutating visible `#ks-lines` to plug gaps.
+- **Better Way / Correct Solution**: Run `scripts/normalize_coloring_pages.py` (`#FFFFFF`/`#181A1C`, `~1600 px`, closed `3 px` frame, `chmod 644`), build a one-time `Int32Array` connected-components map on a hidden `2 px`-closed barrier copy in `src/kids-studio.js`, cache per-region bounding boxes for instant desktop hover previews (`alpha ~0.24`), snap taps within `5 px`, and apply a 2-pass 8-neighbor under-line bleed on fill.
+
+### [2026-12-27] [Cloudflare/Deploy] Transient 2–3 s edge 404 on brand-new routes immediately after wrangler deploy
+- **Mistake / Failure Mode**: Checking `/zala/` seconds after `wrangler deploy` returned HTTP 404 on the first request, then stabilized at `HTTP/2 200` 2 seconds later.
+- **Root Cause**: Brief global edge asset propagation right after uploading new static routes.
+- **Anti-Pattern**: Failing a deploy verification script on the first instant 404 for a newly added route without a short retry.
+- **Better Way / Correct Solution**: Retry new routes once or twice after a `3 s` delay in live verification scripts (keeping `workers.dev` HTTP 404 unretried).
