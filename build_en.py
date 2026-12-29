@@ -246,7 +246,7 @@ partners_strip_en=('<aside class="partners-strip" aria-label="Archival materials
     '<div class="ps-links">'
     '<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">Art Gallery – Smolyan&nbsp;↗</a>'
     '<a href="https://librarysm.com/" target="_blank" rel="noopener">Regional Library “Nikolay Vranchev” – Smolyan&nbsp;↗</a>'
-    '<a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">State Archives – Smolyan&nbsp;↗</a>'
+    '<a href="https://archives.government.bg/58-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">State Archives – Smolyan&nbsp;↗</a>'
     '</div></aside>')
 vr_banner_en=(f'<aside class="vr-banner" aria-label="Viewing Room">'
     f'<a class="vr-banner-media" href="/en/viewing-room/" tabindex="-1" aria-hidden="true">{_vr_pv_img}</a>'
@@ -824,7 +824,7 @@ abe=f'''<h1>About the Archive</h1><p class="sub">An independent, non-commercial 
       <span class="kick">Archival Records</span>
       <h3>State Archives – Smolyan</h3>
       <p>Digital copies of official letters, catalogues, invitations, and anniversary speeches from Funds 1489 and 1528.</p>
-      <p class="partner-links"><a href="/en/smolyan-gallery/#da-smolyan">22 documents (f. 1489) →</a> · <a href="/en/archive-photos/#arh-da">Archive photos →</a> · <a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Official website&nbsp;↗</a></p>
+      <p class="partner-links"><a href="/en/smolyan-gallery/#da-smolyan">22 documents (f. 1489) →</a> · <a href="/en/archive-photos/#arh-da">Archive photos →</a> · <a href="https://archives.government.bg/58-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Official website&nbsp;↗</a></p>
     </article>
   </div>
   <p class="meta" style="margin-top:10px">Most paintings and personal photographs come from the family archive. “Melnik Rocks” comes from a listing on Bazar.bg (private property), November 2026.</p>

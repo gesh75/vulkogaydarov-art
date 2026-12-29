@@ -1029,7 +1029,12 @@ def home_hero_html(lang):
     st_lbls=('paintings','articles and documents','publications') if en else ('картини','статии и документи','публикации')
     slides_html=[]
     first_title='';first_meta='';first_path=cta_p[1]
-    _cams=('deep-reveal','slow-push','pan-lr','pan-rl')
+    _cam_by_id={
+        'p9890':'reveal-pan','p9019':'slow-push','p9891':'tilt-drift','p9892':'wide-sweep',
+        'p9893':'reveal-pan','p9894':'slow-push','p9007':'tilt-drift','p0356':'wide-sweep',
+        'p9130':'reveal-pan','p9619':'tilt-drift','p9109':'tilt-rise',
+    }
+    _cams=('reveal-pan','slow-push','tilt-drift','wide-sweep')
     for i,(_w,a) in enumerate(works):
         n=a['id'][1:];path=f'/en/paintings/{n}/' if en else f'/kartini/{n}/'
         title=(_w.get('display_title') or {}).get(lang) or (title_en(a) if en else a['title'])
@@ -1041,7 +1046,7 @@ def home_hero_html(lang):
         _fw=int(_w.get('hero_width') or a['w']);_fh=int(_w.get('hero_height') or a['h'])
         _hero_u=imgv(str(_w['hero_img']))
         _u1000=ai(a,1000);_u480=ai(a,480)
-        _cam=_cams[i%len(_cams)]
+        _cam=_cam_by_id.get(a['id'],_cams[i%len(_cams)])
         _fx=int(_w.get('focus_x_pct',50))
         _fy=int(_w.get('focus_y_pct',50))
         _amb=f'<img class="wc-amb" src="{_u480}" width="{a["w"]}" height="{a["h"]}" alt="" aria-hidden="true" draggable="false" loading="{"eager" if i==0 else "lazy"}" decoding="async">'
@@ -1050,11 +1055,12 @@ def home_hero_html(lang):
             _img=f'<img class="wc-fg" src="{_u1000}" srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 95vw,1360px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="eager" fetchpriority="high" decoding="async">'
         else:
             _img=f'<img class="wc-fg" src="{_u480}" data-src="{_u1000}" data-srcset="{_u1000} 1000w,{_hero_u} {_fw}w" sizes="(max-width:960px) 95vw,1360px" width="{_fw}" height="{_fh}" alt="{E(alt)}" draggable="false" loading="lazy" decoding="async">'
-        slides_html.append(f'<a class="wc-slide{" on" if i==0 else ""}" href="{path}" data-title="{E(title)}" data-meta="{E(meta_s)}" data-href="{path}" data-cam="{_cam}" data-fx="{_fx}" data-fy="{_fy}">{_amb}<span class="wc-kb">{_img}</span></a>')
+        slides_html.append(f'<a class="wc-slide{" on" if i==0 else ""}" href="{path}" data-title="{E(title)}" data-meta="{E(meta_s)}" data-href="{path}" data-cam="{_cam}" data-fx="{_fx}" data-fy="{_fy}" data-w="{_fw}" data-h="{_fh}" style="--fx:{_fx}%;--fy:{_fy}%">{_amb}<span class="wc-kb">{_img}</span></a>')
     prev_l='Previous painting' if en else 'Предишна картина'
     next_l='Next painting' if en else 'Следваща картина'
     pause_l='Pause slideshow' if en else 'Пауза на слайдшоуто'
     motion_lbl='Motion: on' if en else 'Движение: вкл.'
+    fit_lbl='Full canvas' if en else 'Цяло платно'
     audio_html='';credit_html=''
     if _feat_audio_v:
         credit=str(FEAT.get('audio_credit_en' if en else 'audio_credit',''))
@@ -1074,6 +1080,7 @@ def home_hero_html(lang):
                   f'<span class="wc-count" data-wc-count aria-live="polite">1 / {len(works)}</span>'
                   f'<button type="button" class="wc-btn" data-wc-next aria-label="{next_l}">&#8250;</button>'
                   f'<button type="button" class="wc-btn wc-motion" data-wc-motion aria-pressed="true">{motion_lbl}</button>'
+                  f'<button type="button" class="wc-btn wc-fit" data-wc-fit aria-pressed="false">{fit_lbl}</button>'
                   f'{audio_html}'
                   f'</div></div>'
                   f'{credit_html}'
@@ -1200,7 +1207,7 @@ partners_strip_bg=('<aside class="partners-strip" aria-label="Архивни м�
     '<div class="ps-links">'
     '<a href="https://artgallery-smolyan.com/istoriya/" target="_blank" rel="noopener">Художествена галерия – Смолян&nbsp;↗</a>'
     '<a href="https://librarysm.com/" target="_blank" rel="noopener">Регионална библиотека „Николай Вранчев“ – Смолян&nbsp;↗</a>'
-    '<a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Държавен архив – Смолян&nbsp;↗</a>'
+    '<a href="https://archives.government.bg/58-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Държавен архив – Смолян&nbsp;↗</a>'
     '</div></aside>')
 _vr_pv=art_by_id.get('p9892') or art_by_id.get('p9890')
 _vr_pv_img=(f'<img src="{ai(_vr_pv,1000)}" srcset="{ai(_vr_pv,480)} 480w,{ai(_vr_pv,1000)} 1000w" sizes="(max-width:780px) 100vw,440px" width="{_vr_pv["w"]}" height="{_vr_pv["h"]}" alt="" loading="lazy" decoding="async" draggable="false">' if _vr_pv else '')
@@ -1745,7 +1752,7 @@ ab=f'''<h1>За архива</h1><p class="sub">Независим, некоме
       <span class="kick">Архивни документи</span>
       <h3>Държавен архив – Смолян</h3>
       <p>Дигитални копия на официални писма, каталози, покани и юбилейни слова от фондове 1489 и 1528.</p>
-      <p class="partner-links"><a href="/galeriya-smolyan/#da-smolyan">22 документа (ф. 1489) →</a> · <a href="/arhivni-snimki/#arh-da">Архивни снимки →</a> · <a href="https://archives.government.bg/57-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Официален сайт&nbsp;↗</a></p>
+      <p class="partner-links"><a href="/galeriya-smolyan/#da-smolyan">22 документа (ф. 1489) →</a> · <a href="/arhivni-snimki/#arh-da">Архивни снимки →</a> · <a href="https://archives.government.bg/58-%D0%A1%D0%BC%D0%BE%D0%BB%D1%8F%D0%BD" target="_blank" rel="noopener">Официален сайт&nbsp;↗</a></p>
     </article>
   </div>
   <p class="meta" style="margin-top:10px">Повечето картини и лични фотографии са от семейния архив. „Мелнишки скали“ е от обява в Bazar.bg (частна собственост), ноември 2026.</p>
